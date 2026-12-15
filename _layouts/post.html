@@ -9,7 +9,7 @@ layout: default
 </div></div>
 <article class="wrap post">
   <div class="post-body">{{ content }}</div>
-  {% if page.categories contains 'articles' %}<aside class="note faq-link">想了解注射前後的流程、注意事項與哪些情況不適合注射，可參考<a href="{{ '/injection-faq/' | relative_url }}">注射前後常見問題</a>。</aside>{% endif %}
+  {% if page.categories contains 'articles' %}<aside class="note faq-link">想了解注射前後的流程、注意事項與哪些情況不適合注射，可參考<a href="{{ '/injection-faq/' | relative_url }}">注射前後常見問題</a>；各類注射的證據與副作用並排比較，見<a href="{{ '/injection-options/' | relative_url }}">注射選項比較</a>。</aside>{% endif %}
   {% if page.categories contains 'papers' %}<aside class="note">本文依原始論文內容照實摘要呈現，不代表醫師個人立場，也不構成治療推薦。</aside>{% endif %}
   <aside class="author-card">
     <img src="{{ '/assets/img/doctor.jpg' | relative_url }}" alt="{{ site.doctor.name }}醫師" width="88" height="110" loading="lazy">

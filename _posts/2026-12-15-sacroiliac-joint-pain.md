@@ -64,7 +64,7 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
     <div class="filter-card" data-tags="early"><h4>骨盆帶、姿勢調整</h4><p>產後或關節鬆弛者可短期使用</p></div>
     <div class="filter-card" data-tags="mid"><h4>關節內類固醇注射</h4><p>影像導引下注射，兼具診斷與治療</p></div>
     <div class="filter-card" data-tags="mid late"><h4>PRP／增生療法</h4><p>針對關節與周圍韌帶，研究持續累積中</p></div>
-    <div class="filter-card" data-tags="late"><h4>外側支射頻治療</h4><p>阻斷傳遞關節疼痛的神經分支，效果較持久</p></div>
+    <div class="filter-card" data-tags="late"><h4>外側支射頻治療</h4><p>阻斷傳遞關節疼痛的神經分支；研究觀察止痛時間可能較長，個人差異大</p></div>
     <div class="filter-card" data-tags="late"><h4>薦髂關節融合手術</h4><p>少數嚴重且其他治療無效者考慮</p></div>
   </div>
 </div>
