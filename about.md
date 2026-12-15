@@ -5,9 +5,11 @@ permalink: /about/
 ---
 <div class="wrap page" markdown="1">
 
-<img src="{{ '/assets/img/doctor.jpg' | relative_url }}" alt="戴震宇醫師" style="width:240px;border-radius:14px;float:right;margin:0 0 16px 24px">
+<img src="{{ '/assets/img/doctor.jpg' | relative_url }}" alt="戴震宇醫師 Chen-Yu Tai" style="width:240px;border-radius:14px;float:right;margin:0 0 16px 24px">
 
 # 戴震宇 醫師
+
+Chen-Yu Tai, MD（Dai Chen-Yu）
 
 **疼痛科・麻醉科 雙專科醫師**
 
