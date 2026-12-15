@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手肘互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人手肘網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右肘。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。肌腱病變區、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  order: ['cet', 'pin'],
+  defaultZone: [22, 55, 10],
+  overAt: [0, -40, 0], overCam: [-420, 80, 280],
+  names: {bicepsL: '肱二頭肌長頭', bicepsS: '肱二頭肌短頭', brachialis: '肱肌', brachiorad: '肱橈肌', tricepsLong: '肱三頭肌長頭', tricepsLat: '肱三頭肌外側頭', tricepsMed: '肱三頭肌內側頭', anconeus: '肘肌', pronTeres: '旋前圓肌', supinator: '旋後肌', ecrl: '橈側伸腕長肌', ecrb: '橈側伸腕短肌', edc: '伸指總肌', edm: '伸小指肌', ecu: '尺側伸腕肌', fcr: '橈側屈腕肌', pl: '掌長肌', fcu: '尺側屈腕肌', fds: '屈指淺肌', fdp: '屈指深肌'},
+  topics: {
+    cet: {
+      label: '伸肌總腱（網球肘）', at: [-20, -30, 0], cam: [-420, 60, 140], onlyZ: ['rcl', 'annular'], ghost: ['ecrb', 'edc', 'ecrl'],
+      build(c, k) {
+        const o = c.P('latEpi').add(c.v3(-4, -9, 3));
+        const t = c.lesion(o, [4, 10, 5], '#efe3cf', k);
+        c.tag(c.M.ecrb, k);
+        const nd = c.needle(o.clone().add(c.v3(-3, -2, 0)), c.v3(-1, -.45, .35), 90);
+        const dr = c.drop(o.clone().add(c.v3(-1, 0, 0)), 5);
+        return {t, nd, dr, glow: [t]};
+      },
+      apply(s, st, c) {
+        c.paint(s.t, st === 1 ? c.C.red : st === 2 ? '#ff9a6a' : '#efe3cf', st === 1 ? .6 : .2);
+        c.sc(s.t, ...(st ? [6, 13, 7] : s.t.userData.s0));
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['伸肌總腱起點（正常）', '前臂伸腕、伸指的肌肉（半透明）共同起於外上髁，白色是伸肌總腱，其中橈側伸腕短肌（ECRB）的深層常出問題。綠色是外側副韌帶與環狀韌帶。點一下看網球肘。'],
+        ['外上髁肌腱病變（網球肘）', '反覆抓握、擰毛巾、提重物，使肌腱起點微小撕裂與退化，比較少是單純發炎。超音波可見肌腱增厚、低回音、鈣化或新生血管。紅色是病變區（示意）。再點一下看注射。'],
+        ['超音波導引注射（示意）', '先調整活動、護具、離心運動與物理治療。效果不足時，醫師可能在超音波下把藥物放到病變肌腱：類固醇短期止痛，但研究觀察到長期效果不一定較好、可能增加復發；自體血液製劑 PRP、葡萄糖增生或肌腱針刺也是選項。研究結果與個人差異大，需經醫師評估。']
+      ]
+    },
+    pin: {
+      label: '後骨間神經（鑑別）', at: [-15, -45, 5], cam: [-380, 30, 220], onlyZ: [], ghost: ['supinator'], show: {nv: ['radN', 'pin', 'pin_', 'srN']},
+      build(c, k) {
+        const n = [c.tag(c.NV.pin, k), c.tag(c.NV.pin_, k)];
+        const p = c.P('radNeck').add(c.v3(-6, -4, 4));
+        const nd = c.needle(p, c.v3(-1, .1, .6), 90);
+        const dr = c.drop(p, 4.5, '#a7ffcf');
+        return {n, nd, dr, glow: n};
+      },
+      apply(s, st, c) {
+        s.n.forEach(n => c.paint(n, st === 1 ? c.C.red : c.C.nerve, st === 1 ? .7 : .3));
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['橈神經深支（後骨間神經）', '黃色是橈神經，在肘外側分成淺支與深支；深支穿過旋後肌（半透明）的入口（Frohse 弓）。點一下看神經受壓。'],
+        ['橈隧道症候群（需和網球肘區分）', '痛點比外上髁再遠端約 3–5 公分、偏前方，抗阻力旋後或伸中指時痛。和網球肘可能同時存在，注射前要先分清楚來源。再點一下看處置。'],
+        ['超音波導引神經周圍注射（示意）', '醫師可能在超音波下把少量藥水注射到旋後肌入口的神經周圍，協助確認診斷或緩解症狀。效果因人而異，需經醫師評估。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>

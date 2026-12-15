@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>足部互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人足踝網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右足。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。足底筋膜增厚、骨刺、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  order: ['pf', 'bax', 'rcb'],
+  defaultZone: [30, 70, -10],
+  tendonMuscles: ['achilles'],
+  overAt: [-10, -30, 15], overCam: [330, 60, 160],
+  names: {gastroM: '腓腸肌內側頭', gastroL: '腓腸肌外側頭', soleus: '比目魚肌', tibAnt: '脛前肌', ehl: '伸拇長肌', edl: '伸趾長肌', fibLong: '腓骨長肌', fibBrev: '腓骨短肌', tibPost: '脛後肌', fdl: '屈趾長肌', fhl: '屈拇長肌', edb: '伸趾短肌', abdHal: '外展拇肌', fdb: '屈趾短肌', achilles: '阿基里斯腱（跟腱）'},
+  topics: {
+    pf: {
+      label: '足底筋膜', at: [0, -72, 15], cam: [330, -190, 30], onlyZ: ['pfas'],
+      build(c, k) {
+        const f = c.tag(c.Z.pfas, k);
+        const spur = c.cones([[c.P('calcMedTub').add(c.v3(-6, -3, 6)), c.v3(0, 0, 1)]], 3, 9)[0];
+        const tub = c.P('calcMedTub');
+        const nd = c.needle(tub.clone().add(c.v3(4, 2, 6)), c.v3(1, -.15, .1), 90);
+        const dr = c.drop(tub.clone().add(c.v3(-2, -2, 8)), 6);
+        return {f, spur, nd, dr, glow: [f]};
+      },
+      apply(s, st, c) {
+        c.paint(s.f, st === 1 ? c.C.red : st === 2 ? '#ff9a6a' : '#7af0d8', st === 1 ? .6 : .25);
+        c.sc(s.f, st ? 1.06 : 1, st ? 1.8 : 1, st ? 1.02 : 1);
+        c.tween(s.spur.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01});
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['足底筋膜（正常）', '從跟骨內側結節延伸到腳趾根部的厚韌性組織，像弓弦一樣撐住足弓。點一下看足底筋膜炎。'],
+        ['足底筋膜炎', '跟骨附著處反覆受力，筋膜增厚（超音波常以厚度超過約 4 mm 作參考）、局部退化。早上下床第一步或久坐站起特別痛。紅色是增厚段；骨刺（示意）常同時存在，但不一定是疼痛來源。再點一下看注射。'],
+        ['超音波導引注射（示意）', '先做伸展、鞋墊、減重、震波等保守治療。效果不足時，醫師可能在超音波下由足跟內側進針，把藥物放在筋膜附著處旁。可討論的選項有類固醇（短期止痛，但有筋膜斷裂與脂肪墊萎縮的風險，不宜反覆施打）、自體血液製劑 PRP、葡萄糖增生注射。研究結果與個人差異大，需經醫師評估。']
+      ]
+    },
+    bax: {
+      label: '足跟神經（Baxter）', at: [10, -60, -5], cam: [300, -60, 40], onlyZ: [], thin: ['calcaneus', 'talus', 'navicular'], show: {nv: ['lplN', 'mplN', 'tibN']},
+      build(c, k) {
+        const n = c.tag(c.NV.lplN, k); c.tag(c.NV.mplN, k);
+        const p = n.position.clone();
+        const nd = c.needle(c.P('calcMedTub').add(c.v3(4, 14, 12)), c.v3(1, .1, .25), 90);
+        const dr = c.drop(c.P('calcMedTub').add(c.v3(0, 14, 12)), 5, '#a7ffcf');
+        return {n, nd, dr, glow: [n]};
+      },
+      apply(s, st, c) {
+        c.paint(s.n, st === 1 ? c.C.red : c.C.nerve, st === 1 ? .7 : .3);
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['足底外側神經第一分支（Baxter 神經）', '黃色是脛神經分出的足底內、外側神經。足底外側神經的第一分支走在外展拇肌與足底方肌之間，經過足跟內側。點一下看神經卡壓。'],
+        ['神經卡壓（足跟痛的另一種來源）', '約有一部分頑固足跟痛與這條神經受壓有關，痛點偏足跟內側、可能有麻或燒灼感，常和足底筋膜炎同時存在。需要理學檢查與超音波區分。再點一下看處置。'],
+        ['超音波導引神經周圍注射（示意）', '醫師可能在超音波下把少量藥水注射到神經周圍（神經阻斷或解套），用來確認疼痛來源或緩解症狀。效果因人而異，需經醫師評估。']
+      ]
+    },
+    rcb: {
+      label: '跟腱滑囊（鑑別）', at: [-10, -40, -45], cam: [-250, 30, -200], onlyZ: [], ghost: ['achilles'], show: {zs: ['rcB', 'scB']},
+      build(c, k) {
+        const b = c.tag(c.Z.rcB, k); 
+        return {b, glow: [b]};
+      },
+      apply(s, st, c) {
+        c.paint(s.b, st === 1 ? c.C.red : c.BUR, st === 1 ? .6 : .3);
+        c.sc(s.b, st === 1 ? 1.8 : 1);
+      },
+      stages: [
+        ['跟骨後滑液囊', '位在阿基里斯腱與跟骨之間的小滑囊（淺黃色）。痛在腳跟後方時，要和足底筋膜炎區分。點一下看發炎。'],
+        ['跟骨後滑囊炎／止點跟腱病變', '滑囊腫脹、跟腱止點退化，疼痛在後腳跟、穿硬鞋後跟時明顯。和足底筋膜炎的位置與處理不同。再點一下看說明。'],
+        ['處置方向', '以減少摩擦、調整鞋子、離心運動為主。注射需避開跟腱本身（類固醇打進肌腱有斷裂風險），是否注射由醫師評估。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>

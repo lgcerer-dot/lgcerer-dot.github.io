@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手腕互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人手腕網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右腕。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。腱鞘增厚、關節軟骨、骨刺、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  order: ['dq', 'cmc'],
+  defaultZone: [25, 60, 20],
+  tendonMuscles: ['apl', 'epb'],
+  overAt: [0, -40, 0], overCam: [-300, 80, -260],
+  names: {fcr: '橈側屈腕肌', pl: '掌長肌', fcu: '尺側屈腕肌', fds: '屈指淺肌', fdp: '屈指深肌', fpl: '屈拇長肌', pq: '旋前方肌', brachiorad: '肱橈肌', ecrl: '橈側伸腕長肌', ecrb: '橈側伸腕短肌', edc: '伸指總肌', edm: '伸小指肌', ecu: '尺側伸腕肌', apl: '外展拇長肌（第一腔）', epb: '伸拇短肌（第一腔）', epl: '伸拇長肌', eip: '伸食指肌', apb: '外展拇短肌', opp: '拇對掌肌', fpb: '屈拇短肌'},
+  topics: {
+    dq: {
+      label: '第一伸肌腔（媽媽手）', at: [-18, -30, 0], cam: [-220, 60, -40], onlyZ: [], show: {zs: ['sh1'], mus: ['apl', 'epb'], nv: ['srN']},
+      build(c, k) {
+        const sh = c.tag(c.Z.sh1, k); c.tag(c.M.apl, k); c.tag(c.M.epb, k);
+        const p = sh.position.clone();
+        const nd = c.needle(p.clone().add(c.v3(-3, -6, 0)), c.v3(-.55, -.8, .15), 80);
+        const dr = c.drop(p.clone().add(c.v3(-2, -3, 0)), 4);
+        return {sh, nd, dr, glow: [sh]};
+      },
+      apply(s, st, c) {
+        c.paint(s.sh, st === 1 ? c.C.red : st === 2 ? '#ff9a6a' : '#ffb347', st === 1 ? .6 : .45);
+        c.sc(s.sh, st ? 1.45 : 1, st ? 1.05 : 1, st ? 1.45 : 1);
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['第一伸肌腔（正常）', '橈骨莖突上方的腱鞘（橘黃色）包著外展拇長肌與伸拇短肌兩條肌腱（白色）。黃色細線是橈神經淺支，注射時要避開。點一下看媽媽手。'],
+        ['狹窄性腱鞘炎（媽媽手，De Quervain）', '抱小孩、滑手機、反覆用拇指出力，使腱鞘與支持帶增厚，肌腱滑動受阻。拇指與手腕往小指側彎（Finkelstein 測試）時橈側劇痛。有些人腔內有隔膜把兩條肌腱分開，會影響注射位置。再點一下看注射。'],
+        ['超音波導引腱鞘內注射（示意）', '先用護木休息、調整用手姿勢。效果不足時，醫師可能在超音波下把類固醇注射到腱鞘內（避開橈神經淺支與皮下組織，以減少皮膚變白或脂肪萎縮）。腔內有隔膜時，兩個小腔都要考慮。效果因人而異，需經醫師評估。']
+      ]
+    },
+    cmc: {
+      label: '拇指基底關節（鑑別）', at: [-22, -45, 15], cam: [-150, 30, 100], onlyZ: ['cmcL', 'cmcL_', 'sttL'], thin: ['trapezium', 'mc1', 'scaphoid', 'trapezoid'], show: {},
+      build(c, k) {
+        const p = c.P('cmc1');
+        const j = c.lesion(p, [5, 5, 5], '#9fe3ff', k);
+        const os = c.cones([[p.clone().add(c.v3(-4, 1, 3)), c.v3(-1, .2, .3)], [p.clone().add(c.v3(0, 1, 5)), c.v3(0, .2, 1)]], 2.4, 7);
+        return {j, os, glow: [j]};
+      },
+      apply(s, st, c) {
+        c.paint(s.j, st ? c.C.red : '#9fe3ff', st === 1 ? .6 : .3);
+        c.sc(s.j, st ? 3.4 : 5);
+        s.os.forEach(o => c.tween(o.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01}));
+      },
+      stages: [
+        ['拇指腕掌關節', '大多角骨與第一掌骨之間的鞍狀關節（藍色是軟骨示意），讓拇指可以對掌。點一下看退化。'],
+        ['拇指基底關節炎（需和媽媽手區分）', '軟骨變薄、長骨刺（示意），痛點在虎口根部、比媽媽手更靠近手掌，捏東西、開瓶蓋時痛。兩者可能同時存在。再點一下看說明。'],
+        ['處置方向', '以護木、調整用手方式、運動治療為主；必要時醫師可在影像導引下做關節內注射。是否需要、用哪種藥，需經醫師評估。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>
