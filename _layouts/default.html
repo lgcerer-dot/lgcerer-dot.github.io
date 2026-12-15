@@ -3,10 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }}｜{% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 150 }}">
-<meta property="og:title" content="{{ page.title | default: site.title }}">
-<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 150 }}">
+{% capture seo_title %}{% if page.title %}{{ page.title }}｜{% endif %}{{ site.title }}{% endcapture %}
+{% capture seo_desc %}{{ page.summary | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 160 }}{% endcapture %}
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_desc | escape }}">
+<meta name="author" content="{{ site.doctor.name }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+{% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if site.bing_site_verification != "" %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+<meta property="og:site_name" content="{{ site.doctor.name }}醫師">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/doctor.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
+      "url": "{{ '/' | absolute_url }}",
+      "name": "{{ site.doctor.name }}醫師",
+      "alternateName": ["{{ site.doctor.name }}", "{{ site.doctor.name }} 醫師", "{{ site.title }}"],
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {"@id": "{{ '/' | absolute_url }}#doctor"}
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ '/' | absolute_url }}#doctor",
+      "name": "{{ site.doctor.name }}",
+      "alternateName": "{{ site.doctor.name }}醫師",
+      "honorificSuffix": "醫師",
+      "jobTitle": "疼痛科・麻醉科專科醫師",
+      "url": "{{ '/' | absolute_url }}",
+      "image": "{{ '/assets/img/doctor.jpg' | absolute_url }}",
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "臺北醫學大學"},
+      "knowsAbout": ["疼痛醫學", "麻醉學", "超音波導引注射", "透視導引脊椎注射", "神經阻斷", "射頻治療"],
+      "worksFor": [
+        {"@type": "Hospital", "name": "衛生福利部雙和醫院", "address": "新北市中和區中正路 291 號"},
+        {"@type": "MedicalClinic", "name": "嘉德良醫診所", "address": "台北市中正區衡陽路 20 號 5 樓"},
+        {"@type": "MedicalClinic", "name": "生生優動忠孝新生診所", "address": "台北市大安區濟南路三段 9 號 1 樓"},
+        {"@type": "MedicalClinic", "name": "玥河診所", "address": "桃園市青埔致祥一街 18 號"}
+      ],
+      "sameAs": [
+        "https://shh.tmu.edu.tw/page/TeamDocDetail.aspx?deptCode=P06&docCode=50902"{% if site.doctor.threads != "" %},
+        "{{ site.doctor.threads }}"{% endif %}
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>

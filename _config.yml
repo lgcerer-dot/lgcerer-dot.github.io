@@ -1,7 +1,7 @@
 title: 戴震宇醫師｜疼痛科・麻醉科
-description: 疼痛科專科醫師衛教網站：慢性疼痛、超音波與透視導引注射治療、最新疼痛注射研究精選。
+description: 戴震宇醫師，疼痛科・麻醉科雙專科醫師，看診於雙和醫院、嘉德良醫、生生優動忠孝新生診所、玥河診所。網站提供慢性疼痛衛教、超音波與透視導引注射說明，以及疼痛注射研究摘要。
 lang: zh-Hant-TW
-url: ""
+url: "https://lgcerer-dot.github.io"
 baseurl: ""
 timezone: Asia/Taipei
 permalink: /:categories/:year/:month/:day/:title/
@@ -10,4 +10,8 @@ doctor:
   title: 疼痛科・麻醉科 雙專科醫師
   clinic: 雙和醫院｜嘉德良醫｜生生優動｜玥河診所
   threads: ""
+# Google Search Console / Bing 驗證碼（只填 content="..." 引號內的值）
+google_site_verification: "2LEMc7Dn1FxvNNnoLQev0OB2VjpYM8XpStm9yf2AAW8"
+bing_site_verification: ""
+plugins: [jekyll-sitemap]
 exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock]
