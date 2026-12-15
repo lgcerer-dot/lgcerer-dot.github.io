@@ -1,13 +1,13 @@
 ---
 layout: post
-title: 屁股痛、坐起站起最痛？可能是「薦髂關節」在作怪
+title: 屁股痛、坐起站起特別痛？可能是「薦髂關節」在作怪
 categories: articles
 summary: 薦髂關節痛常被誤認為坐骨神經痛或腰椎問題。本文用互動圖解教您分辨屁股痛的不同來源，並說明理學檢查、診斷性阻斷，以及關節內注射、PRP 與射頻治療的選擇。
 read_time: 9
 tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 ---
 
-<p>「醫師，我痛在屁股上面這一點，從椅子站起來、上下樓梯、翻身的時候最痛。」很多人以為這是坐骨神經痛或腰椎問題，但其實可能是<strong>薦髂關節</strong>出了狀況。在慢性下背痛的患者中，薦髂關節約佔近兩成，在年長者比例更高。<sup>1</sup></p>
+<p>「醫師，我痛在屁股上面這一點，從椅子站起來、上下樓梯、翻身的時候特別痛。」很多人以為這是坐骨神經痛或腰椎問題，但其實可能是<strong>薦髂關節</strong>出了狀況。在慢性下背痛的患者中，薦髂關節約佔近兩成，在年長者比例更高。<sup>1</sup></p>
 
 <h2>一、薦髂關節在哪裡？</h2>
 <p>薦髂關節是連接脊椎底部「薦骨」與骨盆「髂骨」的關節，左右各一，負責把上半身的重量傳到下肢。它活動範圍很小，但承受的力量很大。點點看下面的 3D 模型：</p>
@@ -22,7 +22,7 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 <div class="ix tabs">
   <p class="ix-title">屁股痛的其他常見來源</p>
   <div class="tab-btns"><button class="on">「一指點」測試</button><button>腰椎小面關節</button><button>梨狀肌</button><button>髖關節</button></div>
-  <div class="tab-pane on"><p>請用一根手指指出最痛的地方：如果剛好在骨盆後方突起（後上髂棘）的內下方一公分內，就很像薦髂關節痛。</p></div>
+  <div class="tab-pane on"><p>請用一根手指指出痛的位置：如果剛好在骨盆後方突起（後上髂棘）的內下方一公分內，就很像薦髂關節痛。</p></div>
   <div class="tab-pane"><p>下腰椎小面關節痛也會傳到屁股，但通常後仰、轉身時更痛，痛點偏腰部。</p></div>
   <div class="tab-pane"><p>深層臀肌緊繃可能刺激坐骨神經，造成屁股深處痛並往大腿後側延伸，久坐特別明顯。</p></div>
   <div class="tab-pane"><p>髖關節退化的痛常在鼠蹊部，也可能傳到屁股與大腿，穿襪子、盤腿時受限。</p></div>
@@ -33,7 +33,7 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
   <p class="ix-title">✅ 自我檢視：像不像薦髂關節痛？</p>
   <p class="ix-hint">這不是診斷工具，僅供看診時與醫師討論。</p>
   <label><input type="checkbox">痛點在腰帶線以下、屁股上方偏內側</label>
-  <label><input type="checkbox">從椅子站起來、下車時最痛</label>
+  <label><input type="checkbox">從椅子站起來、下車時特別痛</label>
   <label><input type="checkbox">上下樓梯或單腳站立時痛</label>
   <label><input type="checkbox">側睡壓到痛的那邊會痛、翻身會痛</label>
   <label><input type="checkbox">痛可能延伸到大腿後側或鼠蹊部，但很少到腳</label>
@@ -82,12 +82,12 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 
 <h2>七、小測驗</h2>
 <div class="ix quiz">
-  <div class="q"><p>1. 薦髂關節痛最典型的痛點在哪裡？</p>
+  <div class="q"><p>1. 薦髂關節痛典型的痛點在哪裡？</p>
     <button>小腿外側</button><button data-correct="1">屁股上方、骨盆後方突起的內下方</button>
     <div class="explain" hidden>「一指點」落在後上髂棘內下方一公分內，是薦髂關節痛的重要線索。</div></div>
   <div class="q"><p>2. 薦髂關節痛通常靠什麼確定診斷？</p>
     <button>只看 X 光</button><button data-correct="1">理學測試＋影像導引的診斷性阻斷</button>
-    <div class="explain" hidden>薦髂關節在影像上常看不出異常，診斷性阻斷是確認疼痛來源最可靠的方法。</div></div>
+    <div class="explain" hidden>薦髂關節在影像上常看不出異常，診斷性阻斷是確認疼痛來源較可靠的方法。</div></div>
   <div class="q"><p>3. 關節內注射效果短暫、反覆發作時，可以考慮什麼？</p>
     <button data-correct="1">外側支射頻治療</button><button>只能忍耐</button>
     <div class="explain" hidden>射頻治療阻斷傳遞關節疼痛的神經分支，效果通常比單次注射更持久。</div></div>
@@ -95,7 +95,7 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 </div>
 
 <h2>結語</h2>
-<p>屁股痛不一定是坐骨神經痛。找出真正的疼痛來源，才能選擇最合適的治療。如果您的屁股痛已經影響坐、站、走路與睡眠，建議與您的醫師討論可能的原因與治療選擇。</p>
+<p>屁股痛不一定是坐骨神經痛。找出真正的疼痛來源，才能選擇適合的治療。如果您的屁股痛已經影響坐、站、走路與睡眠，建議與您的醫師討論可能的原因與治療選擇。</p>
 
 <h3>參考資料</h3>
 <ol>

@@ -35,7 +35,7 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 <blockquote>⚠️ 若出現<strong>手臂麻木無力、手變笨拙、走路不穩</strong>，可能是神經根或脊髓壓迫，請儘快就醫。</blockquote>
 
 <h2>三、如何確認是小面關節在痛？</h2>
-<p>X 光或 MRI 上的小面關節退化很常見，但不一定就是疼痛來源。目前最可靠的診斷方式是<strong>內側支阻斷</strong>：</p>
+<p>X 光或 MRI 上的小面關節退化很常見，但不一定就是疼痛來源。目前較可靠的診斷方式是<strong>內側支阻斷</strong>：</p>
 <div class="ix">
   <p class="ix-title">🗓️ 診斷與治療流程</p>
   <div class="timeline">
@@ -58,9 +58,9 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
     <dt>實證</dt><dd>2026 年系統性回顧顯示，55～80% 患者疼痛可減輕一半以上，效果約維持 8～16 週，每 3～4 個月重複仍能維持效果<sup>2</sup></dd>
   </dl></div>
   <div class="tab-pane"><dl>
-    <dt>做法</dt><dd>阻斷測試有效後，用射頻熱凝針作用在內側支神經，阻斷疼痛訊號</dd>
+    <dt>做法</dt><dd>阻斷測試確認後，用射頻熱凝針作用在內側支神經，阻斷疼痛訊號</dd>
     <dt>實證</dt><dd>經典的隨機雙盲試驗中，射頻組疼痛回到一半程度的中位時間為 263 天，假治療組僅 8 天<sup>1</sup></dd>
-    <dt>注意</dt><dd>神經可能再生，必要時可重複；少數人治療後短期皮膚感覺異常</dd>
+    <dt>注意</dt><dd>神經可能長回來，必要時可重複；少數人治療後短期皮膚感覺異常</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>做法</dt><dd>直接把藥物注射到小面關節內</dd>
@@ -85,7 +85,7 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
   <div class="q"><p>1. 頸椎小面關節痛通常在什麼動作加重？</p>
     <button data-correct="1">轉頭、後仰</button><button>只有吞嚥時</button>
     <div class="explain" hidden>小面關節負責轉動與後仰，這些動作會增加關節壓力。</div></div>
-  <div class="q"><p>2. 確認小面關節是疼痛來源，最可靠的方法是？</p>
+  <div class="q"><p>2. 確認小面關節是疼痛來源，較可靠的方法是？</p>
     <button>X 光看到退化</button><button data-correct="1">影像導引的內側支阻斷</button>
     <div class="explain" hidden>影像上的退化很常見，阻斷後疼痛明顯下降才能確認疼痛來源。</div></div>
   <div class="q"><p>3. C2-3 小面關節痛常會造成什麼症狀？</p>
