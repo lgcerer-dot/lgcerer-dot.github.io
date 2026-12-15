@@ -2,7 +2,7 @@
 layout: post
 title: 久坐、彎腰就腰痠？認識「盤源性下背痛」與椎間盤注射治療
 categories: articles
-summary: 盤源性疼痛是慢性下背痛最常見的來源之一。本文用互動圖解說明椎間盤為什麼會痛、和「骨刺壓到神經」有什麼不同，以及從運動、硬膜外注射到椎間盤內注射與射頻的治療選擇。
+summary: 盤源性疼痛是慢性下背痛最常見的來源之一。本文用互動圖解說明椎間盤為什麼會痛、和「骨刺壓到神經」有什麼不同，以及從運動、硬膜外注射到 PRP、骨髓濃縮液等椎間盤內注射與射頻的治療選擇。
 read_time: 10
 tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 ---
@@ -94,8 +94,11 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>做法</dt><dd>在透視導引下，把針精準放進疼痛的椎間盤內注射藥物或生物製劑</dd>
-    <dt>種類</dt><dd><strong>PRP</strong>：調節椎間盤內發炎，研究證據屬中等程度<sup>2</sup>；<strong>類固醇</strong>：對合併 Modic 第一型變化（終板發炎）者可能有短期效果；<strong>髓核補充物（同種異體髓核）</strong>：近期隨機試驗顯示疼痛改善明顯優於假手術組（見本週精選）</dd>
-    <dt>注意</dt><dd>椎間盤內注射需嚴格無菌操作，最重要的風險是椎間盤感染；部分製劑在台灣是否可取得需另行確認</dd>
+    <dt>種類</dt><dd><strong>PRP（高濃度血小板血漿）</strong>：抽自己的血離心濃縮，調節椎間盤內與周邊的發炎環境；也可依症狀選擇經椎間孔硬膜外注射。近期一項 703 人的世代研究顯示，PRP 組 3 與 6 個月的疼痛與功能改善明顯優於持續保守治療（見本週精選）<sup>3</sup>。<br>
+<strong>BMA／BMAC（骨髓抽吸濃縮液）</strong>：從自己的骨盆抽取骨髓並濃縮，含有多種細胞與生長因子。最新美國介入疼痛醫學會（ASIPP）指引將腰椎椎間盤內 PRP 與 BMAC 都列為第三級（fair）證據、中度建議<sup>2</sup>。<br>
+<strong>羊膜製劑</strong>：含有生長因子與細胞外基質，具抗發炎特性，用於椎間盤的研究仍以小型初步研究為主。<br>
+<strong>類固醇</strong>：對合併 Modic 第一型變化（終板發炎）者可能有短期效果。</dd>
+    <dt>注意</dt><dd>椎間盤內注射需嚴格無菌操作，最重要的風險是椎間盤感染；再生製劑多為自費，醫師會依您的影像與症狀說明是否適合、預期效果與實證程度。</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>做法</dt><dd>針對終板發炎（Modic 第一、二型）造成的椎體源性疼痛，可考慮<strong>椎體基底神經射頻消融</strong></dd>
@@ -131,6 +134,6 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 <h3>參考資料</h3>
 <ol>
 <li>DePalma MJ, Ketchum JM, Saullo T. What is the source of chronic low back pain and does age play a role? <em>Pain Med.</em> 2011;12(2):224-233. <a href="https://doi.org/10.1111/j.1526-4637.2010.01045.x">doi:10.1111/j.1526-4637.2010.01045.x</a></li>
-<li>Manchikanti L, et al. Effectiveness of Intradiscal Regenerative Medicine Therapies for Long-Term Relief of Chronic Low Back Pain: A Systematic Review and Meta-Analysis. <em>Pain Physician.</em> 2024;27(10):E995-E1032. <a href="https://pubmed.ncbi.nlm.nih.gov/39688822/">PMID 39688822</a></li>
-<li>Verrills P, et al. Intradiscal Nucleus Pulposus Allograft Versus Sham Procedure in Patients with Lumbar Discogenic Pain: A Randomized Clinical Trial. <em>J Clin Med.</em> 2026;15(21):8389. <a href="https://doi.org/10.3390/jcm15218389">doi:10.3390/jcm15218389</a></li>
+<li>Manchikanti L, Navani A, Jordan S, et al. Regenerative Therapies in the Management of Chronic Low Back Pain from Evidence to Practice: An Analytical Summary of the 2025 Comprehensive Evidence-Based Guidelines. <em>Pain Physician.</em> 2026;29(6):E531-E552. <a href="https://pubmed.ncbi.nlm.nih.gov/42804305/">PMID 42804305</a></li>
+<li>Lee WY, Lee HY, Ko SH, et al. Comparative Outcomes of Lumbar Platelet-Rich Plasma Injection Versus Conservative Treatment for Chronic Discogenic and/or Radicular Pain: A Retrospective Cohort Study. <em>Biomedicines.</em> 2026;14(5):1061. <a href="https://doi.org/10.3390/biomedicines14051061">doi:10.3390/biomedicines14051061</a></li>
 </ol>
