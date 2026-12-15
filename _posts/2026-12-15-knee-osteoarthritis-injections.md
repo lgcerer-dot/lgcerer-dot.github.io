@@ -19,7 +19,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
     <svg viewBox="0 0 300 380" aria-label="膝關節正面示意圖">
       <path d="M95 0 L205 0 L210 120 Q215 165 150 170 Q85 165 90 120 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
       <path d="M92 380 L208 380 L212 240 Q215 205 150 200 Q85 205 88 240 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M90 160 Q150 182 210 160 L212 210 Q150 190 88 210 Z" fill="#cfe6ea" opacity=".9"/>
+      <path d="M90 160 Q150 182 210 160 L212 210 Q150 190 88 210 Z" fill="#f6d5c2" opacity=".9"/>
       <ellipse cx="150" cy="140" rx="32" ry="38" fill="#ead2a8" stroke="#8a5a2b" stroke-width="3"/>
       <path d="M80 140 Q55 185 82 230" fill="none" stroke="#f0a35e" stroke-width="5" stroke-dasharray="6 5"/>
       <path d="M220 140 Q245 185 218 230" fill="none" stroke="#f0a35e" stroke-width="5" stroke-dasharray="6 5"/>
