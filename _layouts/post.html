@@ -11,6 +11,14 @@ layout: default
   <div class="post-body">{{ content }}</div>
   {% if page.categories contains 'articles' %}<aside class="note faq-link">想了解注射前後的流程、注意事項與哪些情況不適合注射，可參考<a href="{{ '/injection-faq/' | relative_url }}">注射前後常見問題</a>。</aside>{% endif %}
   {% if page.categories contains 'papers' %}<aside class="note">本文依原始論文內容照實摘要呈現，不代表醫師個人立場，也不構成治療推薦。</aside>{% endif %}
+  <aside class="author-card">
+    <img src="{{ '/assets/img/doctor.jpg' | relative_url }}" alt="{{ site.doctor.name }}醫師" width="88" height="110" loading="lazy">
+    <div>
+      <p class="author-name">{% if page.categories contains 'papers' %}整理{% else %}作者{% endif %}：{{ site.doctor.name }} 醫師 <span>{{ site.doctor.name_en }}</span></p>
+      <p>疼痛科・麻醉科雙專科醫師，臺北醫學大學醫學系畢業，現任衛生福利部雙和醫院疼痛特別門診醫師。臨床工作以脊椎、關節、神經與肌肉骨骼疼痛的評估為主，使用超音波與 X 光透視導引進行注射與神經處置。</p>
+      <p><a href="{{ '/about/' | relative_url }}">認識醫師與看診時的評估方式 →</a></p>
+    </div>
+  </aside>
   <aside class="note">本文為一般衛教資訊，不構成個人醫療建議。是否適合接受注射或其他治療，需經醫師評估。</aside>
   <p><a href="{% if page.categories contains 'papers' %}{{ '/papers/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}">← 回到列表</a></p>
 </article>

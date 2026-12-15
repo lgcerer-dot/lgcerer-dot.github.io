@@ -84,3 +84,7 @@ nav a{color:#fff}nav a:hover{color:#ffe2cf}
 .site-footer .credits a{color:inherit;text-decoration:underline}
 .byline{font-size:.9rem;color:#5a3d2e;margin:10px 0 0}.byline a{color:inherit;text-decoration:underline}
 .faq dt{font-weight:700;margin-top:18px}.faq dd{margin:6px 0 0}
+.author-card{display:flex;gap:18px;align-items:flex-start;background:#fbf5ef;border:1px solid #ecdccb;border-radius:14px;padding:18px;margin:32px 0}
+.author-card img{width:88px;height:110px;object-fit:cover;border-radius:10px;flex:none}
+.author-card p{margin:0 0 8px;font-size:.95rem}.author-card .author-name{font-weight:700;font-size:1.05rem}.author-card .author-name span{font-weight:400;color:var(--muted);font-size:.9rem}
+@media(max-width:560px){.author-card{flex-direction:column}}
