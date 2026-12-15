@@ -3,6 +3,7 @@ layout: post
 title: 膝蓋退化痛到不想走路？從保守治療到各種注射選擇，一次看懂
 categories: articles
 summary: 膝關節退化性關節炎是常見的關節疼痛原因。本文用互動圖解說明它為什麼會痛、什麼時候該就醫，以及類固醇、玻尿酸、PRP、神經阻斷與射頻等注射治療的差異與適用時機。
+image: /assets/img/posters/2026-12-15-knee.png
 read_time: 10
 tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 ---
@@ -35,7 +36,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 <blockquote>⚠️ 若出現<strong>突然劇烈紅腫熱痛、發燒</strong>，或<strong>受傷後無法承重</strong>，應儘快就醫，排除感染、痛風或骨折等狀況。</blockquote>
 
 <h2>三、治療的基本功：不是只有打針</h2>
-<p>無論是否接受注射，以下方法都是治療的基礎，國際治療指引也一致推薦<sup>1</sup>：</p>
+<p>無論是否接受注射，以下方法都是治療的基礎，多項國際治療指引都建議<sup>1</sup>：</p>
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">🏋️ 運動治療</button><button>⚖️ 體重控制</button><button>💊 藥物</button><button>🦯 輔具</button></div>
   <div class="tab-pane on"><p>強化大腿前側<strong>股四頭肌</strong>與臀部肌群，可以減少膝關節負擔。游泳、騎固定式腳踏車、水中運動都是友善關節的選擇。</p></div>
@@ -71,7 +72,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
     <dt>注意</dt><dd>自費項目；注射後可能有數天關節脹痛</dd>
   </dl></div>
   <div class="tab-pane"><dl>
-    <dt>作用</dt><dd>先以局部麻醉藥阻斷膝神經測試，確認後以射頻作用於神經，延長止痛時間</dd>
+    <dt>作用</dt><dd>先以局部麻醉藥阻斷膝神經測試，確認後以射頻作用於神經；研究觀察止痛時間可能較長，個人差異大</dd>
     <dt>適合</dt><dd>中重度退化，或因年紀、慢性病暫時不適合或想延後手術</dd>
     <dt>研究觀察</dt><dd>研究中可維持數月，個人差異大；神經會長回來，必要時可評估重複</dd>
     <dt>實證</dt><dd>一項由廠商贊助、151 位患者的多中心隨機試驗中，6 個月時冷卻式射頻組疼痛降低一半以上的比例高於類固醇組<sup>2</sup>；未設盲且追蹤時間有限，證據確定性仍有限</dd>
@@ -107,7 +108,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
     <div><b>注射前</b>告知醫師是否服用抗凝血劑、是否有糖尿病、藥物過敏或近期感染</div>
     <div><b>注射當天</b>注射部位保持乾淨乾燥，避免泡澡、游泳</div>
     <div><b>之後幾天</b>可能輕微脹痛，可冰敷；持續加劇的紅腫熱痛或發燒請立即回診</div>
-    <div><b>長期</b>疼痛降下來後，持續肌力訓練才是維持效果的關鍵</div>
+    <div><b>長期</b>疼痛降下來後，持續肌力訓練有助維持活動能力</div>
   </div>
 </div>
 
@@ -127,7 +128,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
     <div class="explain" hidden>類固醇抗發炎效果強且快，適合急性發炎腫脹期，但效果較短暫。</div></div>
   <div class="q"><p>3. 注射治療之後，還需要做運動嗎？</p>
     <button data-correct="1">需要</button><button>不用了</button>
-    <div class="explain" hidden>注射幫您把疼痛降下來、能開始動，肌力訓練才是長期維持效果的關鍵。</div></div>
+    <div class="explain" hidden>注射幫您把疼痛降下來、能開始動，持續肌力訓練有助長期維持活動能力。</div></div>
   <p class="quiz-result"></p>
 </div>
 
@@ -140,5 +141,5 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 <ol>
 <li>Kolasinski SL, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. <em>Arthritis Care Res.</em> 2020;72(2):149-162. <a href="https://doi.org/10.1002/acr.24131">doi:10.1002/acr.24131</a></li>
 <li>Davis T, et al. Prospective, Multicenter, Randomized, Crossover Clinical Trial Comparing the Safety and Effectiveness of Cooled Radiofrequency Ablation With Corticosteroid Injection in the Management of Knee Pain From Osteoarthritis. <em>Reg Anesth Pain Med.</em> 2018;43(1):84-91. <a href="https://doi.org/10.1097/AAP.0000000000000690">doi:10.1097/AAP.0000000000000690</a></li>
-<li>Centeno CJ, et al. Autologous platelet-rich plasma versus hyaluronic acid, corticosteroids or saline for knee osteoarthritis. <em>Int Orthop.</em> 2026;50(5):981-997. <a href="https://doi.org/10.1007/s00264-026-06782-7">doi:10.1007/s00264-026-06782-7</a></li>
+<li>Centeno CJ, et al. Autologous platelet-rich plasma versus hyaluronic acid, corticosteroids or saline for knee osteoarthritis. <em>Int Orthop.</em> 2026;50(5):981-997. <a href="https://doi.org/10.1007/s00264-026-06782-7">doi:10.1007/s00264-026-06782-7</a>（多位作者任職於提供 PRP 治療的機構，部分持有相關專利，論文中已揭露）</li>
 </ol>

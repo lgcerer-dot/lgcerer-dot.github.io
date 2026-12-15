@@ -3,6 +3,7 @@ layout: post
 title: 鼠蹊部痛、穿襪子剪趾甲變困難？認識髖關節退化與注射選擇
 categories: articles
 summary: 髖關節退化性關節炎的疼痛常在鼠蹊部，甚至傳到大腿與膝蓋。本文用互動 3D 模型說明軟骨、髖臼唇與關節感覺神經的角色，以及運動治療、影像導引關節內注射與神經阻斷／射頻的差異。
+image: /assets/img/posters/2026-12-15-hip.png
 read_time: 9
 tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻]
 ---
@@ -41,7 +42,7 @@ tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻
 <h2>三、治療的基本功</h2>
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">🏋️ 運動治療</button><button>⚖️ 體重控制</button><button>🦯 輔具</button><button>💊 藥物</button></div>
-  <div class="tab-pane on"><p>臀部與大腿肌力訓練、髖關節活動度運動、水中運動或騎固定式腳踏車，是國際指引一致推薦的基礎。</p></div>
+  <div class="tab-pane on"><p>臀部與大腿肌力訓練、髖關節活動度運動、水中運動或騎固定式腳踏車，是多項國際指引建議的基礎。</p></div>
   <div class="tab-pane"><p>體重過重者，減重可以降低髖關節負擔。</p></div>
   <div class="tab-pane"><p>疼痛期使用手杖（拿在健側手）可以明顯減少患側髖關節受力。</p></div>
   <div class="tab-pane"><p>口服或外用消炎止痛藥可緩解疼痛，長期使用須注意腸胃、腎臟與心血管風險，請與醫師討論。</p></div>
@@ -77,7 +78,7 @@ tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻
     <div><b>注射前</b>告知醫師抗凝血劑、糖尿病、過敏史，以及是否已排定髖關節手術</div>
     <div><b>注射當天</b>局部麻醉藥作用時腿可能較無力，起身走路要小心；保持注射處乾淨乾燥</div>
     <div><b>之後幾天</b>可能脹痛；持續紅腫熱痛或發燒請立即回診</div>
-    <div><b>長期</b>持續肌力訓練與體重控制，是維持功能的關鍵</div>
+    <div><b>長期</b>持續肌力訓練與體重控制，有助維持功能</div>
   </div>
 </div>
 
