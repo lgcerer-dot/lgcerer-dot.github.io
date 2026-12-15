@@ -11,7 +11,7 @@ doctor:
   clinic: 雙和醫院｜嘉德良醫｜生生優動｜玥河診所
   threads: ""
 # Google Search Console / Bing 驗證碼（只填 content="..." 引號內的值）
-google_site_verification: ""
+google_site_verification: "2LEMc7Dn1FxvNNnoLQev0OB2VjpYM8XpStm9yf2AAW8"
 bing_site_verification: ""
 plugins: [jekyll-sitemap]
 exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock]
