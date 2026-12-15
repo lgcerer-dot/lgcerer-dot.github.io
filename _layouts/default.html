@@ -28,6 +28,7 @@
     <p><strong>{{ site.doctor.name }} 醫師</strong>｜{{ site.doctor.title }}｜{{ site.doctor.clinic }}</p>
     <p class="disclaimer">本網站內容僅供衛教參考，不能取代醫師面對面的診斷與治療。治療效果因人而異，所有治療皆有其適應症與風險，請與您的醫師充分討論。</p>
     <p>© {{ 'now' | date: '%Y' }} {{ site.doctor.name }}</p>
+    <p class="credits">3D 衛教模型開源網格來源：<a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>（© DBCLS，<a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>）、<a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）、<a href="https://github.com/mhalle/spl-knee-atlas" target="_blank" rel="noopener">SPL Knee Atlas</a>（Brigham and Women's Hospital，<a href="{{ '/model/knee/licenses/spl-knee-atlas-license.txt' | relative_url }}" target="_blank" rel="noopener">授權條款</a>）；模型中的網格皆經修改，並依相同授權提供。</p>
   </div>
 </footer>
 <script src="{{ '/assets/js/interactive.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
