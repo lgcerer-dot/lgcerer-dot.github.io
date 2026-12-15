@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肩膀互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人肩關節網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右肩。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。關節囊增厚、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  order: ['cap', 'ssn', 'sab'],
+  defaultZone: [30, 70, 0],
+  overAt: [0, 0, 0], overCam: [-260, 120, 300],
+  names: {deltoidA: '三角肌前束', deltoidM: '三角肌中束', deltoidP: '三角肌後束', supraspinatus: '棘上肌', infraspinatus: '棘下肌', teresMin: '小圓肌', teresMaj: '大圓肌', subscap: '肩胛下肌', coracobr: '喙肱肌', bicepsL: '肱二頭肌長頭', bicepsS: '肱二頭肌短頭', tricepsLong: '肱三頭肌長頭', tricepsLat: '肱三頭肌外側頭', pecMin: '胸小肌', pecMajC: '胸大肌鎖骨部', trapezius: '斜方肌', levScap: '提肩胛肌'},
+  hideZ: [],
+  topics: {
+    cap: {
+      label: '關節囊（五十肩）', at: [-15, 0, 5], cam: [-200, 60, 260], onlyZ: ['chL', 'ghL', 'ghL_', 'ghL__'], show: {zs: ['capsule']},
+      build(c, k) {
+        const cp = c.tag(c.Z.capsule, k); c.tag(c.Z.chL, k);
+        cp.material.transparent = true; cp.material.opacity = .55; cp.material.depthWrite = false;
+        const ri = c.Z.chL;
+        const tip = c.P('ghPost').add(c.v3(-6, 0, -4));
+        const nd = c.needle(tip, c.v3(-.35, .05, -1), 100);
+        const dr = c.drop(c.P('head').add(c.v3(4, 0, -6)), 13);
+        return {cp, ri, nd, dr, glow: [cp, ri]};
+      },
+      apply(s, st, c) {
+        c.paint(s.cp, st === 1 ? c.C.red : c.BUR, st === 1 ? .55 : .3);
+        c.paint(s.ri, st === 1 ? c.C.red : c.LIG, st === 1 ? .6 : .15);
+        c.sc(s.cp, st === 1 ? .93 : st === 2 ? 1.04 : 1);
+        c.sc(s.ri, st === 1 ? 1.4 : 1);
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['盂肱關節囊（正常）', '包住肱骨頭與關節盂的關節囊（半透明淺黃），前上方的喙肱韌帶與旋轉肌間隙（綠色）讓肩膀可以外轉、上舉。點一下看五十肩。'],
+        ['沾黏性關節囊炎（五十肩）', '關節囊與旋轉肌間隙發炎、增厚、纖維化，囊腔容量變小。各方向都轉不動，特別是外轉，夜間痛明顯。病程常分疼痛期、僵硬期、緩解期，可能拖一到兩年。紅色是增厚緊縮的部分。再點一下看注射。'],
+        ['關節內注射／擴張術（示意）', '復健運動是基本。醫師可能在超音波或透視下由後方進針到關節內，注射類固醇，或合併較大量生理食鹽水撐開關節囊（擴張術）。研究觀察到早期疼痛與活動度可較快改善，長期多與自然病程接近，個人差異大，需經醫師評估。']
+      ]
+    },
+    ssn: {
+      label: '肩胛上神經', at: [25, 20, -15], cam: [60, 260, -260], onlyZ: ['tsL', 'tsLi'], show: {nv: ['ssnA']}, ghost: ['supraspinatus'],
+      build(c, k) {
+        const n = c.tag(c.NV.ssnA, k);
+        const p = c.P('ssfossa');
+        const nd = c.needle(p.clone().add(c.v3(0, 4, 0)), c.v3(.1, 1, -.35), 90);
+        const dr = c.drop(p.clone().add(c.v3(0, 4, 0)), 6, '#a7ffcf');
+        return {n, nd, dr, glow: [n]};
+      },
+      apply(s, st, c) {
+        c.paint(s.n, st === 1 ? c.C.red : c.C.nerve, st === 1 ? .7 : .3);
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['肩胛上神經', '黃色是肩胛上神經，經過肩胛上切跡（上方綠色是肩胛上橫韌帶）進入棘上窩，負責肩關節大部分的感覺與棘上、棘下肌。點一下看它和肩痛的關係。'],
+        ['疼痛傳導', '五十肩、旋轉肌病變、肩關節退化的疼痛，有很大一部分經這條神經傳回。紅色代表疼痛訊號。再點一下看神經阻斷。'],
+        ['超音波導引肩胛上神經阻斷（示意）', '醫師可能在超音波下把局部麻醉藥（可加類固醇）注射到棘上窩神經旁，暫時降低疼痛，讓復健做得下去；部分情況可考慮脈衝射頻。影像導引可提高準確度、降低部分風險（例如氣胸），效果因人而異，需經醫師評估。']
+      ]
+    },
+    sab: {
+      label: '肩峰下滑囊（鑑別）', at: [-30, 25, 10], cam: [-230, 150, 180], onlyZ: ['caL'], show: {zs: ['sabBursa', 'sabBursa_'], mus: ['supraspinatus']},
+      build(c, k) {
+        const b = [c.tag(c.Z.sabBursa, k), c.tag(c.Z.sabBursa_, k)];
+        return {b, glow: b};
+      },
+      apply(s, st, c) {
+        s.b.forEach(b => { c.paint(b, st === 1 ? c.C.red : c.BUR, st === 1 ? .6 : .3); c.sc(b, st === 1 ? 1.35 : 1); });
+      },
+      stages: [
+        ['肩峰下滑液囊', '位在肩峰與棘上肌腱之間的滑囊（淺黃色），讓肌腱在肩峰下滑動。點一下看發炎。'],
+        ['肩峰下滑囊炎／旋轉肌腱病變', '手舉到中段（約 60–120 度）時痛、但被動活動度大致正常，這點和五十肩各方向都卡住不同。兩者也可能同時存在。再點一下看說明。'],
+        ['處置方向', '以運動治療為主；需要時醫師可在超音波下做滑囊內注射。和五十肩的注射位置不同，所以先分清楚來源很重要，需經醫師評估。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ window.EDU = (() => {
       for (let i = 0; i < q.length; i++) pos[i] = q[i] * man.scale;
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(u.buffer, m.ioff, m.nt * 3), 1));
-      g.computeVertexNormals(); g.computeBoundingBox(); geos[m.id] = g;
+      g.computeVertexNormals(); g.computeBoundingBox(); let key = m.id; while (geos[key]) key += '_'; m.key = key; geos[key] = g;
     }
     return {man, geos};
   }

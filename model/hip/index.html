@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>髖關節互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人髖關節網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右髖。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。關節軟骨、骨刺、關節感覺分支、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  order: ['oa', 'lab', 'art'],
+  defaultZone: [40, 90, -20],
+  tendonMuscles: ['itb'],
+  overAt: [0, 0, 0], overCam: [-200, 120, 380],
+  names: {gluteusMax: '臀大肌', gluteusMed: '臀中肌', gluteusMin: '臀小肌', piriformis: '梨狀肌', gemSup: '上孖肌', gemInf: '下孖肌', obtInt: '閉孔內肌', obtExt: '閉孔外肌', quadFem: '股方肌', iliacus: '髂肌', psoas: '腰大肌', tfl: '闊筋膜張肌', sartorius: '縫匠肌', rectusF: '股直肌', pectineus: '恥骨肌', addLong: '內收長肌', addBrev: '內收短肌', addMag: '內收大肌', gracilis: '股薄肌', vastusL: '股外側肌', itb: '髂脛束'},
+  topics: {
+    oa: {
+      label: '髖關節軟骨', at: [-10, -22, 10], cam: [-170, 60, 280], onlyZ: [], thin: ['hipbone'],
+      build(c, k) {
+        const R = c.POI.headR;
+        const cart = c.lesion(c.P('head'), [R + 1.6, R + 1.6, R + 1.6], '#9fe3ff', k);
+        cart.material.opacity = .65; cart.material.depthWrite = false; cart.userData.R = R;
+        const os = c.cones([[c.P('acetRimSup').add(c.v3(-6, -2, 4)), c.v3(-.6, .2, .4)], [c.P('hnAnt').add(c.v3(0, 4, 8)), c.v3(-.2, .3, 1)], [c.P('head').add(c.v3(-14, -18, 8)), c.v3(-.3, -1, .4)]], 3.2, 10);
+        const tip = c.P('neckAnt').add(c.v3(0, 0, 7));
+        const nd = c.needle(tip, c.v3(-.25, .35, 1), 110);
+        const dr = c.drop(tip.clone().add(c.v3(0, 2, -2)), 9);
+        return {cart, os, nd, dr, glow: [cart]};
+      },
+      apply(s, st, c) {
+        const R = s.cart.userData.R;
+        c.paint(s.cart, st ? '#ff6a4a' : '#9fe3ff', st === 1 ? .6 : .3);
+        c.sc(s.cart, st ? R + .4 : R + 1.6);
+        s.os.forEach(o => c.tween(o.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01}));
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['髖關節軟骨（正常）', '股骨頭與髖臼表面有一層光滑的軟骨（藍色，示意；髖臼骨頭半透明），承受走路時數倍體重的力量。點一下看退化。'],
+        ['髖關節退化（退化性關節炎）', '軟骨變薄、關節間隙變窄，邊緣長骨刺（示意）。疼痛常在鼠蹊部、大腿前側，甚至傳到膝蓋；穿襪子、剪腳趾甲、盤腿困難。早上僵硬通常不到一小時。再點一下看注射。'],
+        ['影像導引關節內注射（示意）', '先減重、運動治療、步態輔具與藥物。效果不足時，醫師可能在超音波下由前方沿股骨頸進針到關節囊內，注射類固醇（短期止痛）、玻尿酸或自體血液製劑 PRP。髖關節位置深、旁邊有股動靜脈與股神經，影像導引可提高準確度、降低部分風險。研究結果與個人差異大，需經醫師評估。']
+      ]
+    },
+    lab: {
+      label: '髖臼唇（鑑別）', at: [0, -15, 0], cam: [-260, 120, 200], onlyZ: ['labrum'], thin: ['hipbone', 'femur'],
+      build(c, k) {
+        const L = c.tag(c.Z.labrum, k); const parts = c.tearable(L, 2.5);
+        return {L, parts, glow: parts};
+      },
+      apply(s, st, c) {
+        s.L.visible = st !== 1; s.parts.forEach(p => p.visible = st === 1);
+        c.paint(s.L, st === 2 ? '#ff9a6a' : '#3fb4ff', .25);
+      },
+      stages: [
+        ['髖臼唇', '圍在髖臼邊緣的纖維軟骨環（藍色），加深關節窩、幫忙密封關節液。點一下看撕裂。'],
+        ['髖臼唇撕裂', '年輕、愛運動或有股骨髖臼夾擠的人較常見，鼠蹊部卡住、彈響、蹲低轉身時痛。和退化性關節炎的處理方向不同。再點一下看說明。'],
+        ['處置方向', '先做運動治療與活動調整；關節內注射可協助確認疼痛來源。是否需要進一步影像或手術評估，需經醫師判斷。']
+      ]
+    },
+    art: {
+      label: '關節感覺神經', at: [10, -15, 30], cam: [-100, 80, 400], onlyZ: ['ingL'], show: {nv: ['femN', 'obtN', 'obtNa']},
+      build(c, k) {
+        const fa = c.P('femArt'), oa = c.P('obtArt'), ip = c.P('ipe');
+        const br = [[fa.clone().add(c.v3(-10, 28, 22)), fa.clone().add(c.v3(-4, 12, 10)), fa], [oa.clone().add(c.v3(14, -18, 16)), oa.clone().add(c.v3(5, -7, 7)), oa]].map(pts => { const m = new THREE.Mesh(c.tubeGeo(pts, 2.4), c.glow(c.C.nerve)); c.scene.add(m); return c.tag(m, k); });
+        const nd = c.needle(ip.clone().add(c.v3(-4, -2, 4)), c.v3(-.55, .1, 1), 100);
+        const dr = c.drop(ip.clone().add(c.v3(-4, -2, 4)), 8, '#a7ffcf');
+        return {br, nd, dr, glow: br, extra: br};
+      },
+      apply(s, st, c) {
+        s.br.forEach(b => c.paint(b, st === 1 ? c.C.red : c.C.nerve, st === 1 ? .7 : .35));
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['髖關節的感覺神經', '髖關節前方的感覺主要來自股神經與閉孔神經的關節分支（較粗的黃色線為示意分支）。股動、靜脈就在股神經內側（可在「神經血管」查看）。點一下看疼痛傳導。'],
+        ['疼痛傳導', '退化關節的疼痛經這些分支傳回。對不適合或暫不考慮手術的人，可從神經下手。再點一下看處置。'],
+        ['神經阻斷／射頻（示意）', '醫師可能在超音波下於髂恥隆起附近注射局部麻醉藥（PENG 阻斷），或先做診斷性阻斷，再評估是否以射頻處理關節感覺分支。影像導引可提高準確度、降低部分風險，效果因人而異，需經醫師評估。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>
