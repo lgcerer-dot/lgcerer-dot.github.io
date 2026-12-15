@@ -1,4 +1,4 @@
-title: 戴震宇醫師｜疼痛科・麻醉科
+title: 戴震宇醫師 Chen-Yu Tai｜疼痛科・麻醉科
 description: 戴震宇醫師，疼痛科・麻醉科雙專科醫師，看診於雙和醫院、嘉德良醫、生生優動忠孝新生診所、玥河診所。網站提供慢性疼痛衛教、超音波與透視導引注射說明，以及疼痛注射研究摘要。
 lang: zh-Hant-TW
 url: "https://lgcerer-dot.github.io"
@@ -7,6 +7,8 @@ timezone: Asia/Taipei
 permalink: /:categories/:year/:month/:day/:title/
 doctor:
   name: 戴震宇
+  name_en: Chen-Yu Tai
+  alt_names: [Chen-Yu Tai, Chen Yu Tai, Chen-Yu Dai, Dai Chen-Yu, Tai Chen-Yu, chenyutai]
   title: 疼痛科・麻醉科 雙專科醫師
   clinic: 雙和醫院｜嘉德良醫｜生生優動｜玥河診所
   threads: ""
