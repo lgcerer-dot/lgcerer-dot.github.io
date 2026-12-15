@@ -94,8 +94,8 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>做法</dt><dd>在透視導引下，把針精準放進疼痛的椎間盤內注射藥物或生物製劑</dd>
-    <dt>種類</dt><dd><strong>PRP（高濃度血小板血漿）</strong>：抽自己的血離心濃縮，調節椎間盤內與周邊的發炎環境；也可依症狀選擇經椎間孔硬膜外注射。近期一項 703 人的世代研究顯示，PRP 組 3 與 6 個月的疼痛與功能改善明顯優於持續保守治療（見本週精選）<sup>3</sup>。<br>
-<strong>BMA／BMAC（骨髓抽吸濃縮液）</strong>：從自己的骨盆抽取骨髓並濃縮，含有多種細胞與生長因子。最新美國介入疼痛醫學會（ASIPP）指引將腰椎椎間盤內 PRP 與 BMAC 都列為第三級（fair）證據、中度建議<sup>2</sup>。<br>
+    <dt>種類</dt><dd><strong>PRP（高濃度血小板血漿）</strong>：抽自己的血離心濃縮，調節椎間盤內與周邊的發炎環境；也可依症狀選擇經椎間孔硬膜外注射。<br><br>
+<strong>BMA／BMAC（骨髓抽吸濃縮液）</strong>：從自己的骨盆抽取骨髓並濃縮，含有多種細胞與生長因子。一項多中心隨機試驗中，椎間盤內 PRP 與 BMC 在 12 個月內的疼痛與功能改善都優於安慰劑（見本週精選）<sup>3</sup>，但其他雙盲試驗結果不一。最新美國介入疼痛醫學會（ASIPP）指引將腰椎椎間盤內 PRP 與 BMAC 都列為第三級（fair）證據、中度建議<sup>2</sup>。<br>
 <strong>羊膜製劑</strong>：含有生長因子與細胞外基質，具抗發炎特性，用於椎間盤的研究仍以小型初步研究為主。<br>
 <strong>類固醇</strong>：對合併 Modic 第一型變化（終板發炎）者可能有短期效果。</dd>
     <dt>注意</dt><dd>椎間盤內注射需嚴格無菌操作，最重要的風險是椎間盤感染；再生製劑多為自費，醫師會依您的影像與症狀說明是否適合、預期效果與實證程度。</dd>
@@ -135,5 +135,5 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 <ol>
 <li>DePalma MJ, Ketchum JM, Saullo T. What is the source of chronic low back pain and does age play a role? <em>Pain Med.</em> 2011;12(2):224-233. <a href="https://doi.org/10.1111/j.1526-4637.2010.01045.x">doi:10.1111/j.1526-4637.2010.01045.x</a></li>
 <li>Manchikanti L, Navani A, Jordan S, et al. Regenerative Therapies in the Management of Chronic Low Back Pain from Evidence to Practice: An Analytical Summary of the 2025 Comprehensive Evidence-Based Guidelines. <em>Pain Physician.</em> 2026;29(6):E531-E552. <a href="https://pubmed.ncbi.nlm.nih.gov/42804305/">PMID 42804305</a></li>
-<li>Lee WY, Lee HY, Ko SH, et al. Comparative Outcomes of Lumbar Platelet-Rich Plasma Injection Versus Conservative Treatment for Chronic Discogenic and/or Radicular Pain: A Retrospective Cohort Study. <em>Biomedicines.</em> 2026;14(5):1061. <a href="https://doi.org/10.3390/biomedicines14051061">doi:10.3390/biomedicines14051061</a></li>
+<li>Navani A, Ambach M, Calodney A, et al. The Safety and Effectiveness of Orthobiologic Injections for Discogenic Chronic Low Back Pain: A Multicenter Prospective, Crossover, Randomized Controlled Trial with 12 Months Follow-up. <em>Pain Physician.</em> 2024;27(1):E65-E77. <a href="https://pubmed.ncbi.nlm.nih.gov/38285032/">PMID 38285032</a></li>
 </ol>
