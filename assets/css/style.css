@@ -1,14 +1,14 @@
-:root{--ink:#3d2f27;--muted:#7a6a5f;--brand:#c96442;--brand-d:#a64f33;--soft:#f6ece2;--line:#ecdfd3;--bg:#faf6f0;--card:#fffdf9}
+:root{--ink:#3d2a1f;--muted:#7a6352;--brand:#c96442;--brand-d:#a64f33;--soft:#f3dcc6;--line:#e8cdb5;--bg:#f9ead9;--card:#fff6ec;--header:#fbf0e3}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:17px}
 a{color:var(--brand)}a:hover{color:var(--brand-d)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.site-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.site-header{background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 20px}
 .brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.3}
 .brand-name{font-weight:700;font-size:1.2rem}.brand-sub{font-size:.85rem;color:var(--muted)}
 nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-size:.95rem}nav a:hover{color:var(--brand)}
-.hero{background:linear-gradient(135deg,#f6e3d3,var(--bg));padding:64px 0;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,#f6d2b4,#f9e6d3);padding:64px 0;border-bottom:1px solid var(--line)}
 .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
 .hero h1{font-size:2.1rem;line-height:1.35;margin:0 0 12px}.hero p{color:var(--muted);margin:0 0 24px}
 .photo{aspect-ratio:4/5;border-radius:16px;background:#efe3d6 center/cover;display:flex;align-items:center;justify-content:center;color:var(--muted)}
