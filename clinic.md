@@ -24,9 +24,9 @@ permalink: /clinic/
 <p>🗓️ 週二晚上、週三下午、週四下午與晚上、週五上午<br>📍 台北市大安區濟南路三段 9 號 1 樓<br>📞 02-8773-6572</p>
 <a class="btn" href="https://www.aicarept.com/location/location-tpe" target="_blank" rel="noopener">官方網站</a></div>
 <div class="card" id="purr"><h3>玥河診所（桃園青埔）</h3>
-<p>🗓️ 週二上午、下午<br>📍 桃園市青埔致祥一街 18 號（近高鐵桃園站）<br>📞 03-381-4166</p>
+<p>🗓️ 週二上午、下午（疼痛科請電話預約）<br>📍 桃園市青埔致祥一街 18 號（近高鐵桃園站）<br>📞 03-381-4166</p>
 <a class="btn" href="https://purrfectriver.com.tw/" target="_blank" rel="noopener">官方網站</a>
-<a class="btn ghost" href="https://pinmed.co/clinic/pgzw8dc7/his-booking/form" target="_blank" rel="noopener">網路預約掛號</a></div>
+<a class="btn ghost" href="tel:+88633814166">📞 電話預約 03-381-4166</a></div>
 <div class="card" id="jarder"><h3>嘉德良醫診所</h3>
 <p>🗓️ 週五下午與晚上（全預約制）<br>📍 台北市中正區衡陽路 20 號 5 樓<br>📞 02-2388-2389</p>
 <a class="btn" href="https://www.jarder.com.tw/" target="_blank" rel="noopener">官方網站</a></div>
