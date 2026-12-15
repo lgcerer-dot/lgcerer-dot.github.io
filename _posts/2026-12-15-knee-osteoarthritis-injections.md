@@ -12,31 +12,11 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 <h2>一、膝關節退化，到底是哪裡在痛？</h2>
 <p>很多人以為膝蓋痛就是「軟骨磨損」，但<strong>軟骨本身沒有神經</strong>，並不會直接產生痛覺。點點看下面的圖，認識真正會痛的地方：</p>
 
-<div class="ix" data-hotspots>
-  <p class="ix-title">🦵 互動圖解：膝蓋的疼痛來源</p>
-  <p class="ix-hint">點擊圖上的紅點</p>
-  <div class="hs-wrap">
-    <svg viewBox="0 0 300 380" aria-label="膝關節正面示意圖">
-      <path d="M95 0 L205 0 L210 120 Q215 165 150 170 Q85 165 90 120 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M92 380 L208 380 L212 240 Q215 205 150 200 Q85 205 88 240 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M90 160 Q150 182 210 160 L212 210 Q150 190 88 210 Z" fill="#f6d5c2" opacity=".9"/>
-      <ellipse cx="150" cy="140" rx="32" ry="38" fill="#ead2a8" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M80 140 Q55 185 82 230" fill="none" stroke="#f0a35e" stroke-width="5" stroke-dasharray="6 5"/>
-      <path d="M220 140 Q245 185 218 230" fill="none" stroke="#f0a35e" stroke-width="5" stroke-dasharray="6 5"/>
-      <ellipse cx="105" cy="265" rx="20" ry="13" fill="#f6c95f" opacity=".85"/>
-      <g data-spot="synovium"><circle cx="150" cy="190" r="14"/><text x="150" y="195" text-anchor="middle">1</text></g>
-      <g data-spot="bone"><circle cx="185" cy="230" r="14"/><text x="185" y="235" text-anchor="middle">2</text></g>
-      <g data-spot="bursa"><circle cx="105" cy="265" r="14"/><text x="105" y="270" text-anchor="middle">3</text></g>
-      <g data-spot="nerve"><circle cx="66" cy="160" r="14"/><text x="66" y="165" text-anchor="middle">4</text></g>
-      <g data-spot="patella"><circle cx="150" cy="120" r="14"/><text x="150" y="125" text-anchor="middle">5</text></g>
-    </svg>
-    <div class="hs-panel"><h4>請點擊圖上的數字</h4><p>每個位置代表一種常見的膝蓋疼痛來源。</p></div>
-  </div>
-  <template data-info="synovium"><h4>① 滑膜與關節腔</h4><p>關節內襯的滑膜受刺激而發炎、腫脹、積水，造成脹痛與早上起床的僵硬感。這是<strong>類固醇注射</strong>效果最明顯的情況。</p></template>
-  <template data-info="bone"><h4>② 軟骨下骨</h4><p>軟骨變薄後，下方骨頭承受更大的壓力，可能出現骨髓水腫，走路、負重時特別痛。</p></template>
-  <template data-info="bursa"><h4>③ 鵝足滑囊</h4><p>位在膝蓋內側下方，常和膝關節退化一起發炎，按壓會痛。可在<strong>超音波導引</strong>下精準注射。</p></template>
-  <template data-info="nerve"><h4>④ 膝神經（genicular nerves）</h4><p>膝蓋周圍有數條膝神經（圖中橘色虛線），負責把疼痛訊號傳回大腦，是<strong>膝神經阻斷與射頻治療</strong>的作用目標。</p></template>
-  <template data-info="patella"><h4>⑤ 髕骨（膝蓋骨）周圍</h4><p>髕骨與股骨之間的軟骨磨損、周圍肌腱發炎，常造成上下樓梯、蹲下時前膝疼痛。</p></template>
+<div class="ix model-wrap">
+  <p class="ix-title">🦵 互動 3D 模型：膝蓋的疼痛來源</p>
+  <p class="ix-hint">上方按鈕切換軟骨、關節積液、鵝足滑囊、膝神經；點擊發亮的構造會出現病理變化（例如軟骨變薄長骨刺、髕上囊積水鼓起），再點一下看對應的注射治療。</p>
+  <iframe class="model-frame" src="{{ '/model/knee/' | relative_url }}?s=cart" title="互動 3D 模型：膝關節" loading="lazy" allowfullscreen></iframe>
+  <p class="ix-hint" style="margin:8px 0 0">真人右膝 3D 模型（前內側觀）：可拖曳旋轉、縮放。網格來源 BodyParts3D © DBCLS（CC BY-SA 2.1 JP），軟骨、滑囊、膝神經為示意。<a href="{{ '/model/knee/' | relative_url }}?s=cart" target="_blank" rel="noopener">全螢幕開啟</a></p>
 </div>
 
 <p>所以同樣是 X 光上的「中度退化」，有人幾乎不痛，有人卻寸步難行。治療的重點，是找出您目前主要的疼痛來源。</p>

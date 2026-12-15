@@ -12,30 +12,11 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 <h2>一、不同節段，痛在不同地方</h2>
 <p>頸椎小面關節的疼痛常會「轉移」到頭部、肩膀或肩胛骨，不同節段有不同的分布。點點看下面的圖：</p>
 
-<div class="ix" data-hotspots>
-  <p class="ix-title">🧠 互動圖解：頸椎小面關節的疼痛分布</p>
-  <p class="ix-hint">點擊圖上的節段（背面觀）</p>
-  <div class="hs-wrap">
-    <svg viewBox="0 0 300 330" aria-label="頭頸肩背面示意圖">
-      <ellipse cx="150" cy="70" rx="58" ry="66" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M120 125 L180 125 L186 190 L114 190 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M114 185 Q60 190 20 230 L20 330 L280 330 L280 230 Q240 190 186 185 Z" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M150 128 L150 330" stroke="#c9a77a" stroke-width="3" stroke-dasharray="4 6"/>
-      <path d="M95 235 L130 230 L125 315 L90 300 Z" fill="#ead2a8" stroke="#8a5a2b" stroke-width="2"/>
-      <path d="M205 235 L170 230 L175 315 L210 300 Z" fill="#ead2a8" stroke="#8a5a2b" stroke-width="2"/>
-      <g data-spot="c23"><circle cx="150" cy="105" r="15"/><text x="150" y="110" text-anchor="middle">C2</text></g>
-      <g data-spot="c34"><circle cx="178" cy="150" r="15"/><text x="178" y="155" text-anchor="middle">C3</text></g>
-      <g data-spot="c45"><circle cx="122" cy="172" r="15"/><text x="122" y="177" text-anchor="middle">C4</text></g>
-      <g data-spot="c56"><circle cx="230" cy="215" r="15"/><text x="230" y="220" text-anchor="middle">C5</text></g>
-      <g data-spot="c67"><circle cx="110" cy="270" r="15"/><text x="110" y="275" text-anchor="middle">C6</text></g>
-    </svg>
-    <div class="hs-panel"><h4>請點擊圖上的節段</h4><p>看看每個節段的小面關節痛常會跑到哪裡。</p></div>
-  </div>
-  <template data-info="c23"><h4>C2-3 小面關節</h4><p>痛在<strong>後腦勺、枕部</strong>，常引起從後頸延伸到頭部的頭痛，也就是「頸因性頭痛」的重要來源之一。</p></template>
-  <template data-info="c34"><h4>C3-4 小面關節</h4><p>痛在<strong>後頸上半部、兩側</strong>，有時延伸到枕部。</p></template>
-  <template data-info="c45"><h4>C4-5 小面關節</h4><p>痛在<strong>後頸下半部與頸肩交界</strong>。</p></template>
-  <template data-info="c56"><h4>C5-6 小面關節</h4><p>痛在<strong>肩膀上方、肩胛骨上緣</strong>，常被誤以為是肩膀問題。</p></template>
-  <template data-info="c67"><h4>C6-7 小面關節</h4><p>痛在<strong>肩胛骨內側與上背部</strong>。</p></template>
+<div class="ix model-wrap">
+  <p class="ix-title">🧠 互動 3D 模型：頸椎小面關節發炎與疼痛分布</p>
+  <p class="ix-hint">上方按鈕切換 C2-3 到 C6-7；點擊頸椎左後方發亮的小面關節，會出現發炎與骨刺，右上角同時顯示這一節常見的疼痛分布；再點一下看內側支射頻治療。</p>
+  <iframe class="model-frame" src="{{ '/model/neck/' | relative_url }}?lv=C2C3" title="互動 3D 模型：頸椎小面關節" loading="lazy" allowfullscreen></iframe>
+  <p class="ix-hint" style="margin:8px 0 0">真人頸椎 3D 模型：可拖曳旋轉、縮放。網格來源 BodyParts3D © DBCLS（CC BY-SA 2.1 JP），關節囊、內側支神經、疼痛分布圖為示意。<a href="{{ '/model/neck/' | relative_url }}?lv=C2C3" target="_blank" rel="noopener">全螢幕開啟</a></p>
 </div>
 <p>疼痛分布每個人略有不同，且相鄰節段會互相重疊，所以需要醫師進一步檢查確認。</p>
 

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>頸椎小面關節互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>
+#map{position:absolute;right:10px;top:48px;width:150px;background:rgba(36,26,20,.82);border-radius:10px;padding:6px}
+#map svg{width:100%;height:auto;display:block}
+#map .z{fill:#ff2a2a;opacity:0;transition:opacity .4s}
+#map .z.on{opacity:.85}
+#map p{margin:2px 0 0;font-size:11px;text-align:center;color:#c9b2a2}
+@media(max-width:600px){#map{width:105px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人頸椎網格中…</div>
+<div id="bar">
+  <button data-lv="C2C3">C2-3</button><button data-lv="C3C4">C3-4</button><button data-lv="C4C5">C4-5</button><button data-lv="C5C6">C5-6</button><button data-lv="C6C7">C6-7</button>
+  <button id="reset">恢復正常</button>
+</div>
+<div id="map"><svg viewBox="0 0 120 130" aria-label="疼痛分布圖">
+  <ellipse cx="60" cy="30" rx="22" ry="25" fill="#f3e3c3"/>
+  <rect x="49" y="50" width="22" height="18" fill="#f3e3c3"/>
+  <path d="M49 66 Q20 68 6 84 L6 130 L114 130 L114 84 Q100 68 71 66 Z" fill="#f3e3c3"/>
+  <path class="z" data-z="C2C3" d="M40 26 Q60 10 80 26 Q80 50 60 52 Q40 50 40 26Z"/>
+  <path class="z" data-z="C3C4" d="M44 44 L76 44 L74 62 L46 62Z"/>
+  <path class="z" data-z="C4C5" d="M46 58 L74 58 Q84 66 88 72 L32 72 Q36 66 46 58Z"/>
+  <path class="z" data-z="C5C6" d="M30 70 Q12 76 8 88 L46 88 L50 72Z M90 70 Q108 76 112 88 L74 88 L70 72Z"/>
+  <path class="z" data-z="C6C7" d="M28 88 L50 86 L50 120 L30 116Z M92 88 L70 86 L70 120 L90 116Z"/>
+</svg><p>疼痛分布（背面）</p></div>
+<div id="info"><h4>點擊發亮的小面關節</h4><p>點一下出現發炎與骨刺，再點一下看內側支射頻治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。小面關節囊、內側支、疼痛分布為示意。<br>衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js"></script>
+<script>
+(async () => {
+const {v3, C, mat, glow, tubeGeo, sph, setup, loadPack, tween, stepTweens, clicker} = EDU;
+const $ = s => document.querySelector(s);
+const {renderer, scene, camera, controls} = setup($('#stage'));
+const AREA = {C2C3: '後腦勺、枕部（頸因性頭痛）', C3C4: '後頸上半部與兩側', C4C5: '後頸下半部、頸肩交界', C5C6: '肩膀上方、肩胛骨上緣', C6C7: '肩胛骨內側、上背部'};
+const S = {}, clickables = [];
+let cur = 'C2C3', pulseT = 0;
+try {
+  const {man, geos} = await loadPack('./');
+  for (const id in geos) {
+    const disc = id.startsWith('disc');
+    const m = new THREE.Mesh(geos[id], disc ? glow(C.disc, {emissiveIntensity: .15}) : mat(C.bone)); scene.add(m);
+  }
+  const F = man.facets;
+  const lv = ['C2C3', 'C3C4', 'C4C5', 'C5C6', 'C6C7'];
+  lv.forEach((k, i) => {
+    const p = v3(...F[k + 'L']);
+    const cap = new THREE.Mesh(sph, glow(C.joint)); cap.position.copy(p).add(v3(2, 0, -1)); cap.scale.set(4.5, 3.2, 5); cap.rotation.x = -.6;
+    cap.userData.k = k; scene.add(cap); clickables.push(cap);
+    const spurs = [[4, 2, -3], [3, -3, -4], [1, 3, -5]].map(d => { const s = new THREE.Mesh(new THREE.ConeGeometry(1.5, 5, 14), mat(C.bone)); s.position.copy(cap.position).add(v3(...d)); s.lookAt(s.position.clone().add(v3(...d))); s.rotateX(Math.PI / 2); s.scale.setScalar(.01); scene.add(s); return s; });
+    // 內側支：繞過關節柱腰部（相鄰兩個關節之間）
+    const nb = F[lv[i + 1] ? lv[i + 1] + 'L' : 'C7T1L'];
+    const w = p.clone().lerp(v3(...nb), .5).add(v3(5, 0, -3));
+    const mb = new THREE.Mesh(tubeGeo([w.clone().add(v3(9, 4, 10)), w.clone().add(v3(3, 1, 3)), w, w.clone().add(v3(-3, -2, -10))], 1.3), glow(C.nerve, {depthTest: false, transparent: true, opacity: .95}));
+    mb.renderOrder = 6; mb.visible = false; scene.add(mb);
+    const needle = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 70, 10), mat('#d9d9e0', {metalness: .8, roughness: .25}));
+    const dir = v3(.55, .1, -.83).normalize(); needle.position.copy(w).addScaledVector(dir, 35); needle.quaternion.setFromUnitVectors(v3(0, 1, 0), dir); needle.visible = false; scene.add(needle);
+    S[k] = {stage: 0, cap, spurs, mb, needle, p: cap.position.clone()};
+  });
+  $('#status').style.display = 'none';
+} catch (e) { $('#status').textContent = '模型載入失敗：' + e.message; return; }
+
+const TXT = k => [
+  [`${k.slice(0, 2)}-${k.slice(3)} 小面關節（正常）`, '頸椎後方左右成對的小關節，負責轉頭與抬頭。點一下看退化發炎。'],
+  [`① ${k.slice(0, 2)}-${k.slice(3)} 小面關節發炎、骨刺`, `關節囊發炎腫脹（紅色）、邊緣長骨刺，轉頭、抬頭時疼痛。疼痛常轉移到：<b>${AREA[k]}</b>（右上圖紅色區）。黃色是傳遞關節疼痛的內側支神經。再點一下看治療。`],
+  ['② 內側支阻斷／射頻治療', '在影像導引下，針尖放到內側支神經旁：先用局部麻醉藥阻斷確認，有效後可用射頻阻斷疼痛訊號（神經變灰）。治療目標是止痛、恢復活動，仍需搭配運動。再點一下恢復正常。']
+];
+function info(a) { $('#info').innerHTML = `<h4>${a[0]}</h4><p>${a[1]}</p>`; }
+function setStage(k, st) {
+  const s = S[k]; s.stage = st;
+  s.cap.material.color.set(st === 1 ? C.red : C.joint); s.cap.material.emissive.set(st === 1 ? C.red : C.joint);
+  tween(s.cap.scale, st === 1 ? {x: 6, y: 4.3, z: 6.5} : {x: 4.5, y: 3.2, z: 5});
+  s.spurs.forEach(m => tween(m.scale, st >= 1 ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01}));
+  s.mb.visible = st >= 1; s.mb.material.color.set(st === 2 ? C.gray : C.nerve); s.mb.material.emissive.set(st === 2 ? '#333' : C.nerve);
+  s.needle.visible = st === 2;
+  document.querySelectorAll('#map .z').forEach(z => z.classList.toggle('on', z.dataset.z === k && st === 1));
+  info(TXT(k)[st]);
+}
+let fly = null;
+function focus(k, doFly = true) {
+  cur = k; document.querySelectorAll('#bar [data-lv]').forEach(b => b.classList.toggle('on', b.dataset.lv === k));
+  info(TXT(k)[S[k].stage]);
+  document.querySelectorAll('#map .z').forEach(z => z.classList.toggle('on', z.dataset.z === k && S[k].stage === 1));
+  const t = S[k].p.clone().add(v3(-10, -8, 0)), pos = t.clone().add(v3(175, 15, -205));
+  if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: t, t: 0}; else { camera.position.copy(pos); controls.target.copy(t); }
+}
+clicker(renderer, camera, clickables, o => { const k = o.userData.k; if (k !== cur) focus(k, false); setStage(k, (S[k].stage + 1) % 3); });
+document.querySelectorAll('#bar [data-lv]').forEach(b => b.onclick = () => focus(b.dataset.lv));
+$('#reset').onclick = () => Object.keys(S).forEach(k => setStage(k, 0));
+window.__model = {setStage, focus};
+const q = new URLSearchParams(location.search).get('lv'); focus(S[q] ? q : 'C2C3', false);
+const clock = new THREE.Clock();
+(function tick() {
+  const dt = Math.min(clock.getDelta(), .05); pulseT += dt; stepTweens(dt);
+  if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const e = 1 - Math.pow(1 - fly.t, 3); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
+  const pulse = .55 + .45 * Math.sin(pulseT * 5);
+  for (const k in S) if (S[k].stage === 1) S[k].cap.material.emissiveIntensity = .25 + .45 * pulse;
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+})();
+})();
+</script>
+</body>
+</html>

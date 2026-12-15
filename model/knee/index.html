@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>膝關節互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人膝關節網格中…</div>
+<div id="bar">
+  <button data-k="cart">軟骨磨損</button><button data-k="eff">關節積液</button><button data-k="pes">鵝足滑囊</button><button data-k="gn">膝神經</button>
+  <button id="reset">恢復正常</button>
+</div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看注射治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右膝，從前內側看。網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。軟骨、滑囊、神經為示意。<br>衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js"></script>
+<script>
+(async () => {
+const {v3, C, mat, glow, tubeGeo, sph, setup, loadPack, extreme, tween, stepTweens, clicker} = EDU;
+const $ = s => document.querySelector(s);
+const {renderer, scene, camera, controls} = setup($('#stage'));
+renderer.localClippingEnabled = true;
+const clip = [new THREE.Plane(v3(0, -1, 0), 150), new THREE.Plane(v3(0, 1, 0), 150)];
+const S = {}, clickables = [];
+let cur = 'cart', pulseT = 0;
+const needle = (tip, dir, len = 80) => { const n = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, len, 10), mat('#d9d9e0', {metalness: .8, roughness: .25})); dir = dir.clone().normalize(); n.position.copy(tip).addScaledVector(dir, len / 2); n.quaternion.setFromUnitVectors(v3(0, 1, 0), dir); n.visible = false; scene.add(n); return n; };
+const cones = (pts) => pts.map(([p, d]) => { const s = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 14), mat(C.bone)); s.position.copy(p); s.quaternion.setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()); s.scale.setScalar(.01); scene.add(s); return s; });
+try {
+  const {geos} = await loadPack('./');
+  for (const id in geos) scene.add(new THREE.Mesh(geos[id], mat(C.bone, {clippingPlanes: clip, side: THREE.DoubleSide})));
+  const fem = geos.femur, tib = geos.tibia;
+  // 軟骨（示意）：內外側脛骨平台
+  const pad = (x, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 40), glow(c, {emissiveIntensity: .25})); m.position.set(x, -.5, -7); m.scale.set(18, 4, 22); scene.add(m); return m; };
+  const cm = pad(26, C.cart), cl = pad(-8, C.cart); cm.userData.k = 'cart'; clickables.push(cm);
+  const mf = extreme(fem, 4, 12, 1), mt = extreme(tib, -9, -4, 1);
+  S.cart = {objs: [cm], cm, cl, spurs: cones([[mf, v3(1, -.3, 0)], [mt, v3(1, .3, 0)], [mt.clone().add(v3(-4, 0, 9)), v3(.7, .3, .7)]]), nd: needle(v3(14, 6, 10), v3(.2, .45, 1)), at: v3(22, 2, -4), cam: v3(190, 25, 170)};
+  // 髕上囊積液（示意）
+  const eff = new THREE.Mesh(sph, glow('#ffc9a8', {emissiveIntensity: .2})); eff.position.set(3, 48, 18); eff.scale.set(22, 16, 5); eff.userData.k = 'eff'; scene.add(eff); clickables.push(eff);
+  S.eff = {objs: [eff], eff, nd: needle(v3(-12, 48, 20), v3(-1, .1, .35)), at: v3(3, 30, 10), cam: v3(120, 70, 360)};
+  // 鵝足滑囊（示意）
+  const pp = extreme(tib, -48, -40, 1); const pes = new THREE.Mesh(sph, glow('#ffd9a0', {emissiveIntensity: .25})); pes.position.copy(pp).add(v3(3, 0, 4)); pes.scale.set(4, 7, 7); pes.userData.k = 'pes'; scene.add(pes); clickables.push(pes);
+  const tend = new THREE.Mesh(tubeGeo([pp.clone().add(v3(8, 70, -30)), pp.clone().add(v3(9, 25, -18)), pp.clone().add(v3(6, 0, 4)), pp.clone().add(v3(-4, -15, 16))], 2.2), mat('#e9d7c0', {roughness: .7})); scene.add(tend);
+  S.pes = {objs: [pes], pes, nd: needle(pes.position.clone().add(v3(3, 0, 3)), v3(1, .1, .6)), at: pp.clone(), cam: v3(280, 0, 200)};
+  // 膝神經：上內、上外、下內（示意）
+  const gnP = [['上內側', extreme(fem, 40, 50, 1)], ['上外側', extreme(fem, 40, 50, -1)], ['下內側', extreme(tib, -25, -15, 1)]];
+  const gn = gnP.map(([n, p]) => { const out = p.x > 0 ? 1 : -1; const g = new THREE.Mesh(tubeGeo([p.clone().add(v3(out * 1, 14, -14)), p.clone().add(v3(out * 1.5, 0, 0)), p.clone().add(v3(out * 1, -6, 12))], 1.3), glow(C.nerve, {depthTest: false, transparent: true, opacity: .95})); g.renderOrder = 6; g.userData.k = 'gn'; scene.add(g); clickables.push(g); return g; });
+  S.gn = {objs: gn, gn, nds: gnP.map(([n, p]) => needle(p.clone().add(v3(p.x > 0 ? 2 : -2, 0, 0)), v3(p.x > 0 ? .5 : -.5, 0, 1), 70)), at: v3(5, 10, 0), cam: v3(200, 40, 330)};
+  $('#status').style.display = 'none';
+} catch (e) { $('#status').textContent = '模型載入失敗：' + e.message; return; }
+
+const TXT = {
+  cart: [['膝關節軟骨（正常）', '藍色是覆蓋在脛骨平台上的軟骨，像避震墊。點一下看退化性關節炎的變化。'],
+    ['① 退化性關節炎：軟骨變薄、骨刺', '內側軟骨磨薄（最常見）、骨頭邊緣長骨刺，走路、上下樓梯痛，早上起床會僵硬。再點一下看注射。'],
+    ['② 關節腔注射', '依程度可考慮玻尿酸、PRP（高濃度血小板血漿）或短期使用類固醇，目的在減輕疼痛、改善活動；仍需搭配肌力訓練與體重控制。再點一下恢復正常。']],
+  eff: [['髕上囊（正常）', '髕骨上方的關節囊空間，平常只有少量關節液。點一下看積水。'],
+    ['① 關節積液（膝蓋積水）', '關節發炎時滑膜分泌過多液體，髕上囊鼓起（紅色），膝蓋腫脹、彎不下去。再點一下看治療。'],
+    ['② 抽吸與注射', '可在超音波導引下抽出積液、送檢找原因，必要時同時注射藥物減輕發炎。再點一下恢復正常。']],
+  pes: [['鵝足滑囊（正常）', '膝蓋內側下方，三條肌腱附著處下面的小滑囊。點一下看發炎。'],
+    ['① 鵝足滑囊炎', '滑囊發炎腫脹（紅色），膝蓋內下方壓痛，上下樓梯、起身時痛，常和退化性關節炎一起出現。再點一下看治療。'],
+    ['② 超音波導引注射', '在超音波下把針準確放進滑囊注射藥物，再搭配大腿內側與臀部肌力訓練。再點一下恢復正常。']],
+  gn: [['膝神經（正常）', '黃色是負責傳遞膝關節疼痛的感覺神經分支（上內、上外、下內）。點一下看疼痛訊號。'],
+    ['① 膝神經傳遞慢性疼痛', '長期關節炎時，這些神經不斷把疼痛訊號往上傳（紅色閃爍）。適合不想或暫時無法開刀的慢性膝痛。再點一下看治療。'],
+    ['② 膝神經阻斷／射頻治療', '在影像導引下把針放到三條神經旁，先阻斷測試，有效後可做射頻，阻斷疼痛訊號（神經變灰）。不會改變關節本身的結構。再點一下恢復正常。']]
+};
+function info(a) { $('#info').innerHTML = `<h4>${a[0]}</h4><p>${a[1]}</p>`; }
+const col = (m, c) => { m.material.color.set(c); m.material.emissive.set(c); };
+function setStage(k, st) {
+  const s = S[k]; s.stage = st;
+  if (k === 'cart') { tween(s.cm.scale, {y: st ? 1.2 : 4}); col(s.cm, st ? C.red : C.cart); s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
+  if (k === 'eff') { tween(s.eff.scale, st ? {x: 28, y: 22, z: 11} : {x: 22, y: 16, z: 5}); col(s.eff, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#ffc9a8'); s.nd.visible = st === 2; }
+  if (k === 'pes') { tween(s.pes.scale, st ? {x: 6, y: 11, z: 11} : {x: 4, y: 7, z: 7}); col(s.pes, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#ffd9a0'); s.nd.visible = st === 2; }
+  if (k === 'gn') { s.gn.forEach(g => col(g, st === 1 ? C.red : st === 2 ? C.gray : C.nerve)); s.nds.forEach(n => n.visible = st === 2); }
+  if (k === cur) info(TXT[k][st]);
+}
+let fly = null;
+function focus(k, doFly = true) {
+  cur = k; document.querySelectorAll('#bar [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  info(TXT[k][S[k].stage || 0]);
+  const t = S[k].at, pos = t.clone().add(S[k].cam);
+  if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: t, t: 0}; else { camera.position.copy(pos); controls.target.copy(t); }
+}
+for (const k in S) S[k].stage = 0;
+clicker(renderer, camera, clickables, o => { const k = o.userData.k; if (k !== cur) focus(k); setStage(k, (S[k].stage + 1) % 3); });
+document.querySelectorAll('#bar [data-k]').forEach(b => b.onclick = () => focus(b.dataset.k));
+$('#reset').onclick = () => Object.keys(S).forEach(k => setStage(k, 0));
+window.__model = {setStage, focus};
+const q = new URLSearchParams(location.search).get('s'); focus(S[q] ? q : 'cart', false);
+const clock = new THREE.Clock();
+(function tick() {
+  const dt = Math.min(clock.getDelta(), .05); pulseT += dt; stepTweens(dt);
+  if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const e = 1 - Math.pow(1 - fly.t, 3); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
+  const pulse = .55 + .45 * Math.sin(pulseT * 5), I = .25 + .5 * pulse;
+  if (S.cart.stage === 1) S.cart.cm.material.emissiveIntensity = I;
+  if (S.eff.stage === 1) S.eff.eff.material.emissiveIntensity = I;
+  if (S.pes.stage === 1) S.pes.pes.material.emissiveIntensity = I;
+  if (S.gn.stage === 1) S.gn.gn.forEach(g => g.material.emissiveIntensity = I);
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+})();
+})();
+</script>
+</body>
+</html>
