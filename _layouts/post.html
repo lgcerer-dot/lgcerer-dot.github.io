@@ -1,10 +1,12 @@
 ---
 layout: default
 ---
-<article class="wrap post">
+<div class="page-band"><div class="wrap" style="max-width:760px">
   <p class="post-meta">{% if page.categories contains 'papers' %}本週精選論文{% else %}衛教文章{% endif %}・{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}{% if page.read_time %}・約 {{ page.read_time }} 分鐘閱讀{% endif %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+</div></div>
+<article class="wrap post">
   <div class="post-body">{{ content }}</div>
   <aside class="note">本文為一般衛教資訊，不構成個人醫療建議。是否適合接受注射或其他治療，需經醫師評估。</aside>
   <p><a href="{% if page.categories contains 'papers' %}{{ '/papers/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}">← 回到列表</a></p>

@@ -59,3 +59,17 @@ details summary{cursor:pointer;font-weight:600}details[open] summary{color:var(-
 .timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.timeline div{flex:1;min-width:120px;background:var(--soft);border-radius:10px;padding:10px;font-size:.9rem;border-top:4px solid var(--brand)}
 .timeline b{display:block;color:var(--brand)}
 @media(max-width:700px){.hs-wrap{grid-template-columns:1fr}.tab-pane dl{grid-template-columns:1fr}}
+/* ===== 橘色加強（約 30%） ===== */
+.site-header{background:var(--brand);border-bottom:0}
+.brand,.brand-name{color:#fff}.brand-sub{color:#fbe0cf}
+nav a{color:#fff}nav a:hover{color:#ffe2cf}
+.hero{background:linear-gradient(135deg,#ec9a6e 0%,#f4b48c 55%,#f9d2b4 100%);border-bottom:0}
+.hero .post-meta{color:#6b3a22}.hero p{color:#5a3523}
+.hero .btn{background:#3d2a1f}.hero .btn:hover{background:#000}
+.hero .btn.ghost{background:rgba(255,255,255,.35);color:#3d2a1f;border-color:#3d2a1f}
+.band{background:#f3c09c!important;border:0!important}
+.band .list li{border-color:#e6a57c}.band .list .meta,.band .list p{color:#5a3523}
+.card{border-top:5px solid var(--brand)}
+.site-footer{background:var(--brand-d);color:#fde6d6}.site-footer .disclaimer{color:#f6c9ab}
+.page-band{background:linear-gradient(135deg,#ec9a6e,#f6c19d);padding:34px 0 30px}
+.page-band h1,.page-band .post-meta,.page-band .lead{color:#3d2a1f}
