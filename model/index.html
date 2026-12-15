@@ -30,6 +30,7 @@ canvas{display:block;touch-action:none}
   <button data-scene="disc">椎間盤</button>
   <button data-scene="facet">小面關節</button>
   <button data-scene="sij">薦髂關節</button>
+  <button data-scene="slip">腰椎滑脫</button>
   <button id="reset">全部恢復正常</button>
 </div>
 <div id="legend">
@@ -139,6 +140,14 @@ function build(man, bin) {
   const line = SAC.sijL.line.map(SW);
   const sij = new THREE.Mesh(tubeGeo(line, 3.2), Object.assign(glow(C.joint), {depthTest: false, transparent: true, opacity: .95})); sij.renderOrder = 5; scene.add(sij); sij.userData.kind = 'sij'; clickables.push(sij);
   const sijC = SW(SAC.sijL.c);
+  /* === 4. 腰椎滑脫 L4 往前滑（退化性） === */
+  const upper = ['L1', 'L2', 'L3', 'L4', 'discL1L2', 'discL2L3', 'discL3L4'].map(id => meshes[id]);
+  const l4 = meshes.L4; l4.userData.kind = 'slip'; clickables.push(l4);
+  l4.material = mat(C.bone, {emissive: C.joint, emissiveIntensity: .12});
+  const sh = {z: 0}; // 往前滑的距離（mm）
+  const fwd = L('L4', 0, 0, 1).sub(L('L4', 0, 0, 0)).normalize();
+  S.slip = {stage: 0, upper, l4, sh, fwd, base: upper.map(m => m.position.clone()), roots: [roots.L5L, roots.L5R],
+    cam: () => ({pos: L('L4', 340, -15, 0), target: L('L4', -10, -15, 5)})};
   S.sij = {stage: 0, sij, cam: () => ({pos: sijC.clone().add(v3(140, 160, -420)), target: sijC.clone().add(v3(-25, 15, 0))})};
 }
 
@@ -152,6 +161,11 @@ const TXT = {
   facet: [
     ['L4-5 小面關節（正常）', '脊椎後方左右成對的小關節，負責後仰與旋轉。點一下看退化變化。'],
     ['① 小面關節發炎、骨刺增生', '關節囊發炎腫脹（紅色），邊緣長出骨刺。後仰、轉身時疼痛加重。黃色的是負責傳遞關節疼痛的「內側支」神經：內側支阻斷與射頻治療就是針對它。再點一下恢復。']
+  ],
+  slip: [
+    ['L4 腰椎（正常）', '正常時每一節椎體前後對齊。點一下看「退化性腰椎滑脫」。'],
+    ['① L4 往前滑脫，壓迫神經', 'L4-5 小面關節與椎間盤退化、鬆動，L4 相對 L5 往前滑（紅色），椎管與側隱窩變窄，壓迫往下走的 L5 神經根（紅色閃爍）。常見症狀是腰痛，以及走一段路就腿痠麻、要坐下休息（間歇性跛行）。另一種常見類型是年輕時椎弓「峽部」斷裂造成的滑脫。再點一下看治療方向。'],
+    ['② 治療方向', '多數先以運動訓練、藥物與活動調整為主。腿麻痛明顯時，可評估影像導引的硬膜外注射或神經根阻斷；以腰痛為主時，可評估小面關節或內側支阻斷、射頻。滑脫持續進展、神經症狀加重或大小便異常，需要評估手術。效果因人而異，需經醫師評估。再點一下恢復正常。']
   ],
   sij: [
     ['左側薦髂關節（正常）', '連接薦骨與髂骨的關節，把上半身重量傳到下肢。點一下看發炎變化。'],
@@ -173,6 +187,11 @@ function setStage(k, st) {
     s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01}, 1));
     tween(s.cap.scale, st ? {x: 7, y: 10, z: 6.5} : {x: 5, y: 8, z: 4.5}, .9);
     s.mbs.forEach(m => m.visible = !!st);
+  }
+  if (k === 'slip') {
+    tween(s.sh, {z: st ? 11 : 0}, 1.1);
+    s.l4.material.emissive.set(st === 1 ? C.red : C.joint); s.l4.material.emissiveIntensity = st === 1 ? .35 : .12;
+    s.roots.forEach(r => { r.material.color.set(st === 1 ? C.red : C.nerve); r.material.emissive.set(st === 1 ? C.red : C.nerve); });
   }
   if (k === 'sij') {
     s.sij.material.color.set(st ? C.red : C.joint); s.sij.material.emissive.set(st ? C.red : C.joint);
@@ -223,6 +242,7 @@ function tick() {
   }
   if (S.facet && S.facet.stage) S.facet.cap.material.emissiveIntensity = .25 + .45 * pulse;
   if (S.sij && S.sij.stage) S.sij.sij.material.emissiveIntensity = .25 + .45 * pulse;
+  if (S.slip) { const sl = S.slip; sl.upper.forEach((m, i) => m.position.copy(sl.base[i]).addScaledVector(sl.fwd, sl.sh.z)); if (sl.stage === 1) { sl.l4.material.emissiveIntensity = .2 + .4 * pulse; sl.roots.forEach(r => r.material.emissiveIntensity = .3 + .6 * pulse); } }
   if (S.disc) { const s = S.disc; s.herni.position.lerpVectors(s.from, s.to, s.hs.k); s.herni.scale.set(s.hs.s, s.hs.s * .85, s.hs.s * .9); }
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 }
