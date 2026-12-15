@@ -8,6 +8,6 @@ permalink: /:categories/:year/:month/:day/:title/
 doctor:
   name: 戴震宇
   title: 疼痛科・麻醉科 雙專科醫師
-  clinic: 雙和醫院｜嘉德良醫｜生生優動
+  clinic: 雙和醫院｜嘉德良醫｜生生優動｜玥河診所
   threads: ""
 exclude: [README.md, Gemfile, Gemfile.lock]
