@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腰薦椎互動病理模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人解剖網格中…</div>
+<div id="bar">
+  <button data-scene="disc">椎間盤</button>
+  <button data-scene="facet">小面關節</button>
+  <button data-scene="sij">薦髂關節</button>
+  <button id="reset">全部恢復正常</button>
+</div>
+<div id="legend">
+  <div><i style="background:#f3e7c9"></i>骨骼</div>
+  <div><i style="background:#1fb5ff"></i>椎間盤</div>
+  <div><i style="background:#ffd400"></i>神經</div>
+  <div><i style="background:#ff8a00"></i>硬膜囊</div>
+  <div><i style="background:#ff2a2a"></i>發炎／受壓</div>
+</div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下會出現病理變化，再點一下進入下一階段。可拖曳旋轉、滾輪或雙指縮放。</p></div>
+<div id="hint">網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。神經根、硬膜囊、小面關節囊、內側支為示意構造。<br>衛教示意用，不能取代醫師診斷。</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const LV = ['L1', 'L2', 'L3', 'L4', 'L5'];
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#241a14');
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 5000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .08;
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x3a2a20, .75));
+const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(-300, 400, -500); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffe2cc, .45); fill.position.set(400, 100, 400); scene.add(fill);
+const back = new THREE.DirectionalLight(0xffffff, .35); back.position.set(0, -200, -600); scene.add(back);
+
+const C = {bone: '#f3e7c9', disc: '#1fb5ff', nerve: '#ffd400', dura: '#ff8a00', red: '#ff2a2a', joint: '#ffb070'};
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .55, metalness: 0}, o));
+const glow = c => mat(c, {emissive: c, emissiveIntensity: .35, roughness: .35});
+const tubeGeo = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(30, pts.length * 20), r, 14, false);
+const sph = new THREE.SphereGeometry(1, 40, 24);
+
+/* ---- 框架與標記 ---- */
+const lvNode = {}; LV.forEach(n => { lvNode[n] = new THREE.Group(); scene.add(lvNode[n]); });
+const sac = new THREE.Group(); scene.add(sac);
+let LM, SAC;
+const L = (n, x, y, z) => lvNode[n].localToWorld(v3(x, y, z));
+const SW = p => sac.localToWorld(v3(...p));
+function applyFrames(man) {
+  for (const n of [...LV, 'sac']) {
+    const f = man.frames[n], R = f.R, g = n === 'sac' ? sac : lvNode[n];
+    new THREE.Matrix4().makeBasis(v3(R[0][0], R[1][0], R[2][0]), v3(R[0][1], R[1][1], R[2][1]), v3(R[0][2], R[1][2], R[2][2])).setPosition(v3(...f.o)).decompose(g.position, g.quaternion, g.scale);
+  }
+  LM = man.LM; SAC = man.SAC; scene.updateMatrixWorld(true);
+}
+
+/* ---- 可點擊構造與病理狀態 ---- */
+const clickables = [], hips = [];
+const S = {}; // scene state
+let pulseT = 0;
+function info(h, p) { $('#info').innerHTML = `<h4>${h}</h4><p>${p}</p>`; }
+function tween(obj, to, dur = .9) { obj._tw = {from: Object.assign({}, ...Object.keys(to).map(k => ({[k]: obj[k]}))), to, t: 0, dur}; tweens.add(obj); }
+const tweens = new Set();
+function stepTweens(dt) {
+  for (const o of tweens) { const w = o._tw; w.t = Math.min(1, w.t + dt / w.dur); const e = w.t < .5 ? 2 * w.t * w.t : 1 - Math.pow(-2 * w.t + 2, 2) / 2;
+    for (const k in w.to) o[k] = w.from[k] + (w.to[k] - w.from[k]) * e; if (w.t >= 1) tweens.delete(o); }
+}
+
+function build(man, bin) {
+  const meshes = {};
+  for (const m of man.meshes) {
+    if (!['vert', 'sacrum', 'ilium', 'disc'].includes(m.kind)) continue; // 衛教版只保留骨骼與椎間盤
+    const q = new Int16Array(bin, m.off, m.nv * 3), pos = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i++) pos[i] = q[i] * man.scale;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(bin, m.ioff, m.nt * 3), 1));
+    g.computeVertexNormals(); g.computeBoundingBox();
+    const mesh = new THREE.Mesh(g, m.kind === 'disc' ? mat(C.disc, {roughness: .3, emissive: C.disc, emissiveIntensity: .12}) : mat(C.bone));
+    scene.add(mesh); meshes[m.id] = mesh; if (m.kind === 'ilium') hips.push(mesh);
+  }
+  // 硬膜囊與神經根（示意）
+  const pts = [L('L1', 0, 30, LM.L1.canalBack / 2)]; LV.forEach(n => pts.push(L(n, 0, 0, LM[n].canalBack / 2)));
+  const z = SAC.s1L.c[2]; [[0, 15, z + 10], [0, -10, z + 9]].forEach(p => pts.push(SW(p)));
+  scene.add(new THREE.Mesh(tubeGeo(pts, 7.5), mat(C.dura, {emissive: C.dura, emissiveIntensity: .2})));
+  const roots = {};
+  const rootPath = (n, s) => { const l = LM[n], p = l.ped, b = l.pedBot;
+    return [L(n, s * 5, p[1] - 4, l.canalBack / 2), L(n, s * (p[0] + 2), b - 5, -4), L(n, s * (p[0] + 12), b - 15, 6), L(n, s * (p[0] + 24), b - 32, 18)]; };
+  LV.forEach(n => [-1, 1].forEach(s => { const r = new THREE.Mesh(tubeGeo(rootPath(n, s), 2.6), glow(C.nerve)); scene.add(r); roots[n + (s > 0 ? 'L' : 'R')] = r; }));
+
+  /* === 1. 椎間盤 L4-5 === */
+  const disc = meshes.discL4L5, bb = disc.geometry.boundingBox, dc = bb.getCenter(v3());
+  disc.material = glow(C.disc); disc.userData.kind = 'disc'; clickables.push(disc);
+  const herni = new THREE.Mesh(sph, glow(C.disc));
+  herni.position.copy(L('L4', 12, -21, 6)); herni.scale.setScalar(.01); scene.add(herni); herni.userData.kind = 'disc'; clickables.push(herni);
+  const hs = {s: .01, k: 0}; // k: 0..1 往後外側移動
+  const rootHit = roots.L4L;
+  S.disc = {stage: 0, disc, herni, hs, rootHit, center: dc,
+    cam: () => ({pos: L('L4', 330, 60, -110), target: L('L4', 10, -22, 2)})};
+
+  /* === 2. 小面關節 L4-5（左） === */
+  const fc = L('L4', 17, -19, -19);
+  const cap = new THREE.Mesh(sph, glow(C.joint)); cap.position.copy(fc); cap.scale.set(5, 8, 4.5);
+  cap.quaternion.copy(lvNode.L4.quaternion); scene.add(cap); cap.userData.kind = 'facet'; clickables.push(cap);
+  const spurs = [[5, 4, -2], [4, -6, -3], [-3, 7, -2], [2, -2, -5]].map(d => { const m = new THREE.Mesh(new THREE.ConeGeometry(2.4, 8, 16), mat(C.bone)); const p = L('L4', 17 + d[0], -19 + d[1], -19 + d[2]); m.position.copy(p); m.lookAt(p.clone().add(p.clone().sub(fc))); m.rotateX(Math.PI / 2); m.scale.setScalar(.01); scene.add(m); return m; });
+  const mbs = ['L4', 'L5'].map(n => { const b = LM[n].mb; const t = new THREE.Mesh(tubeGeo([L(n, b[0] + 6, b[1] + 6, b[2] + 2), L(n, b[0], b[1], b[2]), L(n, b[0] - 4, b[1] - 10, b[2] - 6)], 1.4), Object.assign(glow(C.nerve), {depthTest: false, transparent: true, opacity: .95})); t.renderOrder = 6; t.visible = false; scene.add(t); return t; });
+  S.facet = {stage: 0, cap, spurs, mbs, cam: () => ({pos: L('L4', 150, 40, -220), target: fc})};
+
+  /* === 3. 薦髂關節（左） === */
+  const line = SAC.sijL.line.map(SW);
+  const sij = new THREE.Mesh(tubeGeo(line, 3.2), Object.assign(glow(C.joint), {depthTest: false, transparent: true, opacity: .95})); sij.renderOrder = 5; scene.add(sij); sij.userData.kind = 'sij'; clickables.push(sij);
+  const sijC = SW(SAC.sijL.c);
+  S.sij = {stage: 0, sij, cam: () => ({pos: sijC.clone().add(v3(140, 160, -420)), target: sijC.clone().add(v3(-25, 15, 0))})};
+}
+
+/* ---- 各構造的病理階段 ---- */
+const TXT = {
+  disc: [
+    ['L4-5 椎間盤（正常）', '椎間盤是脊椎骨之間的軟墊，外圈纖維環、中間髓核。點一下看看退化會發生什麼事。'],
+    ['① 退化與發炎：盤源性疼痛', '椎間盤脫水變扁、纖維環出現裂縫，發炎物質刺激神經（紅色），造成久坐、彎腰時的腰部深層痠痛。治療可考慮 PRP、骨髓濃縮液等椎間盤內注射。再點一下。'],
+    ['② 椎間盤突出：壓迫神經根', '髓核從纖維環裂縫往後外側突出，壓迫旁邊的神經根（紅色閃爍），引起沿著腿延伸的麻痛（坐骨神經痛）。治療可考慮經椎間孔硬膜外注射。再點一下恢復正常。']
+  ],
+  facet: [
+    ['L4-5 小面關節（正常）', '脊椎後方左右成對的小關節，負責後仰與旋轉。點一下看退化變化。'],
+    ['① 小面關節發炎、骨刺增生', '關節囊發炎腫脹（紅色），邊緣長出骨刺。後仰、轉身時疼痛加重。黃色的是負責傳遞關節疼痛的「內側支」神經：內側支阻斷與射頻治療就是針對它。再點一下恢復。']
+  ],
+  sij: [
+    ['左側薦髂關節（正常）', '連接薦骨與髂骨的關節，把上半身重量傳到下肢。點一下看發炎變化。'],
+    ['① 薦髂關節發炎', '關節與周圍韌帶發炎（紅色），造成屁股上方疼痛，坐起站起、上下樓梯時加劇。可在影像導引下做關節內注射（類固醇、PRP），反覆發作可考慮外側支射頻。再點一下恢復。']
+  ]
+};
+function setStage(k, st) {
+  const s = S[k]; s.stage = st; const red = new THREE.Color(C.red);
+  if (k === 'disc') {
+    const d = s.disc.material;
+    d.color.set(st ? '#2f5f86' : C.disc); d.emissive.set(st ? C.red : C.disc); d.emissiveIntensity = st ? .35 : .35;
+    s.disc.scale.set(1, st ? .9 : 1, 1); s.disc.position.copy(s.center).multiplyScalar(1 - s.disc.scale.y).setX(0).setZ(0);
+    s.herni.material.color.set(st === 2 ? '#2f5f86' : C.disc); s.herni.material.emissive.set(st === 2 ? C.red : C.disc);
+    tween(s.hs, st === 2 ? {s: 8, k: 1} : {s: .01, k: 0}, 1.1);
+    s.rootHit.material.emissive.set(C.nerve); s.rootHit.material.color.set(C.nerve);
+  }
+  if (k === 'facet') {
+    s.cap.material.color.set(st ? C.red : C.joint); s.cap.material.emissive.set(st ? C.red : C.joint);
+    s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01}, 1));
+    tween(s.cap.scale, st ? {x: 7, y: 10, z: 6.5} : {x: 5, y: 8, z: 4.5}, .9);
+    s.mbs.forEach(m => m.visible = !!st);
+  }
+  if (k === 'sij') {
+    s.sij.material.color.set(st ? C.red : C.joint); s.sij.material.emissive.set(st ? C.red : C.joint);
+    tween(s.sij.scale, st ? {x: 1.25, y: 1.25, z: 1.25} : {x: 1, y: 1, z: 1}, .9);
+  }
+  info(...TXT[k][st]);
+}
+function focus(k, fly = true) {
+  document.querySelectorAll('#bar [data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === k));
+  hips.forEach(h => h.visible = k === 'sij');
+  info(...TXT[k][S[k].stage]);
+  if (fly) { const c = S[k].cam(); flyTo(c.pos, c.target); }
+}
+let fly = null;
+function flyTo(pos, target, dur = 1.1) { fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, t: 0, dur}; }
+
+/* ---- 點擊 ---- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(clickables, false)[0]; if (!hit) return;
+  const k = hit.object.userData.kind; focus(k, false);
+  setStage(k, (S[k].stage + 1) % TXT[k].length);
+});
+document.querySelectorAll('#bar [data-scene]').forEach(b => b.onclick = () => focus(b.dataset.scene));
+window.__model = {setStage, focus};
+$('#reset').onclick = () => Object.keys(S).forEach(k => setStage(k, 0));
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), .05); pulseT += dt; stepTweens(dt);
+  if (fly) { fly.t = Math.min(1, fly.t + dt / fly.dur); const e = 1 - Math.pow(1 - fly.t, 3);
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
+  const pulse = .55 + .45 * Math.sin(pulseT * 5);
+  if (S.disc) {
+    const s = S.disc, st = s.stage;
+    if (st >= 1) { s.disc.material.emissiveIntensity = .25 + .55 * pulse; s.herni.material.emissiveIntensity = .25 + .55 * pulse; }
+    if (st === 2 && s.hs.k > .6) { s.rootHit.material.color.set(C.red); s.rootHit.material.emissive.set(C.red); s.rootHit.material.emissiveIntensity = .3 + .6 * pulse; }
+    else { s.rootHit.material.emissiveIntensity = .35; }
+  }
+  if (S.facet && S.facet.stage) S.facet.cap.material.emissiveIntensity = .25 + .45 * pulse;
+  if (S.sij && S.sij.stage) S.sij.sij.material.emissiveIntensity = .25 + .45 * pulse;
+  if (S.disc) { const s = S.disc; s.herni.position.lerpVectors(s.from, s.to, s.hs.k); s.herni.scale.set(s.hs.s, s.hs.s * .85, s.hs.s * .9); }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+
+(async () => {
+  try {
+    const man = await (await fetch('anatomy.json')).json();
+    const txt = await (await fetch('anatomy-mesh.txt')).text();
+    const raw = atob(txt.trim()), u = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+    applyFrames(man); build(man, u.buffer);
+    S.disc.from = L('L4', 12, -21, 6); S.disc.to = L('L4', 22, -20, 0);
+    $('#status').style.display = 'none';
+    const q = new URLSearchParams(location.search).get('scene') || location.hash.slice(1);
+    const k = S[q] ? q : 'disc';
+    const c = S[k].cam(); camera.position.copy(c.pos); controls.target.copy(c.target); focus(k, false);
+    tick();
+  } catch (e) { $('#status').textContent = '模型載入失敗：' + e.message; console.error(e); }
+})();
+})();
+</script>
+</body>
+</html>

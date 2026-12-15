@@ -77,3 +77,5 @@ nav a{color:#fff}nav a:hover{color:#ffe2cf}
 .page th,.page td{border:1px solid var(--line);padding:10px 12px;text-align:center}.page th{background:var(--brand);color:#fff}
 .page td:first-child{font-weight:700;background:var(--soft)}
 .clinic-cards{margin-top:24px}.clinic-cards p{margin:8px 0 14px!important;line-height:1.9}.clinic-cards .btn{margin:4px 6px 4px 0;font-size:.92rem;padding:8px 16px}
+.model-frame{width:100%;height:520px;border:0;border-radius:12px;background:#241a14;display:block}
+@media(max-width:700px){.model-frame{height:430px}}

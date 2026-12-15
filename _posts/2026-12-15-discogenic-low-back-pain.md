@@ -10,38 +10,13 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 <p>「醫師，我坐久了腰就很痠，彎腰洗頭、提東西更痛，可是腳不會麻。」這樣的描述，常常指向一個容易被忽略的疼痛來源：<strong>椎間盤本身</strong>。研究顯示，在慢性下背痛的患者中，椎間盤是最常見的疼痛來源，約佔四成，而且年紀越輕，越可能是椎間盤造成的。<sup>1</sup></p>
 
 <h2>一、椎間盤為什麼會痛？</h2>
-<p>椎間盤就像夾在兩節脊椎骨之間的「果凍夾心餅」：外圈是堅韌的纖維環，中間是含水量高的髓核。健康的椎間盤只有纖維環最外層有神經。當椎間盤退化、纖維環出現裂縫，發炎物質與新生的神經會往內長，椎間盤本身就成了疼痛來源。點點下面的圖：</p>
+<p>椎間盤就像夾在兩節脊椎骨之間的「果凍夾心餅」：外圈是堅韌的纖維環，中間是含水量高的髓核。健康的椎間盤只有纖維環最外層有神經。當椎間盤退化、纖維環出現裂縫，發炎物質與新生的神經會往內長，椎間盤本身就成了疼痛來源。點點下面的 3D 模型：</p>
 
-<div class="ix" data-hotspots>
-  <p class="ix-title">🦴 互動圖解：腰椎側面與疼痛來源</p>
-  <p class="ix-hint">點擊圖上的數字</p>
-  <div class="hs-wrap">
-    <svg viewBox="0 0 300 360" aria-label="腰椎側面示意圖">
-      <rect x="70" y="20" width="120" height="90" rx="14" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <rect x="70" y="160" width="120" height="90" rx="14" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <rect x="70" y="300" width="120" height="50" rx="14" fill="#f3e3c3" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M72 112 Q130 104 188 112 L188 158 Q130 166 72 158 Z" fill="#f6d5c2" stroke="#8a5a2b" stroke-width="2"/>
-      <ellipse cx="122" cy="135" rx="30" ry="13" fill="#f0a35e" opacity=".75"/>
-      <path d="M150 128 L186 122" stroke="#b2361f" stroke-width="3"/>
-      <path d="M72 252 Q130 244 188 252 L188 298 Q130 306 72 298 Z" fill="#f6d5c2" stroke="#8a5a2b" stroke-width="2"/>
-      <ellipse cx="128" cy="275" rx="30" ry="13" fill="#f0a35e" opacity=".75"/>
-      <path d="M195 50 L250 60 L250 95 L195 100 Z" fill="#ead2a8" stroke="#8a5a2b" stroke-width="3"/>
-      <path d="M195 190 L250 200 L250 235 L195 240 Z" fill="#ead2a8" stroke="#8a5a2b" stroke-width="3"/>
-      <circle cx="222" cy="135" r="9" fill="#ffe08a" stroke="#c99a1a" stroke-width="2"/>
-      <path d="M222 144 Q240 200 232 260" stroke="#e8b23a" stroke-width="5" fill="none"/>
-      <g data-spot="annulus"><circle cx="172" cy="130" r="14"/><text x="172" y="135" text-anchor="middle">1</text></g>
-      <g data-spot="nucleus"><circle cx="110" cy="275" r="14"/><text x="110" y="280" text-anchor="middle">2</text></g>
-      <g data-spot="endplate"><circle cx="100" cy="160" r="14"/><text x="100" y="165" text-anchor="middle">3</text></g>
-      <g data-spot="facet"><circle cx="232" cy="75" r="14"/><text x="232" y="80" text-anchor="middle">4</text></g>
-      <g data-spot="root"><circle cx="250" cy="150" r="14"/><text x="250" y="155" text-anchor="middle">5</text></g>
-    </svg>
-    <div class="hs-panel"><h4>請點擊圖上的數字</h4><p>認識腰椎各個可能的疼痛來源。</p></div>
-  </div>
-  <template data-info="annulus"><h4>① 纖維環裂縫</h4><p>纖維環出現撕裂（MRI 上有時看到「高訊號區」），發炎物質刺激神經，就是<strong>盤源性疼痛</strong>的核心。痛點通常在腰部正中，久坐、彎腰時加劇。</p></template>
-  <template data-info="nucleus"><h4>② 髓核退化（黑色椎間盤）</h4><p>髓核含水量下降，在 MRI 上變暗，稱為「黑色椎間盤」。退化不一定會痛，但合併纖維環裂縫時較容易成為疼痛來源。</p></template>
-  <template data-info="endplate"><h4>③ 終板（脊椎骨上下緣）</h4><p>椎間盤上下貼著脊椎骨的終板。終板受損發炎時（MRI 的 Modic 變化），疼痛由椎體內的<strong>椎體基底神經</strong>傳遞，稱為「椎體源性疼痛」，可考慮椎體基底神經射頻。</p></template>
-  <template data-info="facet"><h4>④ 小面關節</h4><p>脊椎後方的小關節，痛起來常是後仰、旋轉時加重，與盤源性疼痛（前彎加重）剛好相反。治療以內側支阻斷與射頻為主。</p></template>
-  <template data-info="root"><h4>⑤ 神經根</h4><p>椎間盤<strong>突出</strong>壓迫或刺激神經根時，會出現從屁股延伸到小腿、腳的麻痛（坐骨神經痛），這和單純的盤源性腰痛不一樣。</p></template>
+<div class="ix model-wrap">
+  <p class="ix-title">🦴 互動 3D 模型：椎間盤退化與突出</p>
+  <p class="ix-hint">點擊發亮的藍色 L4-5 椎間盤：第一下出現「退化發炎」，第二下出現「椎間盤突出壓迫神經根」。</p>
+  <iframe class="model-frame" src="{{ '/model/' | relative_url }}?scene=disc" title="🦴 互動 3D 模型：椎間盤退化與突出" loading="lazy" allowfullscreen></iframe>
+  <p class="ix-hint" style="margin:8px 0 0">真人腰薦椎 3D 模型：可拖曳旋轉、縮放；上方按鈕可切換椎間盤、小面關節、薦髂關節。網格來源 BodyParts3D © DBCLS（CC BY-SA 2.1 JP），神經根、關節囊等為示意構造。<a href="{{ '/model/' | relative_url }}?scene=disc" target="_blank" rel="noopener">全螢幕開啟</a></p>
 </div>
 
 <h2>二、盤源性腰痛 vs. 椎間盤突出壓迫神經</h2>
