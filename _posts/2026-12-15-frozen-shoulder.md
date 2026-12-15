@@ -3,6 +3,7 @@ layout: post
 title: 手舉不起來、穿衣梳頭都困難？認識五十肩與注射選擇
 categories: articles
 summary: 五十肩（沾黏性關節囊炎）會讓肩膀各個方向都轉不動。本文用互動 3D 模型說明關節囊與旋轉肌間隙的變化、它和肩峰下滑囊炎怎麼區分，以及復健、關節內注射、擴張術與肩胛上神經阻斷的角色。
+image: /assets/img/posters/2026-12-15-shoulder.png
 read_time: 9
 tags: [五十肩, 沾黏性關節囊炎, 擴張術, 肩胛上神經阻斷, 超音波導引注射]
 ---

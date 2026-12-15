@@ -17,8 +17,8 @@
 <meta property="og:title" content="{{ seo_title | escape }}">
 <meta property="og:description" content="{{ seo_desc | escape }}">
 <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
-<meta property="og:image" content="{{ '/assets/img/doctor.jpg' | absolute_url }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ page.image | default: '/assets/img/doctor.jpg' | absolute_url }}">
+<meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,7 +53,24 @@
         "https://shh.tmu.edu.tw/page/TeamDocDetail.aspx?deptCode=P06&docCode=50902"{% if site.doctor.threads != "" %},
         "{{ site.doctor.threads }}"{% endif %}
       ]
-    }
+    }{% if page.layout == 'post' %},
+    {
+      "@type": {% if page.categories contains 'papers' %}"Article"{% else %}["MedicalWebPage", "Article"]{% endif %},
+      "@id": "{{ page.url | absolute_url }}#article",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ seo_desc | jsonify }},
+      "inLanguage": "zh-Hant-TW",
+      "url": "{{ page.url | absolute_url }}",
+      "image": "{{ page.image | default: '/assets/img/doctor.jpg' | absolute_url }}",
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+      "author": {"@id": "{{ '/' | absolute_url }}#doctor"},
+      "publisher": {"@id": "{{ '/' | absolute_url }}#doctor"},{% unless page.categories contains 'papers' %}
+      "reviewedBy": {"@id": "{{ '/' | absolute_url }}#doctor"},
+      "lastReviewed": "{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}",{% endunless %}
+      "isPartOf": {"@id": "{{ '/' | absolute_url }}#website"}{% if page.tags.size > 0 %},
+      "keywords": {{ page.tags | join: ', ' | jsonify }}{% endif %}
+    }{% endif %}
   ]
 }
 </script>
