@@ -2,7 +2,7 @@
 layout: default
 title: 疼痛注射選項比較
 permalink: /injection-options/
-description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊膜製劑、神經阻斷與射頻的原理、研究證據程度、常見次數、副作用與費用屬性整理，並依部位連到各篇衛教文章。是否適合需經醫師評估。
+description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊膜製劑、神經阻斷與射頻的原理、可能的作用機轉、研究證據程度、常見次數、副作用與費用屬性整理，並依部位連到各篇衛教文章。是否適合需經醫師評估。
 ---
 <div class="wrap page" markdown="1">
 
@@ -25,7 +25,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | **葡萄糖增生療法** | 以高濃度葡萄糖引發局部反應，調節組織環境 | 肌腱、韌帶與部分關節有臨床試驗，但多數規模不大 | 研究中常見分數次進行，間隔數週 | 注射後數天痠脹疼痛 | 多為自費 |
 | **PRP（自體血液製劑）** | 抽自己的血離心，取血小板濃縮液注射 | 膝關節退化、網球肘的研究相對較多；足底筋膜等部位有隨機試驗；椎間盤、頸椎仍屬初步 | 研究中常見一到三次 | 注射後數天脹痛；少見感染；需抽血 | 自費 |
 | **骨髓製劑（BMA／BMAC，自體骨髓製劑）** | 從自己的骨盆抽取骨髓並濃縮後注射 | 隨機試驗數量少，各試驗結果不一，證據仍有限 | 研究多為單次 | 抽髓部位疼痛、瘀青；少見感染；程序較長 | 自費 |
-| **羊膜製劑** | 含生長因子與細胞外基質的生物製劑 | 多為小型初步研究，臨床證據有限 | 研究多為單次 | 注射後局部脹痛；少見過敏或感染 | 自費 |
+| **羊膜製劑** | 含生長因子與細胞外基質的捐贈者來源製劑 | 膝關節退化有一項廠商贊助的單盲隨機試驗；其他部位多為小型初步研究，臨床證據有限 | 研究多為單次 | 注射後局部脹痛；少見過敏或感染 | 自費 |
 | **神經阻斷** | 在神經旁注射局部麻醉藥（有時合併類固醇），可協助找出疼痛來源 | 作為診斷工具的角色較確立；止痛持續時間個人差異大 | 診斷用多為一到兩次 | 暫時麻木或無力；少見出血、感染 | 多為健保，依項目而定 |
 | **射頻治療** | 以射頻能量作用於傳遞疼痛的神經 | 頸椎小面關節、薦髂關節與膝關節有隨機試驗；需先以神經阻斷確認 | 單次，神經可能長回，必要時再評估 | 短期皮膚感覺異常或處置部位痠痛 | 依項目與院所而定 |
 
@@ -33,7 +33,35 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 
 超音波或 X 光透視導引，目的是看清楚針尖與周邊的神經、血管和目標構造，以提高注射位置的準確度並降低部分風險，但無法讓風險變成零。
 
-## 二、依疼痛部位查詢
+## 二、各類注射可能的作用機轉
+
+下面整理目前文獻對「這種注射為什麼可能有幫助」的解釋。許多機轉來自實驗室或動物研究的推測，**機轉合理不等於臨床上一定有效**，實際效果仍要看人體臨床試驗的結果，個人差異也很大。
+
+**類固醇**：進入細胞後抑制多種發炎相關基因的表現，減少前列腺素等發炎物質生成，使局部腫脹與神經的敏感度下降。作用偏向「降低發炎反應」，不會改變組織結構。
+
+**玻尿酸**：本身是關節液的主要成分之一，補充後可增加關節液的黏稠度與彈性，在活動時提供潤滑與緩衝。實驗室研究也觀察到，玻尿酸可能與細胞表面受體結合，影響發炎物質與痛覺訊號，但在人體上的意義仍有爭論。
+
+**葡萄糖增生療法**：高濃度葡萄糖讓局部細胞處在高滲透壓環境，引發短暫、輕微的發炎反應，推測會帶動纖維母細胞增生與膠原沉積，讓鬆弛或退化的韌帶、肌腱附著處產生組織重塑。另有假說認為，葡萄糖可能影響神經周邊的痛覺訊號。這也是注射後幾天常會比較脹痛的原因之一。
+
+**PRP（自體血液製劑）**：把血小板濃縮到一般血液的數倍。血小板活化後會釋放多種生長因子（例如 PDGF、TGF-β、VEGF）與細胞激素，推測可以調節局部發炎、影響細胞增生與新生血管。不同機器製備的 PRP，血小板濃度與白血球含量差異很大（常分為「富含白血球」與「低白血球」兩類），這可能是各研究結果不一致的原因之一。
+
+**骨髓製劑（BMA／BMAC，自體骨髓製劑）**：骨髓濃縮液含有血小板、白血球、生長因子與細胞激素（例如可抑制發炎訊號的 IL-1 受體拮抗劑），以及少量骨髓間質細胞（文獻中常稱「間質幹細胞」）。這類細胞的比例確實很低：以培養後能長成細胞群落的數量（CFU-F）計算，多項研究測得每一百萬個有核細胞中約只有數個到數十個，約 0.0001%～0.006%<sup>1–3</sup>；改用細胞表面標記計算，數字較高，約 0.03%～0.15%<sup>3</sup>。濃縮的作用是把這些細胞的「數量」提高到原本骨髓抽吸液的約 5～13 倍<sup>3,4</sup>，但在全部細胞中仍屬少數。細胞數量也因人而異：年輕者較多，腸骨（骨盆）取得的數量約為脛骨的 4 倍<sup>5</sup>。目前多數研究推測，它主要不是靠細胞本身「長成新組織」，而是透過分泌的訊息分子，影響周邊組織的發炎反應與局部環境。骨髓製劑是否屬於再生醫療相關法規的管理範圍，仍以主管機關公告為準。
+
+**骨髓製劑和 PRP 在機轉上的差異**：兩者都是自體製劑，但成分不同，主要差在三點。第一，骨髓濃縮液中可抑制發炎訊號的 IL-1 受體拮抗劑（IL-1Ra）濃度明顯較高；一項同時比較兩者的研究中，平均約為 13,400 pg/mL 對 590 pg/mL，而兩者的血小板數、TGF-β1 與 PDGF 則沒有明顯差異<sup>6</sup>。第二，骨髓濃縮液含有單核細胞與少量間質細胞，研究推測這些細胞會持續分泌訊息分子（旁分泌作用），在注射後一段時間內調節局部發炎；PRP 則以血小板一次釋放的生長因子為主。第三，骨髓濃縮液的成分較多元，包含多種細胞激素與生長因子<sup>6,7</sup>。
+
+不過，機轉上的差異不等於臨床效果較好。目前直接比較兩者的隨機試驗，多數顯示效果相近：例如一項 90 位膝關節退化患者的隨機試驗，追蹤 1 年與 2 年，兩組疼痛與功能分數都沒有差異，骨髓濃縮液並未優於 PRP<sup>8,9</sup>；本站精選的椎間盤內注射試驗也觀察到兩者走向相似（但樣本小、未設盲）。骨髓製劑還需要從骨盆抽髓，侵入性較高、程序較長，抽髓處可能疼痛或瘀青。
+
+**羊膜製劑**：來自生產時捐贈的胎盤羊膜，經篩檢與處理後製成。依產品不同，有脫水後磨成微粒的製劑（通常不含活細胞），也有混合羊水細胞的懸浮製劑。成分包括膠原蛋白、玻尿酸、纖維連接蛋白等細胞外基質，以及多種生長因子與細胞激素；一項分析脫水微粒製劑的研究發現，其中抑制基質分解酵素的 TIMPs，數量約為分解酵素 MMPs 的 28 倍<sup>10</sup>。
+
+**羊膜製劑和自體製劑在機轉上的可能特色**：和 PRP、骨髓製劑相比，文獻提出的特色主要有四點，多數仍屬推測。第一，它來自新生兒出生時的組織，成分不受病人本身年齡與健康狀況影響；自體製劑的細胞數量則會隨病人年齡下降<sup>5</sup>。第二，羊膜中有一種由玻尿酸與蛋白質結合的複合物（HC-HA/PTX3），在眼科研究中顯示有抗發炎、減少疤痕與抑制新生血管的作用<sup>11</sup>；不過這是從冷凍保存的羊膜純化出來，在關節或肌腱注射中的角色仍不清楚。第三，研究推測其中的細胞外基質可提供局部組織附著的支架。第四，不需要從病人身上抽血或抽髓，當次處置較單純；但它屬於他人來源的組織，需要經過捐贈者篩檢。
+
+證據方面，膝關節退化有一項 200 人的多中心單盲隨機試驗，單次注射羊水懸浮製劑，在 12 個月內的疼痛與功能改善大於玻尿酸與生理食鹽水組，未見明顯免疫反應<sup>12,13</sup>；但該試驗由產品廠商贊助、部分作者為廠商員工，且只有病人單盲。其他部位的研究多為小型、追蹤期短。目前沒有直接和 PRP 或骨髓製劑比較的隨機試驗，因此**無法說羊膜製劑比 PRP 或骨髓製劑好**。
+
+**神經阻斷**：局部麻醉藥會暫時阻斷神經上的鈉離子通道，讓痛覺訊號無法傳遞。若注射後疼痛明顯減輕，可以幫助確認疼痛來自這條神經負責的區域。合併類固醇時，可能再減少神經周邊的發炎反應。
+
+**射頻治療**：傳統（熱凝）射頻以約 80°C 的熱能讓負責傳遞疼痛的感覺神經分支凝固，暫時中斷痛覺傳遞；神經在數月到一年後可能長回來，必要時再評估。脈衝射頻的溫度控制在約 42°C 以下，不會破壞神經，推測是透過電場改變痛覺訊號的處理方式。
+
+## 三、依疼痛部位查詢
 
 | 部位 | 文章中討論的注射選項 | 衛教文章 |
 |---|---|---|
@@ -47,7 +75,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | 薦髂關節 | 關節內類固醇、PRP／葡萄糖增生、外側支射頻 | [薦髂關節痛]({% post_url 2026-12-15-sacroiliac-joint-pain %}) |
 | 盤源性下背痛 | 硬膜外注射、椎間盤內 PRP／骨髓製劑／羊膜製劑、射頻 | [盤源性下背痛]({% post_url 2026-12-15-discogenic-low-back-pain %}) |
 
-## 三、看診時可以問醫師的問題
+## 四、看診時可以問醫師的問題
 
 - 我的疼痛主要來自哪個構造？有沒有需要先排除的狀況？
 - 以我的情況，保守治療還有哪些沒試過？
@@ -57,6 +85,24 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 - 我吃的藥、慢性病會不會影響注射？
 
 注射前後的流程與注意事項，請見[注射前後常見問題]({{ '/injection-faq/' | relative_url }})；論文的詳細數字與研究限制，可參考[本週精選論文]({{ '/papers/' | relative_url }})。
+
+
+<h3>參考資料</h3>
+<ol class="refs">
+<li>Berger DR, et al. Cryopreserved bone marrow aspirate concentrate as a cell source for the colony-forming unit fibroblast assay. <em>Cytotherapy.</em> 2020;22(9):486-493. <a href="https://doi.org/10.1016/j.jcyt.2020.04.091">doi:10.1016/j.jcyt.2020.04.091</a>（作者任職於提供骨髓製劑治療的機構）</li>
+<li>Chaput CD, et al. How stem cell composition in bone marrow aspirate relates to clinical outcomes when used for cervical spine fusion. <em>PLoS One.</em> 2018;13(9):e0203714. <a href="https://doi.org/10.1371/journal.pone.0203714">doi:10.1371/journal.pone.0203714</a></li>
+<li>Veber M, et al. Combination of filtered bone marrow aspirate and biomimetic scaffold for the treatment of knee osteochondral lesions. <em>Tissue Eng Regen Med.</em> 2020;17(3):375-386. <a href="https://doi.org/10.1007/s13770-020-00253-9">doi:10.1007/s13770-020-00253-9</a></li>
+<li>Jäger M, et al. Bridging the gap: bone marrow aspiration concentrate reduces autologous bone grafting in osseous defects. <em>J Orthop Res.</em> 2011;29(2):173-180. <a href="https://doi.org/10.1002/jor.21230">doi:10.1002/jor.21230</a></li>
+<li>Cavallo C, et al. Bone marrow aspirate concentrate quality is affected by age and harvest site. <em>Knee Surg Sports Traumatol Arthrosc.</em> 2023;31(6):2140-2151. <a href="https://doi.org/10.1007/s00167-022-07153-6">doi:10.1007/s00167-022-07153-6</a></li>
+<li>Cassano JM, et al. Bone marrow concentrate and platelet-rich plasma differ in cell distribution and interleukin 1 receptor antagonist protein concentration. <em>Knee Surg Sports Traumatol Arthrosc.</em> 2018;26(1):333-342. <a href="https://doi.org/10.1007/s00167-016-3981-9">doi:10.1007/s00167-016-3981-9</a></li>
+<li>Schäfer R, et al. Quantitation of progenitor cell populations and growth factors after bone marrow aspirate concentration. <em>J Transl Med.</em> 2019;17(1):115. <a href="https://doi.org/10.1186/s12967-019-1866-7">doi:10.1186/s12967-019-1866-7</a></li>
+<li>Anz AW, et al. Bone marrow aspirate concentrate is equivalent to platelet-rich plasma for the treatment of knee osteoarthritis at 1 year: a prospective, randomized trial. <em>Orthop J Sports Med.</em> 2020;8(2):2325967119900958. <a href="https://doi.org/10.1177/2325967119900958">doi:10.1177/2325967119900958</a></li>
+<li>Anz AW, et al. Bone marrow aspirate concentrate is equivalent to platelet-rich plasma for the treatment of knee osteoarthritis at 2 years: a prospective randomized trial. <em>Am J Sports Med.</em> 2022;50(3):618-629. <a href="https://doi.org/10.1177/03635465211072554">doi:10.1177/03635465211072554</a>（未設安慰劑組；一位作者任職於生物製劑相關公司）</li>
+<li>Lei J, et al. Identification of extracellular matrix components and biological factors in micronized dehydrated human amnion/chorion membrane. <em>Adv Wound Care.</em> 2017;6(2):43-53. <a href="https://doi.org/10.1089/wound.2016.0699">doi:10.1089/wound.2016.0699</a>（作者為產品廠商員工）</li>
+<li>Tseng SCG. HC-HA/PTX3 purified from amniotic membrane as novel regenerative matrix: insight into relationship between inflammation and regeneration. <em>Invest Ophthalmol Vis Sci.</em> 2016;57(5):ORSFh1-8. <a href="https://doi.org/10.1167/iovs.15-17637">doi:10.1167/iovs.15-17637</a></li>
+<li>Farr J, et al. A randomized controlled single-blind study demonstrating superiority of amniotic suspension allograft injection over hyaluronic acid and saline control for modification of knee osteoarthritis symptoms. <em>J Knee Surg.</em> 2019;32(11):1143-1154. <a href="https://doi.org/10.1055/s-0039-1696672">doi:10.1055/s-0039-1696672</a>（廠商贊助）</li>
+<li>Gomoll AH, et al. Safety and efficacy of an amniotic suspension allograft injection over 12 months in a single-blinded, randomized controlled trial for symptomatic osteoarthritis of the knee. <em>Arthroscopy.</em> 2021;37(7):2246-2257. <a href="https://doi.org/10.1016/j.arthro.2021.02.044">doi:10.1016/j.arthro.2021.02.044</a>（廠商贊助）</li>
+</ol>
 
 <aside class="note">本頁為一般衛教資訊，整理各類注射的原理與研究概況，不構成治療推薦或療效排名。治療效果因人而異，所有注射都有其適應症與風險，是否適合需經醫師評估。</aside>
 
