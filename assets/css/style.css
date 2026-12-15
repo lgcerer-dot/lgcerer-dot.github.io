@@ -73,3 +73,7 @@ nav a{color:#fff}nav a:hover{color:#ffe2cf}
 .site-footer{background:var(--brand-d);color:#fde6d6}.site-footer .disclaimer{color:#f6c9ab}
 .page-band{background:linear-gradient(135deg,#ec9a6e,#f6c19d);padding:34px 0 30px}
 .page-band h1,.page-band .post-meta,.page-band .lead{color:#3d2a1f}
+.page table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;margin:1em 0}
+.page th,.page td{border:1px solid var(--line);padding:10px 12px;text-align:center}.page th{background:var(--brand);color:#fff}
+.page td:first-child{font-weight:700;background:var(--soft)}
+.clinic-cards{margin-top:24px}.clinic-cards p{margin:8px 0 14px!important;line-height:1.9}.clinic-cards .btn{margin:4px 6px 4px 0;font-size:.92rem;padding:8px 16px}

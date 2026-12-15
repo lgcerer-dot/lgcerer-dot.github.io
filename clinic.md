@@ -9,14 +9,23 @@ permalink: /clinic/
 
 | | 週二 | 週三 | 週四 | 週五 |
 |---|---|---|---|---|
-| 上午 | | 雙和醫院 | | 生生優動 |
-| 下午 | | 生生優動 | 生生優動 | 嘉德良醫 |
-| 晚上 | 生生優動 | | 生生優動 | 嘉德良醫 |
+| 上午 | | [雙和醫院](#shh) | | [生生優動](#youdon) |
+| 下午 | | [生生優動](#youdon) | [生生優動](#youdon) | [嘉德良醫](#jarder) |
+| 晚上 | [生生優動](#youdon) | | [生生優動](#youdon) | [嘉德良醫](#jarder) |
 
-- **生生優動**：忠孝新生診所
-- **嘉德良醫**
-- **衛生福利部雙和醫院**
+門診時間如有異動，以各院所公告為準。
 
-門診時間如有異動，以各院所公告為準；掛號請洽各院所。
+<div class="cards clinic-cards">
+<div class="card" id="shh"><h3>衛生福利部雙和醫院</h3>
+<p>🗓️ 週三上午（疼痛特別門診）<br>📍 新北市中和區中正路 291 號<br>📞 02-2249-0088</p>
+<a class="btn" href="https://shh.tmu.edu.tw/page/TeamDocDetail.aspx?deptCode=P06&amp;docCode=50902" target="_blank" rel="noopener">我的門診與醫師介紹</a>
+<a class="btn ghost" href="https://shh.tmu.edu.tw/page/Shhreg.aspx?deptCode=P06&amp;docCode=50902" target="_blank" rel="noopener">網路預約掛號</a></div>
+<div class="card" id="youdon"><h3>生生優動 忠孝新生診所</h3>
+<p>🗓️ 週二晚上、週三下午、週四下午與晚上、週五上午<br>📍 台北市大安區濟南路三段 9 號 1 樓<br>📞 02-8773-6572</p>
+<a class="btn" href="https://www.aicarept.com/location/location-tpe" target="_blank" rel="noopener">官方網站</a></div>
+<div class="card" id="jarder"><h3>嘉德良醫診所</h3>
+<p>🗓️ 週五下午與晚上（全預約制）<br>📍 台北市中正區衡陽路 20 號 5 樓<br>📞 02-2388-2389</p>
+<a class="btn" href="https://www.jarder.com.tw/" target="_blank" rel="noopener">官方網站</a></div>
+</div>
 
 </div>
