@@ -14,10 +14,11 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 
 <div class="ix model-wrap">
   <p class="ix-title">🧠 互動 3D 模型：頸椎小面關節發炎與疼痛分布</p>
-  <p class="ix-hint">上方按鈕切換 C2-3 到 C6-7；點擊頸椎左後方發亮的小面關節，會出現發炎與骨刺，右上角同時顯示這一節常見的疼痛分布；再點一下看內側支射頻治療。</p>
-  <iframe class="model-frame" src="{{ '/model/neck/' | relative_url }}?lv=C2C3" title="互動 3D 模型：頸椎小面關節" loading="lazy" allowfullscreen></iframe>
-  <p class="ix-hint" style="margin:8px 0 0">真人頸椎 3D 模型：可拖曳旋轉、縮放。網格來源 BodyParts3D © DBCLS（CC BY-SA 2.1 JP），關節囊、內側支神經、疼痛分布圖為示意。<a href="{{ '/model/neck/' | relative_url }}?lv=C2C3" target="_blank" rel="noopener">全螢幕開啟</a></p>
+  <p class="ix-hint">上方按鈕切換 C1-2 到 C6-7；點擊頸椎左後方發亮的小面關節，會出現發炎與骨刺，右上角同時顯示這一節常見的疼痛分布；再點一下看內側支射頻治療。</p>
+  <iframe class="model-frame" src="{{ '/model/neck/' | relative_url }}?lv=C1C2" title="互動 3D 模型：頸椎小面關節" loading="lazy" allowfullscreen></iframe>
+  <p class="ix-hint" style="margin:8px 0 0">真人頸椎 3D 模型：可拖曳旋轉、縮放。網格來源 BodyParts3D © DBCLS（CC BY-SA 2.1 JP），關節囊、內側支神經、疼痛分布圖為示意。<a href="{{ '/model/neck/' | relative_url }}?lv=C1C2" target="_blank" rel="noopener">全螢幕開啟</a></p>
 </div>
+<p><strong>最上面的 C1-2（側寰樞關節）比較特別：</strong>它負責大部分的左右轉頭，位置比下方的小面關節更前面、更平，疼痛常在枕下與後腦勺，也是頸因性頭痛的來源之一。這個關節沒有內側支神經，所以不做內側支射頻，而是在透視導引下直接做關節腔注射；關節正後方緊貼著 C2 神經節，外側有椎動脈，需要有經驗的醫師在影像下操作。</p>
 <p>疼痛分布每個人略有不同，且相鄰節段會互相重疊，所以需要醫師進一步檢查確認。</p>
 
 <h2>二、典型症狀</h2>
