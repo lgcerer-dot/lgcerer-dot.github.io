@@ -45,7 +45,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 
 **PRP（自體血液製劑）**：把血小板濃縮到一般血液的數倍。血小板活化後會釋放多種生長因子（例如 PDGF、TGF-β、VEGF）與細胞激素，推測可以調節局部發炎、影響細胞增生與新生血管。不同機器製備的 PRP，血小板濃度與白血球含量差異很大（常分為「富含白血球」與「低白血球」兩類），這可能是各研究結果不一致的原因之一。
 
-**骨髓製劑（BMA／BMAC，自體骨髓製劑）**：骨髓濃縮液含有血小板、白血球、生長因子與細胞激素（例如可抑制發炎訊號的 IL-1 受體拮抗劑），以及少量骨髓間質細胞（文獻中常稱「間質幹細胞」）。這類細胞在濃縮液中只占有核細胞的極少數，文獻估計約萬分之一或更低。目前多數研究推測，它主要不是靠細胞本身「長成新組織」，而是透過分泌的訊息分子，影響周邊組織的發炎反應與局部環境。骨髓製劑是否屬於再生醫療相關法規的管理範圍，仍以主管機關公告為準。
+**骨髓製劑（BMA／BMAC，自體骨髓製劑）**：骨髓濃縮液含有血小板、白血球、生長因子與細胞激素（例如可抑制發炎訊號的 IL-1 受體拮抗劑），以及少量骨髓間質細胞（文獻中常稱「間質幹細胞」）。這類細胞的比例確實很低：以培養後能長成細胞群落的數量（CFU-F）計算，多項研究測得每一百萬個有核細胞中約只有數個到數十個，約 0.0001%～0.006%<sup>1–3</sup>；改用細胞表面標記計算，數字較高，約 0.03%～0.15%<sup>3</sup>。濃縮的作用是把這些細胞的「數量」提高到原本骨髓抽吸液的約 5～13 倍<sup>3,4</sup>，但在全部細胞中仍屬少數。細胞數量也因人而異：年輕者較多，腸骨（骨盆）取得的數量約為脛骨的 4 倍<sup>5</sup>。目前多數研究推測，它主要不是靠細胞本身「長成新組織」，而是透過分泌的訊息分子，影響周邊組織的發炎反應與局部環境。骨髓製劑是否屬於再生醫療相關法規的管理範圍，仍以主管機關公告為準。
 
 **羊膜製劑**：來自生產時捐贈的胎盤羊膜，含膠原蛋白、玻尿酸等細胞外基質，以及生長因子與細胞激素。市售產品多經脫水或去細胞處理，通常不含活細胞。實驗室研究推測，它可能有調節免疫與抗發炎的作用，但人體臨床證據仍有限。
 
@@ -77,6 +77,16 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 - 我吃的藥、慢性病會不會影響注射？
 
 注射前後的流程與注意事項，請見[注射前後常見問題]({{ '/injection-faq/' | relative_url }})；論文的詳細數字與研究限制，可參考[本週精選論文]({{ '/papers/' | relative_url }})。
+
+
+<h3>參考資料</h3>
+<ol class="refs">
+<li>Berger DR, et al. Cryopreserved bone marrow aspirate concentrate as a cell source for the colony-forming unit fibroblast assay. <em>Cytotherapy.</em> 2020;22(9):486-493. <a href="https://doi.org/10.1016/j.jcyt.2020.04.091">doi:10.1016/j.jcyt.2020.04.091</a>（作者任職於提供骨髓製劑治療的機構）</li>
+<li>Chaput CD, et al. How stem cell composition in bone marrow aspirate relates to clinical outcomes when used for cervical spine fusion. <em>PLoS One.</em> 2018;13(9):e0203714. <a href="https://doi.org/10.1371/journal.pone.0203714">doi:10.1371/journal.pone.0203714</a></li>
+<li>Veber M, et al. Combination of filtered bone marrow aspirate and biomimetic scaffold for the treatment of knee osteochondral lesions. <em>Tissue Eng Regen Med.</em> 2020;17(3):375-386. <a href="https://doi.org/10.1007/s13770-020-00253-9">doi:10.1007/s13770-020-00253-9</a></li>
+<li>Jäger M, et al. Bridging the gap: bone marrow aspiration concentrate reduces autologous bone grafting in osseous defects. <em>J Orthop Res.</em> 2011;29(2):173-180. <a href="https://doi.org/10.1002/jor.21230">doi:10.1002/jor.21230</a></li>
+<li>Cavallo C, et al. Bone marrow aspirate concentrate quality is affected by age and harvest site. <em>Knee Surg Sports Traumatol Arthrosc.</em> 2023;31(6):2140-2151. <a href="https://doi.org/10.1007/s00167-022-07153-6">doi:10.1007/s00167-022-07153-6</a></li>
+</ol>
 
 <aside class="note">本頁為一般衛教資訊，整理各類注射的原理與研究概況，不構成治療推薦或療效排名。治療效果因人而異，所有注射都有其適應症與風險，是否適合需經醫師評估。</aside>
 
