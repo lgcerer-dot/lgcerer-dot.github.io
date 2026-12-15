@@ -1,0 +1,8 @@
+---
+layout: default
+title: 本週精選論文
+permalink: /papers/
+---
+<div class="wrap page"><h1>本週精選論文</h1><p class="lead">每週挑選一篇疼痛注射相關研究，用白話整理重點與研究限制。所有論文皆附 PubMed 與 DOI 連結。</p>
+<ul class="list">{% for post in site.categories.papers %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><div class="meta">{{ post.date | date: '%Y/%m/%d' }}</div><p>{{ post.summary }}</p></li>{% endfor %}</ul></div>

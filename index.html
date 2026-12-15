@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="post-meta">{{ site.doctor.name }}醫師｜{{ site.doctor.title }}</p>
+    <h1>找出疼痛的來源，<br>用精準的方式處理它。</h1>
+    <p>專注於脊椎、關節、神經與肌肉骨骼疼痛的評估與治療，結合超音波與透視導引注射、藥物與復健，依每個人的狀況擬定治療計畫。</p>
+    <a class="btn" href="{{ '/clinic/' | relative_url }}">門診時間</a>
+    <a class="btn ghost" href="{{ '/articles/' | relative_url }}">看衛教文章</a>
+  </div>
+  <div class="photo" style="background-image:url({{ '/assets/img/doctor.jpg' | relative_url }})" role="img" aria-label="{{ site.doctor.name }}醫師"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>治療項目</h2>
+  <div class="cards">
+    <div class="card"><h3>超音波導引注射</h3><p>即時看見神經、肌腱與關節，提高注射位置的準確度。</p></div>
+    <div class="card"><h3>透視導引脊椎注射</h3><p>硬膜外注射、神經根阻斷、小面關節注射等脊椎疼痛處置。</p></div>
+    <div class="card"><h3>增生療法與 PRP</h3><p>針對肌腱、韌帶與關節退化，依適應症評估使用。</p></div>
+    <div class="card"><h3>神經阻斷與射頻治療</h3><p>針對慢性神經痛與關節痛的診斷性阻斷與射頻處置。</p></div>
+  </div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>最新衛教文章</h2>
+  <ul class="list">
+  {% for post in site.categories.articles limit:3 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><div class="meta">{{ post.date | date: '%Y/%m/%d' }}</div><p>{{ post.summary }}</p></li>
+  {% endfor %}
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>本週精選論文</h2>
+  <ul class="list">
+  {% for post in site.categories.papers limit:3 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><div class="meta">{{ post.date | date: '%Y/%m/%d' }}</div><p>{{ post.summary }}</p></li>
+  {% endfor %}
+  </ul>
+</div></section>

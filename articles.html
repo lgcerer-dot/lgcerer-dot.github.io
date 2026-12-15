@@ -1,0 +1,8 @@
+---
+layout: default
+title: 衛教文章
+permalink: /articles/
+---
+<div class="wrap page"><h1>衛教文章</h1><p class="lead">每週一篇，從疼痛的成因、檢查到治療選擇，帶您了解自己的身體。</p>
+<ul class="list">{% for post in site.categories.articles %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><div class="meta">{{ post.date | date: '%Y/%m/%d' }}</div><p>{{ post.summary }}</p></li>{% endfor %}</ul></div>

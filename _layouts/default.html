@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }}｜{% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 150 }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 150 }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-name">{{ site.doctor.name }} 醫師</span><span class="brand-sub">{{ site.doctor.title }}</span></a>
+    <nav>
+      <a href="{{ '/about/' | relative_url }}">關於醫師</a>
+      <a href="{{ '/treatments/' | relative_url }}">治療項目</a>
+      <a href="{{ '/articles/' | relative_url }}">衛教文章</a>
+      <a href="{{ '/papers/' | relative_url }}">本週精選論文</a>
+      <a href="{{ '/clinic/' | relative_url }}">門診資訊</a>
+    </nav>
+  </div>
+</header>
+<main>{{ content }}</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site.doctor.name }} 醫師</strong>｜{{ site.doctor.title }}｜{{ site.doctor.clinic }}</p>
+    <p class="disclaimer">本網站內容僅供衛教參考，不能取代醫師面對面的診斷與治療。治療效果因人而異，所有治療皆有其適應症與風險，請與您的醫師充分討論。</p>
+    <p>© {{ 'now' | date: '%Y' }} {{ site.doctor.name }}</p>
+  </div>
+</footer>
+<script src="{{ '/assets/js/interactive.js' | relative_url }}" defer></script>
+</body>
+</html>
