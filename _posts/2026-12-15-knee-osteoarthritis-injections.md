@@ -14,7 +14,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 
 <div class="ix model-wrap">
   <p class="ix-title">🦵 互動 3D 模型：膝蓋的疼痛來源</p>
-  <p class="ix-hint">上方按鈕切換軟骨、半月板、前十字韌帶、內側副韌帶、髕腱、鵝足滑囊、關節積液、膕窩囊腫、膝神經；點擊發亮的構造會出現病理變化（例如韌帶斷開、半月板裂片、髕上囊積水鼓起），再點一下看對應的治療。「韌帶全覽」「肌肉肌腱」可點任一條看名稱。</p>
+  <p class="ix-hint">上方按鈕切換軟骨、半月板、髕股軟骨、前／後十字韌帶、內／外側副韌帶、髕腱、鵝足滑囊、關節積液、膕窩囊腫、膝神經；點擊發亮的構造會出現病理變化（例如韌帶斷開、半月板裂片、髕上囊積水鼓起），再點一下看對應的治療。「韌帶全覽」「肌肉肌腱」可點任一條看名稱。</p>
   <iframe class="model-frame" src="{{ '/model/knee/' | relative_url }}?s=cart" title="互動 3D 模型：膝關節" loading="lazy" allowfullscreen></iframe>
   <p class="ix-hint" style="margin:8px 0 0">真人右膝 3D 模型：可拖曳旋轉、縮放。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、半月板、滑囊：Z-Anatomy（CC BY-SA 4.0）；軟骨、髕腱、神經與病變為示意。<a href="{{ '/model/knee/' | relative_url }}?s=cart" target="_blank" rel="noopener">全螢幕開啟</a></p>
 </div>

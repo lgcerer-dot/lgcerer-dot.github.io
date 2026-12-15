@@ -28,7 +28,7 @@ canvas{display:block;touch-action:none}
 <div id="stage"></div>
 <div id="status">載入真人膝關節網格中…</div>
 <div id="bar">
-  <button data-k="cart">軟骨</button><button data-k="men">半月板</button><button data-k="acl">前十字韌帶</button><button data-k="mcl">內側副韌帶</button><button data-k="pt">髕腱</button><button data-k="pes">鵝足滑囊</button><button data-k="eff">關節積液</button><button data-k="baker">膕窩囊腫</button><button data-k="gn">膝神經</button><button data-k="lig">韌帶全覽</button><button data-k="mus">肌肉肌腱</button>
+  <button data-k="cart">軟骨</button><button data-k="men">半月板</button><button data-k="pf">髕股軟骨</button><button data-k="acl">前十字韌帶</button><button data-k="pcl">後十字韌帶</button><button data-k="mcl">內側副韌帶</button><button data-k="lcl">外側副韌帶</button><button data-k="pt">髕腱</button><button data-k="pes">鵝足滑囊</button><button data-k="eff">關節積液</button><button data-k="baker">膕窩囊腫</button><button data-k="gn">膝神經</button><button data-k="lig">韌帶全覽</button><button data-k="mus">肌肉肌腱</button>
   <button id="reset">恢復正常</button>
 </div>
 <div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
@@ -88,7 +88,16 @@ try {
   const flap = new THREE.Mesh(tubeGeo([v3(14, 1, -24), v3(20, 1.5, -22), v3(25, 1.5, -16)], 1.8), glow(C.red)); flap.visible = false; scene.add(flap);
   S.men = {mm: Z.menM, flap, nd: needle(v3(4, 5, 24), v3(.2, .4, 1)), at: v3(-2, 0, -6), cam: v3(60, 230, 120), hideFem: true, onlyZ: ['menM', 'menL', 'kTrans', 'kMT', 'kMTmp', 'kMTla', 'kMTlp']};
   // 前十字韌帶、內側副韌帶：真實網格撕裂
-  Z.acl.userData.k = 'acl'; Z.mcl.userData.k = 'mcl';
+  Z.acl.userData.k = 'acl'; Z.mcl.userData.k = 'mcl'; Z.pcl.userData.k = 'pcl'; Z.lcl.userData.k = 'lcl';
+  S.pcl = {orig: Z.pcl, parts: tearable(Z.pcl), at: Z.pcl.position.clone(), cam: v3(170, 30, -150), thin: true, onlyZ: ['acl', 'pcl', 'menM', 'menL']};
+  S.lcl = {orig: Z.lcl, parts: tearable(Z.lcl), nd: needle(Z.lcl.position.clone().add(v3(-3, 0, 2)), v3(-1, .15, .35)), at: Z.lcl.position.clone().add(v3(15, 0, 0)), cam: v3(-300, 20, 70)};
+  // 髕股關節軟骨（示意）：髕骨後面的軟骨層＋股骨滑車軟骨
+  const pc = P('patC'), ppz = POI.patPostZ;
+  const pcart = new THREE.Mesh(sph, glow(C.cart, {emissiveIntensity: .25})); pcart.position.set(pc.x + 1, pc.y, ppz - 1.2); pcart.scale.set(15, 14, 2.6); pcart.userData.k = 'pf'; scene.add(pcart); clickables.push(pcart);
+  const troch = new THREE.Mesh(sph, glow('#7fd3f0', {emissiveIntensity: .2})); troch.position.set(pc.x + 2, pc.y + 6, ppz - 6); troch.scale.set(19, 20, 2.4); troch.userData.k = 'pf'; scene.add(troch); clickables.push(troch);
+  const fis = [[-5, 4], [3, -2], [-1, -6]].map(([dx, dy]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(9, .9, .8), mat('#5a1010')); f.position.set(pc.x + 1 + dx, pc.y + dy, ppz - 4); f.rotation.z = dx * .08; f.visible = false; scene.add(f); return f; });
+  const pspur = cones([[v3(POI.patLat - 1, pc.y + 4, pc.z - 2), v3(-1, .2, -.2)], [v3(POI.patLat, pc.y - 6, pc.z - 3), v3(-1, -.3, -.2)]]);
+  S.pf = {pcart, troch, fis, pspur, nd: needle(v3(pc.x - 26, pc.y + 18, ppz - 3), v3(-1, .35, .15)), at: v3(pc.x - 4, pc.y + 2, ppz), cam: v3(-150, 35, 190), patThin: true};
   S.acl = {orig: Z.acl, parts: tearable(Z.acl), at: Z.acl.position.clone(), cam: v3(150, 30, 140), thin: true, onlyZ: ['acl', 'pcl', 'menM', 'menL']};
   const mclC = Z.mcl.position.clone();
   S.mcl = {orig: Z.mcl, parts: tearable(Z.mcl), nd: needle(mclC.clone().add(v3(4, 0, 2)), v3(1, .15, .4)), at: mclC.clone().add(v3(-15, 0, 0)), cam: v3(300, 20, 60)};
@@ -119,6 +128,15 @@ const TXT = {
   acl: [['前十字韌帶（正常）', '關節中央的真實韌帶網格：前十字韌帶防止脛骨往前滑，後面較粗的是後十字韌帶。點一下看斷裂。'],
     ['① 前十字韌帶斷裂', '多發生在急停、轉身、落地扭傷，常聽到「啪」一聲、很快腫起來，之後膝蓋會有「滑掉」的不穩感。再點一下看治療。'],
     ['② 治療方向', '完全斷裂且活動需求高的人，多需要韌帶重建手術加上復健；部分撕裂依穩定度評估保守治療。注射無法讓斷掉的韌帶接回去。再點一下恢復正常。']],
+  pf: [['髕股關節軟骨（正常）', '膝蓋骨背面（藍色）與股骨前方滑車溝（淺藍）都有軟骨，蹲下、上下樓梯時互相滑動。膝蓋骨暫時調成半透明。點一下看軟骨病變。'],
+    ['① 髕骨軟化／髕股關節炎', '軟骨變薄、出現裂紋（深色線），膝蓋骨外側長骨刺；蹲下、爬樓梯、久坐起身時前膝痛，常有喀喀聲。再點一下看治療。'],
+    ['② 治療方向', '以股四頭肌與臀部肌力訓練、調整活動為主；疼痛明顯時可考慮關節腔注射（如玻尿酸、PRP）減輕症狀，目標是讓您能繼續訓練。再點一下恢復正常。']],
+  pcl: [['後十字韌帶（正常）', '關節中央較粗的那條（真實網格），防止脛骨往後滑；前面細的是前十字韌帶。點一下看斷裂。'],
+    ['① 後十字韌帶斷裂', '常見於車禍膝蓋撞到儀表板，或膝蓋彎曲跪地跌倒，脛骨被往後推。症狀常比前十字輕，可能只有膝後疼痛、腫脹。再點一下看治療。'],
+    ['② 治療方向', '單獨的後十字韌帶損傷多數以護具與股四頭肌強化保守治療；合併多條韌帶受傷或明顯不穩才需手術。注射無法讓斷掉的韌帶接回去。再點一下恢復正常。']],
+  lcl: [['外側副韌帶（正常）', '從股骨外上髁到腓骨頭的圓索狀韌帶（真實網格），防止膝蓋往外折。點一下看撕裂。'],
+    ['① 外側副韌帶撕裂', '膝蓋內側被撞或內翻扭傷時拉傷、撕裂（紅色斷開），外側疼痛；常合併後外側角其他構造受傷，腓總神經就在附近。再點一下看治療。'],
+    ['② 治療方向', '單純部分撕裂多可保守治療（護具、復健）；慢性疼痛可在超音波導引下評估 PRP 等注射。完全斷裂或後外側不穩需評估手術。再點一下恢復正常。']],
   mcl: [['內側副韌帶（正常）', '膝蓋內側的扁平韌帶（真實網格），從股骨內上髁到脛骨內側，防止膝蓋往內折。點一下看撕裂。'],
     ['① 內側副韌帶撕裂', '膝蓋外側被撞或外翻扭傷時拉傷、撕裂（紅色斷開），膝蓋內側壓痛、腫脹。再點一下看治療。'],
     ['② 治療方向', '多數可保守治療（護具、復健）。慢性疼痛、癒合不佳時，可在超音波導引下評估 PRP 或增生注射。再點一下恢復正常。']],
@@ -146,7 +164,8 @@ function setStage(k, st) {
   const s = S[k]; if (!TXT[k][1]) return; s.stage = st;
   if (k === 'cart') { tween(s.cm.scale, {y: st ? 1 : 3.5}); col(s.cm, st ? C.red : C.cart); s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
   if (k === 'men') { s.flap.visible = st >= 1; col(s.mm, st === 1 ? '#ff8a8a' : MEN); s.nd.visible = st === 2; }
-  if (k === 'acl' || k === 'mcl') { s.orig.visible = st === 0; s.parts.forEach(m => { m.visible = st >= 1; m.position.copy(s.orig.position).add(m.userData.off); }); if (s.nd) s.nd.visible = st === 2; }
+  if (k === 'pf') { tween(s.pcart.scale, {z: st ? 1 : 2.6}); tween(s.troch.scale, {z: st ? 1.2 : 2.4}); col(s.pcart, st ? C.red : C.cart); s.fis.forEach(f => f.visible = st >= 1); s.pspur.forEach(m => tween(m.scale, st ? {x: .8, y: .8, z: .8} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
+  if (['acl', 'pcl', 'mcl', 'lcl'].includes(k)) { s.orig.visible = st === 0; s.parts.forEach(m => { m.visible = st >= 1; m.position.copy(s.orig.position).add(m.userData.off); }); if (s.nd) s.nd.visible = st === 2; }
   if (k === 'pt') { tween(s.ptd.scale, {x: st ? 2.2 : 1, z: st ? 1.25 : 1}); col(s.ptd, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#bff7ec'); s.nd.visible = st === 2; }
   if (s.b) { const f = st ? s.sc : 1; tween(s.b.scale, {x: f, y: f, z: f}); col(s.b, st === 1 ? C.red : st === 2 ? '#ff9a7a' : BUR); s.nd.visible = st === 2; }
   if (k === 'gn') { s.gn.forEach(g => col(g, st === 1 ? C.red : st === 2 ? C.gray : C.nerve)); s.nds.forEach(n => n.visible = st === 2); }
@@ -159,8 +178,9 @@ function focus(k, doFly = true) {
   for (const id in M) M[id].visible = (s.mus || []).includes(id);
   const HIDE = ['kRetL', 'kRetM', 'kArc', 'kObl', 'kMP'];
   for (const id in Z) Z[id].visible = Z[id].userData.base === BUR ? (s.show || []).includes(id) : s.onlyZ ? s.onlyZ.includes(id) : (k === 'lig' || !HIDE.includes(id));
-  if (S.acl && S.acl.stage) Z.acl.visible = false; if (S.mcl && S.mcl.stage) Z.mcl.visible = false;
-  B.femur.material.opacity = s.thin ? .3 : 1; B.femur.material.depthWrite = !s.thin; B.femur.visible = !s.hideFem; B.patella.visible = !s.thin && !s.hideFem;
+  for (const t of ['acl', 'pcl', 'mcl', 'lcl']) if (S[t] && S[t].stage) Z[t].visible = false;
+  B.femur.material.opacity = s.thin ? .3 : 1; B.femur.material.depthWrite = !s.thin; B.femur.visible = !s.hideFem; B.patella.visible = !s.thin && !s.hideFem; B.patella.material.opacity = s.patThin ? .35 : 1; B.patella.material.depthWrite = !s.patThin;
+  if (S.pf) S.pf.pcart.visible = S.pf.troch.visible = !s.thin && !s.hideFem;
   const pos = s.at.clone().add(s.cam);
   if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: s.at.clone(), t: 0}; else { camera.position.copy(pos); controls.target.copy(s.at); }
 }
@@ -180,7 +200,7 @@ const clock = new THREE.Clock();
   if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const e = 1 - Math.pow(1 - fly.t, 3); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
   const I = .25 + .5 * (.55 + .45 * Math.sin(pulseT * 5));
   const glowIf = (k, list) => { if (S[k].stage === 1) list.forEach(m => m.material.emissiveIntensity = I); };
-  glowIf('cart', [S.cart.cm]); glowIf('men', [S.men.flap]); glowIf('acl', S.acl.parts); glowIf('mcl', S.mcl.parts); glowIf('pt', [S.pt.ptd]);
+  glowIf('cart', [S.cart.cm]); glowIf('men', [S.men.flap]); glowIf('acl', S.acl.parts); glowIf('pcl', S.pcl.parts); glowIf('lcl', S.lcl.parts); glowIf('pf', [S.pf.pcart]); glowIf('mcl', S.mcl.parts); glowIf('pt', [S.pt.ptd]);
   glowIf('eff', [S.eff.b]); glowIf('pes', [S.pes.b]); glowIf('baker', [S.baker.b]); glowIf('gn', S.gn.gn);
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 })();
