@@ -47,6 +47,10 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 
 **骨髓製劑（BMA／BMAC，自體骨髓製劑）**：骨髓濃縮液含有血小板、白血球、生長因子與細胞激素（例如可抑制發炎訊號的 IL-1 受體拮抗劑），以及少量骨髓間質細胞（文獻中常稱「間質幹細胞」）。這類細胞的比例確實很低：以培養後能長成細胞群落的數量（CFU-F）計算，多項研究測得每一百萬個有核細胞中約只有數個到數十個，約 0.0001%～0.006%<sup>1–3</sup>；改用細胞表面標記計算，數字較高，約 0.03%～0.15%<sup>3</sup>。濃縮的作用是把這些細胞的「數量」提高到原本骨髓抽吸液的約 5～13 倍<sup>3,4</sup>，但在全部細胞中仍屬少數。細胞數量也因人而異：年輕者較多，腸骨（骨盆）取得的數量約為脛骨的 4 倍<sup>5</sup>。目前多數研究推測，它主要不是靠細胞本身「長成新組織」，而是透過分泌的訊息分子，影響周邊組織的發炎反應與局部環境。骨髓製劑是否屬於再生醫療相關法規的管理範圍，仍以主管機關公告為準。
 
+**骨髓製劑和 PRP 在機轉上的差異**：兩者都是自體製劑，但成分不同，主要差在三點。第一，骨髓濃縮液中可抑制發炎訊號的 IL-1 受體拮抗劑（IL-1Ra）濃度明顯較高；一項同時比較兩者的研究中，平均約為 13,400 pg/mL 對 590 pg/mL，而兩者的血小板數、TGF-β1 與 PDGF 則沒有明顯差異<sup>6</sup>。第二，骨髓濃縮液含有單核細胞與少量間質細胞，研究推測這些細胞會持續分泌訊息分子（旁分泌作用），在注射後一段時間內調節局部發炎；PRP 則以血小板一次釋放的生長因子為主。第三，骨髓濃縮液的成分較多元，包含多種細胞激素與生長因子<sup>6,7</sup>。
+
+不過，機轉上的差異不等於臨床效果較好。目前直接比較兩者的隨機試驗，多數顯示效果相近：例如一項 90 位膝關節退化患者的隨機試驗，追蹤 1 年與 2 年，兩組疼痛與功能分數都沒有差異，骨髓濃縮液並未優於 PRP<sup>8,9</sup>；本站精選的椎間盤內注射試驗也觀察到兩者走向相似（但樣本小、未設盲）。骨髓製劑還需要從骨盆抽髓，侵入性較高、程序較長，抽髓處可能疼痛或瘀青。
+
 **羊膜製劑**：來自生產時捐贈的胎盤羊膜，含膠原蛋白、玻尿酸等細胞外基質，以及生長因子與細胞激素。市售產品多經脫水或去細胞處理，通常不含活細胞。實驗室研究推測，它可能有調節免疫與抗發炎的作用，但人體臨床證據仍有限。
 
 **神經阻斷**：局部麻醉藥會暫時阻斷神經上的鈉離子通道，讓痛覺訊號無法傳遞。若注射後疼痛明顯減輕，可以幫助確認疼痛來自這條神經負責的區域。合併類固醇時，可能再減少神經周邊的發炎反應。
@@ -86,6 +90,10 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 <li>Veber M, et al. Combination of filtered bone marrow aspirate and biomimetic scaffold for the treatment of knee osteochondral lesions. <em>Tissue Eng Regen Med.</em> 2020;17(3):375-386. <a href="https://doi.org/10.1007/s13770-020-00253-9">doi:10.1007/s13770-020-00253-9</a></li>
 <li>Jäger M, et al. Bridging the gap: bone marrow aspiration concentrate reduces autologous bone grafting in osseous defects. <em>J Orthop Res.</em> 2011;29(2):173-180. <a href="https://doi.org/10.1002/jor.21230">doi:10.1002/jor.21230</a></li>
 <li>Cavallo C, et al. Bone marrow aspirate concentrate quality is affected by age and harvest site. <em>Knee Surg Sports Traumatol Arthrosc.</em> 2023;31(6):2140-2151. <a href="https://doi.org/10.1007/s00167-022-07153-6">doi:10.1007/s00167-022-07153-6</a></li>
+<li>Cassano JM, et al. Bone marrow concentrate and platelet-rich plasma differ in cell distribution and interleukin 1 receptor antagonist protein concentration. <em>Knee Surg Sports Traumatol Arthrosc.</em> 2018;26(1):333-342. <a href="https://doi.org/10.1007/s00167-016-3981-9">doi:10.1007/s00167-016-3981-9</a></li>
+<li>Schäfer R, et al. Quantitation of progenitor cell populations and growth factors after bone marrow aspirate concentration. <em>J Transl Med.</em> 2019;17(1):115. <a href="https://doi.org/10.1186/s12967-019-1866-7">doi:10.1186/s12967-019-1866-7</a></li>
+<li>Anz AW, et al. Bone marrow aspirate concentrate is equivalent to platelet-rich plasma for the treatment of knee osteoarthritis at 1 year: a prospective, randomized trial. <em>Orthop J Sports Med.</em> 2020;8(2):2325967119900958. <a href="https://doi.org/10.1177/2325967119900958">doi:10.1177/2325967119900958</a></li>
+<li>Anz AW, et al. Bone marrow aspirate concentrate is equivalent to platelet-rich plasma for the treatment of knee osteoarthritis at 2 years: a prospective randomized trial. <em>Am J Sports Med.</em> 2022;50(3):618-629. <a href="https://doi.org/10.1177/03635465211072554">doi:10.1177/03635465211072554</a>（未設安慰劑組；一位作者任職於生物製劑相關公司）</li>
 </ol>
 
 <aside class="note">本頁為一般衛教資訊，整理各類注射的原理與研究概況，不構成治療推薦或療效排名。治療效果因人而異，所有注射都有其適應症與風險，是否適合需經醫師評估。</aside>
