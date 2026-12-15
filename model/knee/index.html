@@ -28,11 +28,11 @@ canvas{display:block;touch-action:none}
 <div id="stage"></div>
 <div id="status">載入真人膝關節網格中…</div>
 <div id="bar">
-  <button data-k="cart">軟骨</button><button data-k="men">半月板</button><button data-k="pf">髕股軟骨</button><button data-k="acl">前十字韌帶</button><button data-k="pcl">後十字韌帶</button><button data-k="mcl">內側副韌帶</button><button data-k="lcl">外側副韌帶</button><button data-k="pt">髕腱</button><button data-k="pes">鵝足滑囊</button><button data-k="eff">關節積液</button><button data-k="baker">膕窩囊腫</button><button data-k="gn">膝神經</button><button data-k="lig">韌帶全覽</button><button data-k="mus">肌肉肌腱</button>
+  <button data-k="cart">軟骨</button><button data-k="men">半月板</button><button data-k="pf">髕股軟骨</button><button data-k="acl">前十字韌帶</button><button data-k="pcl">後十字韌帶</button><button data-k="mcl">內側副韌帶</button><button data-k="lcl">外側副韌帶</button><button data-k="pt">髕腱</button><button data-k="pes">鵝足滑囊</button><button data-k="eff">關節積液</button><button data-k="baker">膕窩囊腫</button><button data-k="gn">膝神經</button><button data-k="lig">韌帶肌腱全覽</button><button data-k="nv">神經血管</button><button data-k="mus">肌肉肌腱</button>
   <button id="reset">恢復正常</button>
 </div>
 <div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
-<div id="hint">右膝。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、半月板、關節囊、滑囊：Z-Anatomy（CC BY-SA 4.0）。軟骨、髕腱、神經與病變為示意。<br>衛教示意用，不能取代醫師診斷。</div>
+<div id="hint">右膝。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、半月板、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）；髕腱與膝部肌腱：SPL Knee Atlas（Brigham and Women's Hospital，經鏡像、對齊與簡化，<a href="licenses/spl-knee-atlas-license.txt" target="_blank" style="color:inherit">授權</a>）。軟骨、膝神經分支與病變為示意。<br>衛教示意用，不能取代醫師診斷。</div>
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/OrbitControls.js"></script>
 <script src="../common.js"></script>
@@ -43,7 +43,7 @@ const $ = s => document.querySelector(s);
 const {renderer, scene, camera, controls} = setup($('#stage'));
 renderer.localClippingEnabled = true;
 const LIG = '#19d9b0', MEN = '#3fb4ff', RET = '#7af0d8', BUR = '#ffd9a0', TEN = '#efe3cf', MUS = '#c8475e';
-const S = {}, clickables = [], M = {}, B = {}, Z = {}, ZI = {};
+const S = {}, clickables = [], M = {}, B = {}, Z = {}, ZI = {}, NV = {}, T = {};
 let cur = 'cart', pulseT = 0;
 const needle = (tip, dir, len = 80) => { const n = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, len, 10), mat('#d9d9e0', {metalness: .8, roughness: .25})); dir = dir.clone().normalize(); n.position.copy(tip).addScaledVector(dir, len / 2); n.quaternion.setFromUnitVectors(v3(0, 1, 0), dir); n.visible = false; scene.add(n); return n; };
 const cones = pts => pts.map(([p, d]) => { const s = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 14), mat(C.bone)); s.position.copy(p); s.quaternion.setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()); s.scale.setScalar(.01); scene.add(s); return s; });
@@ -69,6 +69,12 @@ try {
       for (let i = 0; i < p.count; i++) { const y = p.getY(i); let t = y0 < 0 ? (y0 - y) / (y0 - y1) : (y - y0) / (y1 - y0); t = Math.max(0, Math.min(1, t)); const cc = tc.clone().lerp(mc, t); col.set([cc.r, cc.g, cc.b], i * 3); }
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       const mm = new THREE.Mesh(g, mat('#ffffff', {vertexColors: true, side: THREE.DoubleSide, roughness: .6})); mm.userData = {k: 'name', name: MZH[id] || id, txt: '真實肌肉網格（BodyParts3D）。紅色是肌腹，淺色是靠近膝關節的肌腱段。'}; mm.visible = false; scene.add(mm); M[id] = mm; clickables.push(mm);
+    } else if (m.kind === 'zn' || m.kind === 'zv' || m.kind === 'spl') {
+      const c = g.boundingBox.getCenter(v3()); g.translate(-c.x, -c.y, -c.z);
+      const art = m.kind === 'zv' && /動脈/.test(m.zh), color = m.kind === 'zn' ? C.nerve : m.kind === 'spl' ? '#f4eee0' : art ? '#ff2a2a' : '#2f6bff';
+      const mm = new THREE.Mesh(g, m.kind === 'spl' ? mat(color, {roughness: .35, side: THREE.DoubleSide}) : glow(color, {emissiveIntensity: .3, side: THREE.DoubleSide})); mm.position.copy(c);
+      mm.userData = {k: 'name', name: m.zh.replace(/^.*：/, ''), txt: (m.text || '') + (m.kind === 'spl' ? '（SPL Knee Atlas 真實肌腱網格）' : '（Z-Anatomy 真實網格）'), base: color};
+      scene.add(mm); clickables.push(mm); if (m.kind === 'spl') T[id] = mm; else { NV[id] = mm; mm.visible = false; }
     } else if (m.kind === 'zl' || m.kind === 'zs') {
       const c = g.boundingBox.getCenter(v3()); g.translate(-c.x, -c.y, -c.z);
       const zs = m.kind === 'zs', color = zs ? BUR : /menisc/i.test(m.en || m.zh) || /半月板$/.test(m.zh) ? MEN : /支持帶/.test(m.zh) ? RET : LIG;
@@ -90,7 +96,7 @@ try {
   // 前十字韌帶、內側副韌帶：真實網格撕裂
   Z.acl.userData.k = 'acl'; Z.mcl.userData.k = 'mcl'; Z.pcl.userData.k = 'pcl'; Z.lcl.userData.k = 'lcl';
   S.pcl = {orig: Z.pcl, parts: tearable(Z.pcl), at: Z.pcl.position.clone(), cam: v3(170, 30, -150), thin: true, onlyZ: ['acl', 'pcl', 'menM', 'menL']};
-  S.lcl = {orig: Z.lcl, parts: tearable(Z.lcl), nd: needle(Z.lcl.position.clone().add(v3(-3, 0, 2)), v3(-1, .15, .35)), at: Z.lcl.position.clone().add(v3(15, 0, 0)), cam: v3(-300, 20, 70)};
+  S.lcl = {nv: ['cpn'], orig: Z.lcl, parts: tearable(Z.lcl), nd: needle(Z.lcl.position.clone().add(v3(-3, 0, 2)), v3(-1, .15, .35)), at: Z.lcl.position.clone().add(v3(15, 0, 0)), cam: v3(-300, 20, 70)};
   // 髕股關節軟骨（示意）：髕骨後面的軟骨層＋股骨滑車軟骨
   const pc = P('patC'), ppz = POI.patPostZ;
   const pcart = new THREE.Mesh(sph, glow(C.cart, {emissiveIntensity: .25})); pcart.position.set(pc.x + 1, pc.y, ppz - 1.2); pcart.scale.set(15, 14, 2.6); pcart.userData.k = 'pf'; scene.add(pcart); clickables.push(pcart);
@@ -103,16 +109,17 @@ try {
   S.mcl = {orig: Z.mcl, parts: tearable(Z.mcl), nd: needle(mclC.clone().add(v3(4, 0, 2)), v3(1, .15, .4)), at: mclC.clone().add(v3(-15, 0, 0)), cam: v3(300, 20, 60)};
   // 髕腱（示意）
   const pb = P('patBot'), tt = P('tubTib');
-  const ptd = band(pb.clone().add(v3(0, 1, 1)), tt.clone().add(v3(0, 1, 1)), 24, 5, '#bff7ec', 'pt');
+  const ptd = T.patT; ptd.userData.k = 'pt'; ptd.material = glow('#f4eee0', {emissiveIntensity: .1, roughness: .35, side: THREE.DoubleSide});
   S.pt = {ptd, nd: needle(pb.clone().lerp(tt, .35).add(v3(13, 0, 3)), v3(1, .1, .25)), at: pb.clone().lerp(tt, .4), cam: v3(170, 30, 230), mus: ['rectusF', 'vastusM', 'vastusL', 'vastusI']};
   // 滑囊（真實網格）
   const bursa = (id, k) => { const z = Z[id]; z.userData.k = k; z.material.opacity = .92; z.material.transparent = true; return z; };
   S.eff = {b: bursa('pouch', 'eff'), nd: needle(Z.pouch.position.clone().add(v3(-12, 0, 2)), v3(-1, .1, .35)), at: Z.pouch.position.clone().add(v3(0, -30, -10)), cam: v3(120, 70, 360), show: ['pouch'], sc: 1.45};
-  S.pes = {b: bursa('kAns', 'pes'), nd: needle(Z.kAns.position.clone().add(v3(3, 0, 3)), v3(1, .1, .6)), at: Z.kAns.position.clone().add(v3(-10, 15, 0)), cam: v3(280, 10, 180), show: ['kAns'], mus: ['sartorius', 'gracilis', 'semiT'], sc: 1.6};
+  S.pes = {b: bursa('kAns', 'pes'), nd: needle(Z.kAns.position.clone().add(v3(3, 0, 3)), v3(1, .1, .6)), at: Z.kAns.position.clone().add(v3(-10, 15, 0)), cam: v3(280, 10, 180), show: ['kAns'], mus: ['sartorius'], nv: ['sapN', 'ipbSN'], sc: 1.6};
   S.baker = {b: bursa('kSM2', 'baker'), nd: needle(Z.kSM2.position.clone().add(v3(0, 0, -6)), v3(.3, .1, -1)), at: Z.kSM2.position.clone().add(v3(-10, -20, 0)), cam: v3(160, 40, -300), show: ['kSM2'], sc: 2.4};
   // 膝神經（示意，依標記）
   const gn = ['SL', 'SM', 'IM'].map(k => { const p = P(k), out = p.x > 0 ? 1 : -1; const g = new THREE.Mesh(tubeGeo([p.clone().add(v3(out, 14, -14)), p.clone().add(v3(out * 1.5, 0, 0)), p.clone().add(v3(out, -6, 12))], 1.3), glow(C.nerve, {depthTest: false, transparent: true, opacity: .95})); g.renderOrder = 6; g.userData.k = 'gn'; scene.add(g); clickables.push(g); return g; });
   S.gn = {gn, nds: ['SL', 'SM', 'IM'].map(k => { const p = P(k); return needle(p.clone().add(v3(p.x > 0 ? 2 : -2, 0, 0)), v3(p.x > 0 ? .5 : -.5, 0, 1), 70); }), at: v3(0, 15, 0), cam: v3(200, 40, 330)};
+  S.nv = {at: v3(0, 10, -10), cam: v3(330, 80, 260), only: true};
   S.lig = {at: v3(0, 5, -5), cam: v3(260, 80, 240), thin: true, only: true};
   S.mus = {at: v3(0, 10, 0), cam: v3(360, 60, 330), mus: Object.keys(M), only: true};
   $('#status').style.display = 'none';
@@ -140,7 +147,7 @@ const TXT = {
   mcl: [['內側副韌帶（正常）', '膝蓋內側的扁平韌帶（真實網格），從股骨內上髁到脛骨內側，防止膝蓋往內折。點一下看撕裂。'],
     ['① 內側副韌帶撕裂', '膝蓋外側被撞或外翻扭傷時拉傷、撕裂（紅色斷開），膝蓋內側壓痛、腫脹。再點一下看治療。'],
     ['② 治療方向', '多數可保守治療（護具、復健）。慢性疼痛、癒合不佳時，可在超音波導引下評估 PRP 或增生注射。再點一下恢復正常。']],
-  pt: [['髕腱（正常）', '連接膝蓋骨下緣與脛骨粗隆（示意），上方是股四頭肌真實網格與股四頭肌腱。點一下看肌腱病變。'],
+  pt: [['髕腱（正常）', '連接膝蓋骨下緣與脛骨粗隆的真實肌腱網格，上方是股四頭肌與股四頭肌腱。點一下看肌腱病變。'],
     ['① 髕腱病變（跳躍膝）', '反覆跳躍、蹲踞讓肌腱退化增厚（紅色），膝蓋骨下緣疼痛，久坐起身、下樓梯更明顯。再點一下看治療。'],
     ['② 治療方向', '以漸進式肌腱負荷訓練為主；效果不佳時，可在超音波導引下評估 PRP 注射。一般避免把類固醇直接打進肌腱。再點一下恢復正常。']],
   pes: [['鵝足滑囊（正常）', '縫匠肌、股薄肌、半腱肌三條肌腱在膝蓋內下方會合（鵝足），滑囊就在它與內側副韌帶之間。點一下看發炎。'],
@@ -155,7 +162,8 @@ const TXT = {
   gn: [['膝神經（正常）', '黃色是負責傳遞膝關節疼痛的感覺神經分支（上內、上外、下內，示意）。點一下看疼痛訊號。'],
     ['① 膝神經傳遞慢性疼痛', '長期關節炎時，這些神經不斷把疼痛訊號往上傳（紅色閃爍）。再點一下看治療。'],
     ['② 膝神經阻斷／射頻治療', '在影像導引下把針放到三條神經旁，先阻斷測試，有效後可做射頻，阻斷疼痛訊號（神經變灰）。不會改變關節本身的結構。再點一下恢復正常。']],
-  lig: [['膝關節韌帶全覽', '綠色是韌帶、藍色是半月板、淺綠是髕骨支持帶（Z-Anatomy 真實網格）。點任一條看名稱與功能。']],
+  lig: [['膝關節韌帶與肌腱全覽', '綠色是韌帶、藍色是半月板、淺綠是髕骨支持帶（Z-Anatomy），白色是髕腱、膕肌腱、股二頭肌腱、鵝足肌腱等（SPL Knee Atlas），都是真實網格。點任一條看名稱與功能。']],
+  nv: [['膝關節周邊神經與血管', '黃色是神經、紅色是動脈、藍色是靜脈（Z-Anatomy 真實網格），包括膕動靜脈、脛神經、腓總神經、隱神經與膝動脈。注射時要避開這些構造。點任一條看名稱。']],
   mus: [['膝關節周邊肌肉與肌腱', '真實肌肉網格：紅色是肌腹，淺色是靠近關節的肌腱段。點任一條肌肉看名稱。']]
 };
 function info(a) { $('#info').innerHTML = `<h4>${a[0]}</h4><p>${a[1]}</p>`; }
@@ -166,7 +174,7 @@ function setStage(k, st) {
   if (k === 'men') { s.flap.visible = st >= 1; col(s.mm, st === 1 ? '#ff8a8a' : MEN); s.nd.visible = st === 2; }
   if (k === 'pf') { tween(s.pcart.scale, {z: st ? 1 : 2.6}); tween(s.troch.scale, {z: st ? 1.2 : 2.4}); col(s.pcart, st ? C.red : C.cart); s.fis.forEach(f => f.visible = st >= 1); s.pspur.forEach(m => tween(m.scale, st ? {x: .8, y: .8, z: .8} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
   if (['acl', 'pcl', 'mcl', 'lcl'].includes(k)) { s.orig.visible = st === 0; s.parts.forEach(m => { m.visible = st >= 1; m.position.copy(s.orig.position).add(m.userData.off); }); if (s.nd) s.nd.visible = st === 2; }
-  if (k === 'pt') { tween(s.ptd.scale, {x: st ? 2.2 : 1, z: st ? 1.25 : 1}); col(s.ptd, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#bff7ec'); s.nd.visible = st === 2; }
+  if (k === 'pt') { tween(s.ptd.scale, {x: st ? 1.35 : 1, z: st ? 1.8 : 1}); col(s.ptd, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#f4eee0'); if (!st) s.ptd.material.emissive.set('#000'); s.nd.visible = st === 2; }
   if (s.b) { const f = st ? s.sc : 1; tween(s.b.scale, {x: f, y: f, z: f}); col(s.b, st === 1 ? C.red : st === 2 ? '#ff9a7a' : BUR); s.nd.visible = st === 2; }
   if (k === 'gn') { s.gn.forEach(g => col(g, st === 1 ? C.red : st === 2 ? C.gray : C.nerve)); s.nds.forEach(n => n.visible = st === 2); }
   if (k === cur) info(TXT[k][st]);
@@ -178,6 +186,8 @@ function focus(k, doFly = true) {
   for (const id in M) M[id].visible = (s.mus || []).includes(id);
   const HIDE = ['kRetL', 'kRetM', 'kArc', 'kObl', 'kMP'];
   for (const id in Z) Z[id].visible = Z[id].userData.base === BUR ? (s.show || []).includes(id) : s.onlyZ ? s.onlyZ.includes(id) : (k === 'lig' || !HIDE.includes(id));
+  for (const id in NV) NV[id].visible = k === 'nv' || (s.nv || []).includes(id);
+  for (const id in T) T[id].visible = !s.onlyZ && !s.hideFem;
   for (const t of ['acl', 'pcl', 'mcl', 'lcl']) if (S[t] && S[t].stage) Z[t].visible = false;
   B.femur.material.opacity = s.thin ? .3 : 1; B.femur.material.depthWrite = !s.thin; B.femur.visible = !s.hideFem; B.patella.visible = !s.thin && !s.hideFem; B.patella.material.opacity = s.patThin ? .35 : 1; B.patella.material.depthWrite = !s.patThin;
   if (S.pf) S.pf.pcart.visible = S.pf.troch.visible = !s.thin && !s.hideFem;
@@ -186,10 +196,10 @@ function focus(k, doFly = true) {
 }
 for (const k in S) S[k].stage = 0;
 // 只讓目前主題的構造可以點，淺層構造不會擋住深層
-const pickable = () => cur === 'lig' ? Object.values(Z).filter(o => o.visible && o.userData.base !== BUR) : cur === 'mus' ? Object.values(M) : clickables.filter(o => o.visible && o.userData.k === cur);
+const pickable = () => cur === 'lig' ? [...Object.values(Z).filter(o => o.visible && o.userData.base !== BUR), ...Object.values(T)] : cur === 'nv' ? Object.values(NV) : cur === 'mus' ? Object.values(M) : clickables.filter(o => o.visible && o.userData.k === cur);
 clicker(renderer, camera, pickable, o => {
   const k = o.userData.k;
-  if (k === 'name' || !S[k]) { info([o.userData.name, o.userData.txt]); return; }
+  if (k === 'name' || !S[k] || cur === 'lig' || cur === 'nv') { info([o.userData.name, o.userData.txt]); return; }
   if (k !== cur) focus(k); setStage(k, (S[k].stage + 1) % 3);
 });
 document.querySelectorAll('#bar [data-k]').forEach(b => b.onclick = () => focus(b.dataset.k));
