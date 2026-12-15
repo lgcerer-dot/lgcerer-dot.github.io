@@ -185,7 +185,9 @@ function focus(k, doFly = true) {
   if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: s.at.clone(), t: 0}; else { camera.position.copy(pos); controls.target.copy(s.at); }
 }
 for (const k in S) S[k].stage = 0;
-clicker(renderer, camera, clickables, o => {
+// 只讓目前主題的構造可以點，淺層構造不會擋住深層
+const pickable = () => cur === 'lig' ? Object.values(Z).filter(o => o.visible && o.userData.base !== BUR) : cur === 'mus' ? Object.values(M) : clickables.filter(o => o.visible && o.userData.k === cur);
+clicker(renderer, camera, pickable, o => {
   const k = o.userData.k;
   if (k === 'name' || !S[k]) { info([o.userData.name, o.userData.txt]); return; }
   if (k !== cur) focus(k); setStage(k, (S[k].stage + 1) % 3);

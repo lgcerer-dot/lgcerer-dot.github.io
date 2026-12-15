@@ -52,7 +52,7 @@ window.EDU = (() => {
       if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
       const r = renderer.domElement.getBoundingClientRect();
       ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-      ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(list, false)[0]; if (hit) cb(hit.object);
+      ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(typeof list === 'function' ? list() : list, false)[0]; if (hit) cb(hit.object);
     });
   }
   return {v3, C, mat, glow, tubeGeo, sph, setup, loadPack, extreme, tween, stepTweens, clicker};

@@ -180,7 +180,9 @@ function setStage(k, st) {
   }
   info(...TXT[k][st]);
 }
+let cur = 'disc';
 function focus(k, fly = true) {
+  cur = k;
   document.querySelectorAll('#bar [data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === k));
   hips.forEach(h => h.visible = k === 'sij');
   info(...TXT[k][S[k].stage]);
@@ -197,7 +199,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   const r = renderer.domElement.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects(clickables, false)[0]; if (!hit) return;
+  const hit = ray.intersectObjects(clickables.filter(o => o.userData.kind === cur), false)[0]; if (!hit) return;
   const k = hit.object.userData.kind; focus(k, false);
   setStage(k, (S[k].stage + 1) % TXT[k].length);
 });
