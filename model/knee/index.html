@@ -22,16 +22,17 @@ canvas{display:block;touch-action:none}
 @media(max-width:900px){#hint{display:none}}
 @media(max-width:600px){#legend{display:none}#info{font-size:13px}}
 </style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
 </head>
 <body>
 <div id="stage"></div>
 <div id="status">載入真人膝關節網格中…</div>
 <div id="bar">
-  <button data-k="cart">軟骨磨損</button><button data-k="eff">關節積液</button><button data-k="pes">鵝足滑囊</button><button data-k="gn">膝神經</button>
+  <button data-k="cart">軟骨</button><button data-k="men">半月板</button><button data-k="acl">前十字韌帶</button><button data-k="mcl">內側副韌帶</button><button data-k="pt">髕腱</button><button data-k="pes">鵝足滑囊</button><button data-k="eff">關節積液</button><button data-k="baker">膕窩囊腫</button><button data-k="gn">膝神經</button><button data-k="lig">韌帶全覽</button><button data-k="mus">肌肉肌腱</button>
   <button id="reset">恢復正常</button>
 </div>
-<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看注射治療。可拖曳旋轉、縮放。</p></div>
-<div id="hint">右膝，從前內側看。網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。軟骨、滑囊、神經為示意。<br>衛教示意用，不能取代醫師診斷。</div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右膝。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、半月板、關節囊、滑囊：Z-Anatomy（CC BY-SA 4.0）。軟骨、髕腱、神經與病變為示意。<br>衛教示意用，不能取代醫師診斷。</div>
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/OrbitControls.js"></script>
 <script src="../common.js"></script>
@@ -41,80 +42,146 @@ const {v3, C, mat, glow, tubeGeo, sph, setup, loadPack, extreme, tween, stepTwee
 const $ = s => document.querySelector(s);
 const {renderer, scene, camera, controls} = setup($('#stage'));
 renderer.localClippingEnabled = true;
-const clip = [new THREE.Plane(v3(0, -1, 0), 150), new THREE.Plane(v3(0, 1, 0), 150)];
-const S = {}, clickables = [];
+const LIG = '#19d9b0', MEN = '#3fb4ff', RET = '#7af0d8', BUR = '#ffd9a0', TEN = '#efe3cf', MUS = '#c8475e';
+const S = {}, clickables = [], M = {}, B = {}, Z = {}, ZI = {};
 let cur = 'cart', pulseT = 0;
 const needle = (tip, dir, len = 80) => { const n = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, len, 10), mat('#d9d9e0', {metalness: .8, roughness: .25})); dir = dir.clone().normalize(); n.position.copy(tip).addScaledVector(dir, len / 2); n.quaternion.setFromUnitVectors(v3(0, 1, 0), dir); n.visible = false; scene.add(n); return n; };
-const cones = (pts) => pts.map(([p, d]) => { const s = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 14), mat(C.bone)); s.position.copy(p); s.quaternion.setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()); s.scale.setScalar(.01); scene.add(s); return s; });
+const cones = pts => pts.map(([p, d]) => { const s = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 14), mat(C.bone)); s.position.copy(p); s.quaternion.setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()); s.scale.setScalar(.01); scene.add(s); return s; });
+function band(a, b, w, t, c, k) { const d = b.clone().sub(a); const m = new THREE.Mesh(new THREE.BoxGeometry(t, 1, w), glow(c, {emissiveIntensity: .12, roughness: .5})); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(v3(0, 1, 0), d.clone().normalize()); m.scale.y = d.length(); m.userData.k = k; scene.add(m); clickables.push(m); return m; }
+// 真實韌帶撕裂：用兩個裁切平面把網格斷成兩段並稍微拉開
+function tearable(mesh) {
+  const p = mesh.geometry.attributes.position, c = mesh.position, far = (from) => { let b = null, bd = -1; for (let i = 0; i < p.count; i++) { const v = v3(p.getX(i), p.getY(i), p.getZ(i)).add(c); const d = v.distanceTo(from); if (d > bd) { bd = d; b = v; } } return b; };
+  const a = far(c.clone()), b = far(a), ax = b.clone().sub(a).normalize(), mid = a.clone().lerp(b, .5);
+  const parts = [1, -1].map(sg => { const n = ax.clone().multiplyScalar(sg); const pl = new THREE.Plane(n.clone().negate(), 0); pl.setFromNormalAndCoplanarPoint(n, mid.clone().addScaledVector(n, 1.2));
+    const m = new THREE.Mesh(mesh.geometry, glow(C.red, {side: THREE.DoubleSide, clippingPlanes: [pl]})); m.position.copy(c); m.userData.off = n.clone().multiplyScalar(2.5); m.visible = false; m.userData.k = mesh.userData.k; scene.add(m); clickables.push(m); return m; });
+  return parts;
+}
+const TZ = {rectusF: [45, 85], vastusL: [40, 80], vastusM: [25, 55], vastusI: [35, 70], sartorius: [20, 60], gracilis: [25, 70], semiT: [20, 65], semiM: [10, 45], bicepsFL: [15, 55], bicepsFS: [5, 40], gastroM: [-15, -45], gastroL: [-15, -45], popliteus: [-60, -61], plantaris: [-20, -45], soleus: [-300, -301], tibAnt: [-300, -301], edl: [-300, -301], fibLong: [-300, -301], itb: [999, 1000], addMag: [60, 90]};
+const MZH = {rectusF: '股直肌（股四頭肌）', vastusL: '股外側肌（股四頭肌）', vastusM: '股內側肌（股四頭肌）', vastusI: '股中間肌（股四頭肌）', sartorius: '縫匠肌（鵝足）', gracilis: '股薄肌（鵝足）', semiT: '半腱肌（鵝足）', semiM: '半膜肌', bicepsFL: '股二頭肌長頭', bicepsFS: '股二頭肌短頭', gastroM: '腓腸肌內側頭', gastroL: '腓腸肌外側頭', popliteus: '膕肌', plantaris: '蹠肌', soleus: '比目魚肌', tibAnt: '脛前肌', edl: '伸趾長肌', fibLong: '腓骨長肌', itb: '髂脛束', addMag: '內收大肌'};
+let POI;
 try {
-  const {geos} = await loadPack('./');
-  for (const id in geos) scene.add(new THREE.Mesh(geos[id], mat(C.bone, {clippingPlanes: clip, side: THREE.DoubleSide})));
+  const {man, geos} = await loadPack('./'); POI = man.POI; const P = k => v3(...POI[k]);
+  const tc = new THREE.Color(TEN), mc = new THREE.Color(MUS);
+  for (const m of man.meshes) {
+    const g = geos[m.id], id = m.id;
+    if (m.kind === 'muscle') {
+      const p = g.attributes.position, col = new Float32Array(p.count * 3), [y0, y1] = TZ[id] || [999, 1000];
+      for (let i = 0; i < p.count; i++) { const y = p.getY(i); let t = y0 < 0 ? (y0 - y) / (y0 - y1) : (y - y0) / (y1 - y0); t = Math.max(0, Math.min(1, t)); const cc = tc.clone().lerp(mc, t); col.set([cc.r, cc.g, cc.b], i * 3); }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mm = new THREE.Mesh(g, mat('#ffffff', {vertexColors: true, side: THREE.DoubleSide, roughness: .6})); mm.userData = {k: 'name', name: MZH[id] || id, txt: '真實肌肉網格（BodyParts3D）。紅色是肌腹，淺色是靠近膝關節的肌腱段。'}; mm.visible = false; scene.add(mm); M[id] = mm; clickables.push(mm);
+    } else if (m.kind === 'zl' || m.kind === 'zs') {
+      const c = g.boundingBox.getCenter(v3()); g.translate(-c.x, -c.y, -c.z);
+      const zs = m.kind === 'zs', color = zs ? BUR : /menisc/i.test(m.en || m.zh) || /半月板$/.test(m.zh) ? MEN : /支持帶/.test(m.zh) ? RET : LIG;
+      const mm = new THREE.Mesh(g, glow(color, {emissiveIntensity: .15, side: THREE.DoubleSide})); mm.position.copy(c);
+      mm.userData = {k: 'name', name: m.zh.replace(/^.*：/, ''), txt: (m.text || '') + '（Z-Anatomy 真實網格）', base: color}; mm.visible = !zs; scene.add(mm); Z[id] = mm; clickables.push(mm);
+    } else { B[id] = new THREE.Mesh(g, mat(C.bone, {side: THREE.DoubleSide, transparent: true, opacity: 1})); scene.add(B[id]); }
+  }
   const fem = geos.femur, tib = geos.tibia;
-  // 軟骨（示意）：內外側脛骨平台
-  const pad = (x, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 40), glow(c, {emissiveIntensity: .25})); m.position.set(x, -.5, -7); m.scale.set(18, 4, 22); scene.add(m); return m; };
-  const cm = pad(26, C.cart), cl = pad(-8, C.cart); cm.userData.k = 'cart'; clickables.push(cm);
+  // 軟骨（示意）
+  const pM = POI.platM, pL = POI.platL;
+  const pad = (p, k) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 40), glow(C.cart, {emissiveIntensity: .25})); m.position.set(p[0], p[1] + 1.5, p[2]); m.scale.set(p[3] * .42, 3.5, p[4] * .36); scene.add(m); if (k) { m.userData.k = k; clickables.push(m); } return m; };
+  const cm = pad(pM, 'cart'); pad(pL);
   const mf = extreme(fem, 4, 12, 1), mt = extreme(tib, -9, -4, 1);
-  S.cart = {objs: [cm], cm, cl, spurs: cones([[mf, v3(1, -.3, 0)], [mt, v3(1, .3, 0)], [mt.clone().add(v3(-4, 0, 9)), v3(.7, .3, .7)]]), nd: needle(v3(14, 6, 10), v3(.2, .45, 1)), at: v3(22, 2, -4), cam: v3(190, 25, 170)};
-  // 髕上囊積液（示意）
-  const eff = new THREE.Mesh(sph, glow('#ffc9a8', {emissiveIntensity: .2})); eff.position.set(3, 48, 18); eff.scale.set(22, 16, 5); eff.userData.k = 'eff'; scene.add(eff); clickables.push(eff);
-  S.eff = {objs: [eff], eff, nd: needle(v3(-12, 48, 20), v3(-1, .1, .35)), at: v3(3, 30, 10), cam: v3(120, 70, 360)};
-  // 鵝足滑囊（示意）
-  const pp = extreme(tib, -48, -40, 1); const pes = new THREE.Mesh(sph, glow('#ffd9a0', {emissiveIntensity: .25})); pes.position.copy(pp).add(v3(3, 0, 4)); pes.scale.set(4, 7, 7); pes.userData.k = 'pes'; scene.add(pes); clickables.push(pes);
-  const tend = new THREE.Mesh(tubeGeo([pp.clone().add(v3(8, 70, -30)), pp.clone().add(v3(9, 25, -18)), pp.clone().add(v3(6, 0, 4)), pp.clone().add(v3(-4, -15, 16))], 2.2), mat('#e9d7c0', {roughness: .7})); scene.add(tend);
-  S.pes = {objs: [pes], pes, nd: needle(pes.position.clone().add(v3(3, 0, 3)), v3(1, .1, .6)), at: pp.clone(), cam: v3(280, 0, 200)};
-  // 膝神經：上內、上外、下內（示意）
-  const gnP = [['上內側', extreme(fem, 40, 50, 1)], ['上外側', extreme(fem, 40, 50, -1)], ['下內側', extreme(tib, -25, -15, 1)]];
-  const gn = gnP.map(([n, p]) => { const out = p.x > 0 ? 1 : -1; const g = new THREE.Mesh(tubeGeo([p.clone().add(v3(out * 1, 14, -14)), p.clone().add(v3(out * 1.5, 0, 0)), p.clone().add(v3(out * 1, -6, 12))], 1.3), glow(C.nerve, {depthTest: false, transparent: true, opacity: .95})); g.renderOrder = 6; g.userData.k = 'gn'; scene.add(g); clickables.push(g); return g; });
-  S.gn = {objs: gn, gn, nds: gnP.map(([n, p]) => needle(p.clone().add(v3(p.x > 0 ? 2 : -2, 0, 0)), v3(p.x > 0 ? .5 : -.5, 0, 1), 70)), at: v3(5, 10, 0), cam: v3(200, 40, 330)};
+  S.cart = {cm, spurs: cones([[mf, v3(1, -.3, 0)], [mt, v3(1, .3, 0)], [mt.clone().add(v3(-4, 0, 9)), v3(.7, .3, .7)]]), nd: needle(v3(4, 5, 24), v3(.2, .4, 1)), at: v3(10, 0, 0), cam: v3(190, 25, 170)};
+  // 半月板：真實網格，撕裂裂片示意於內側後角
+  for (const id of ['menM', 'menL']) Z[id].userData.k = 'men';
+  const flap = new THREE.Mesh(tubeGeo([v3(14, 1, -24), v3(20, 1.5, -22), v3(25, 1.5, -16)], 1.8), glow(C.red)); flap.visible = false; scene.add(flap);
+  S.men = {mm: Z.menM, flap, nd: needle(v3(4, 5, 24), v3(.2, .4, 1)), at: v3(-2, 0, -6), cam: v3(60, 230, 120), hideFem: true, onlyZ: ['menM', 'menL', 'kTrans', 'kMT', 'kMTmp', 'kMTla', 'kMTlp']};
+  // 前十字韌帶、內側副韌帶：真實網格撕裂
+  Z.acl.userData.k = 'acl'; Z.mcl.userData.k = 'mcl';
+  S.acl = {orig: Z.acl, parts: tearable(Z.acl), at: Z.acl.position.clone(), cam: v3(150, 30, 140), thin: true, onlyZ: ['acl', 'pcl', 'menM', 'menL']};
+  const mclC = Z.mcl.position.clone();
+  S.mcl = {orig: Z.mcl, parts: tearable(Z.mcl), nd: needle(mclC.clone().add(v3(4, 0, 2)), v3(1, .15, .4)), at: mclC.clone().add(v3(-15, 0, 0)), cam: v3(300, 20, 60)};
+  // 髕腱（示意）
+  const pb = P('patBot'), tt = P('tubTib');
+  const ptd = band(pb.clone().add(v3(0, 1, 1)), tt.clone().add(v3(0, 1, 1)), 24, 5, '#bff7ec', 'pt');
+  S.pt = {ptd, nd: needle(pb.clone().lerp(tt, .35).add(v3(13, 0, 3)), v3(1, .1, .25)), at: pb.clone().lerp(tt, .4), cam: v3(170, 30, 230), mus: ['rectusF', 'vastusM', 'vastusL', 'vastusI']};
+  // 滑囊（真實網格）
+  const bursa = (id, k) => { const z = Z[id]; z.userData.k = k; z.material.opacity = .92; z.material.transparent = true; return z; };
+  S.eff = {b: bursa('pouch', 'eff'), nd: needle(Z.pouch.position.clone().add(v3(-12, 0, 2)), v3(-1, .1, .35)), at: Z.pouch.position.clone().add(v3(0, -30, -10)), cam: v3(120, 70, 360), show: ['pouch'], sc: 1.45};
+  S.pes = {b: bursa('kAns', 'pes'), nd: needle(Z.kAns.position.clone().add(v3(3, 0, 3)), v3(1, .1, .6)), at: Z.kAns.position.clone().add(v3(-10, 15, 0)), cam: v3(280, 10, 180), show: ['kAns'], mus: ['sartorius', 'gracilis', 'semiT'], sc: 1.6};
+  S.baker = {b: bursa('kSM2', 'baker'), nd: needle(Z.kSM2.position.clone().add(v3(0, 0, -6)), v3(.3, .1, -1)), at: Z.kSM2.position.clone().add(v3(-10, -20, 0)), cam: v3(160, 40, -300), show: ['kSM2'], sc: 2.4};
+  // 膝神經（示意，依標記）
+  const gn = ['SL', 'SM', 'IM'].map(k => { const p = P(k), out = p.x > 0 ? 1 : -1; const g = new THREE.Mesh(tubeGeo([p.clone().add(v3(out, 14, -14)), p.clone().add(v3(out * 1.5, 0, 0)), p.clone().add(v3(out, -6, 12))], 1.3), glow(C.nerve, {depthTest: false, transparent: true, opacity: .95})); g.renderOrder = 6; g.userData.k = 'gn'; scene.add(g); clickables.push(g); return g; });
+  S.gn = {gn, nds: ['SL', 'SM', 'IM'].map(k => { const p = P(k); return needle(p.clone().add(v3(p.x > 0 ? 2 : -2, 0, 0)), v3(p.x > 0 ? .5 : -.5, 0, 1), 70); }), at: v3(0, 15, 0), cam: v3(200, 40, 330)};
+  S.lig = {at: v3(0, 5, -5), cam: v3(260, 80, 240), thin: true, only: true};
+  S.mus = {at: v3(0, 10, 0), cam: v3(360, 60, 330), mus: Object.keys(M), only: true};
   $('#status').style.display = 'none';
-} catch (e) { $('#status').textContent = '模型載入失敗：' + e.message; return; }
+} catch (e) { $('#status').textContent = '模型載入失敗：' + e.message; console.error(e); return; }
 
 const TXT = {
-  cart: [['膝關節軟骨（正常）', '藍色是覆蓋在脛骨平台上的軟骨，像避震墊。點一下看退化性關節炎的變化。'],
+  cart: [['膝關節軟骨（正常）', '藍色是覆蓋在脛骨平台上的軟骨（示意），外圍是真實形狀的半月板。點一下看退化性關節炎的變化。'],
     ['① 退化性關節炎：軟骨變薄、骨刺', '內側軟骨磨薄（最常見）、骨頭邊緣長骨刺，走路、上下樓梯痛，早上起床會僵硬。再點一下看注射。'],
     ['② 關節腔注射', '依程度可考慮玻尿酸、PRP（高濃度血小板血漿）或短期使用類固醇，目的在減輕疼痛、改善活動；仍需搭配肌力訓練與體重控制。再點一下恢復正常。']],
-  eff: [['髕上囊（正常）', '髕骨上方的關節囊空間，平常只有少量關節液。點一下看積水。'],
-    ['① 關節積液（膝蓋積水）', '關節發炎時滑膜分泌過多液體，髕上囊鼓起（紅色），膝蓋腫脹、彎不下去。再點一下看治療。'],
-    ['② 抽吸與注射', '可在超音波導引下抽出積液、送檢找原因，必要時同時注射藥物減輕發炎。再點一下恢復正常。']],
-  pes: [['鵝足滑囊（正常）', '膝蓋內側下方，三條肌腱附著處下面的小滑囊。點一下看發炎。'],
+  men: [['半月板（正常）', '股骨與脛骨之間兩片軟骨墊：內側 C 形、外側近 O 形，分散壓力、穩定關節。點一下看撕裂。'],
+    ['① 內側半月板後角撕裂', '最常見的位置（紅色裂片）。中年以後多為退化性撕裂，常與關節炎同時存在；蹲下、扭轉時卡住或疼痛。再點一下看治療。'],
+    ['② 治療方向', '退化性撕裂多先以運動治療為主；疼痛明顯時可考慮關節腔注射（如玻尿酸、PRP）減輕症狀。若有卡住、無法伸直等機械症狀，需評估手術。再點一下恢復正常。']],
+  acl: [['前十字韌帶（正常）', '關節中央的真實韌帶網格：前十字韌帶防止脛骨往前滑，後面較粗的是後十字韌帶。點一下看斷裂。'],
+    ['① 前十字韌帶斷裂', '多發生在急停、轉身、落地扭傷，常聽到「啪」一聲、很快腫起來，之後膝蓋會有「滑掉」的不穩感。再點一下看治療。'],
+    ['② 治療方向', '完全斷裂且活動需求高的人，多需要韌帶重建手術加上復健；部分撕裂依穩定度評估保守治療。注射無法讓斷掉的韌帶接回去。再點一下恢復正常。']],
+  mcl: [['內側副韌帶（正常）', '膝蓋內側的扁平韌帶（真實網格），從股骨內上髁到脛骨內側，防止膝蓋往內折。點一下看撕裂。'],
+    ['① 內側副韌帶撕裂', '膝蓋外側被撞或外翻扭傷時拉傷、撕裂（紅色斷開），膝蓋內側壓痛、腫脹。再點一下看治療。'],
+    ['② 治療方向', '多數可保守治療（護具、復健）。慢性疼痛、癒合不佳時，可在超音波導引下評估 PRP 或增生注射。再點一下恢復正常。']],
+  pt: [['髕腱（正常）', '連接膝蓋骨下緣與脛骨粗隆（示意），上方是股四頭肌真實網格與股四頭肌腱。點一下看肌腱病變。'],
+    ['① 髕腱病變（跳躍膝）', '反覆跳躍、蹲踞讓肌腱退化增厚（紅色），膝蓋骨下緣疼痛，久坐起身、下樓梯更明顯。再點一下看治療。'],
+    ['② 治療方向', '以漸進式肌腱負荷訓練為主；效果不佳時，可在超音波導引下評估 PRP 注射。一般避免把類固醇直接打進肌腱。再點一下恢復正常。']],
+  pes: [['鵝足滑囊（正常）', '縫匠肌、股薄肌、半腱肌三條肌腱在膝蓋內下方會合（鵝足），滑囊就在它與內側副韌帶之間。點一下看發炎。'],
     ['① 鵝足滑囊炎', '滑囊發炎腫脹（紅色），膝蓋內下方壓痛，上下樓梯、起身時痛，常和退化性關節炎一起出現。再點一下看治療。'],
     ['② 超音波導引注射', '在超音波下把針準確放進滑囊注射藥物，再搭配大腿內側與臀部肌力訓練。再點一下恢復正常。']],
-  gn: [['膝神經（正常）', '黃色是負責傳遞膝關節疼痛的感覺神經分支（上內、上外、下內）。點一下看疼痛訊號。'],
-    ['① 膝神經傳遞慢性疼痛', '長期關節炎時，這些神經不斷把疼痛訊號往上傳（紅色閃爍）。適合不想或暫時無法開刀的慢性膝痛。再點一下看治療。'],
-    ['② 膝神經阻斷／射頻治療', '在影像導引下把針放到三條神經旁，先阻斷測試，有效後可做射頻，阻斷疼痛訊號（神經變灰）。不會改變關節本身的結構。再點一下恢復正常。']]
+  eff: [['髕上囊（正常）', '股四頭肌腱深面、股骨前方的滑液囊，與關節腔相通，平常只有少量關節液。點一下看積水。'],
+    ['① 關節積液（膝蓋積水）', '關節發炎時滑膜分泌過多液體，髕上囊鼓起（紅色），膝蓋腫脹、彎不下去。再點一下看治療。'],
+    ['② 抽吸與注射', '可在超音波導引下從外上方抽出積液、送檢找原因，必要時同時注射藥物減輕發炎。再點一下恢復正常。']],
+  baker: [['腓腸肌內側頭腱下囊（正常）', '膝蓋後內側、腓腸肌內側頭與半膜肌之間的滑囊，經小開口與關節相通。點一下看膕窩囊腫。'],
+    ['① 膕窩囊腫（貝克氏囊腫）', '關節積液被擠進這個滑囊，膝窩後方鼓起（紅色），彎膝、蹲下時緊脹；破裂時小腿會腫痛，需與靜脈栓塞區分。再點一下看治療。'],
+    ['② 治療方向', '先處理關節內的原因（關節炎、半月板）。症狀明顯時可在超音波導引下抽吸，必要時注射藥物。再點一下恢復正常。']],
+  gn: [['膝神經（正常）', '黃色是負責傳遞膝關節疼痛的感覺神經分支（上內、上外、下內，示意）。點一下看疼痛訊號。'],
+    ['① 膝神經傳遞慢性疼痛', '長期關節炎時，這些神經不斷把疼痛訊號往上傳（紅色閃爍）。再點一下看治療。'],
+    ['② 膝神經阻斷／射頻治療', '在影像導引下把針放到三條神經旁，先阻斷測試，有效後可做射頻，阻斷疼痛訊號（神經變灰）。不會改變關節本身的結構。再點一下恢復正常。']],
+  lig: [['膝關節韌帶全覽', '綠色是韌帶、藍色是半月板、淺綠是髕骨支持帶（Z-Anatomy 真實網格）。點任一條看名稱與功能。']],
+  mus: [['膝關節周邊肌肉與肌腱', '真實肌肉網格：紅色是肌腹，淺色是靠近關節的肌腱段。點任一條肌肉看名稱。']]
 };
 function info(a) { $('#info').innerHTML = `<h4>${a[0]}</h4><p>${a[1]}</p>`; }
 const col = (m, c) => { m.material.color.set(c); m.material.emissive.set(c); };
 function setStage(k, st) {
-  const s = S[k]; s.stage = st;
-  if (k === 'cart') { tween(s.cm.scale, {y: st ? 1.2 : 4}); col(s.cm, st ? C.red : C.cart); s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
-  if (k === 'eff') { tween(s.eff.scale, st ? {x: 28, y: 22, z: 11} : {x: 22, y: 16, z: 5}); col(s.eff, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#ffc9a8'); s.nd.visible = st === 2; }
-  if (k === 'pes') { tween(s.pes.scale, st ? {x: 6, y: 11, z: 11} : {x: 4, y: 7, z: 7}); col(s.pes, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#ffd9a0'); s.nd.visible = st === 2; }
+  const s = S[k]; if (!TXT[k][1]) return; s.stage = st;
+  if (k === 'cart') { tween(s.cm.scale, {y: st ? 1 : 3.5}); col(s.cm, st ? C.red : C.cart); s.spurs.forEach(m => tween(m.scale, st ? {x: 1, y: 1, z: 1} : {x: .01, y: .01, z: .01})); s.nd.visible = st === 2; }
+  if (k === 'men') { s.flap.visible = st >= 1; col(s.mm, st === 1 ? '#ff8a8a' : MEN); s.nd.visible = st === 2; }
+  if (k === 'acl' || k === 'mcl') { s.orig.visible = st === 0; s.parts.forEach(m => { m.visible = st >= 1; m.position.copy(s.orig.position).add(m.userData.off); }); if (s.nd) s.nd.visible = st === 2; }
+  if (k === 'pt') { tween(s.ptd.scale, {x: st ? 2.2 : 1, z: st ? 1.25 : 1}); col(s.ptd, st === 1 ? C.red : st === 2 ? '#ff9a7a' : '#bff7ec'); s.nd.visible = st === 2; }
+  if (s.b) { const f = st ? s.sc : 1; tween(s.b.scale, {x: f, y: f, z: f}); col(s.b, st === 1 ? C.red : st === 2 ? '#ff9a7a' : BUR); s.nd.visible = st === 2; }
   if (k === 'gn') { s.gn.forEach(g => col(g, st === 1 ? C.red : st === 2 ? C.gray : C.nerve)); s.nds.forEach(n => n.visible = st === 2); }
   if (k === cur) info(TXT[k][st]);
 }
 let fly = null;
 function focus(k, doFly = true) {
-  cur = k; document.querySelectorAll('#bar [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
-  info(TXT[k][S[k].stage || 0]);
-  const t = S[k].at, pos = t.clone().add(S[k].cam);
-  if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: t, t: 0}; else { camera.position.copy(pos); controls.target.copy(t); }
+  cur = k; const s = S[k]; document.querySelectorAll('#bar [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  info(TXT[k][s.stage || 0]);
+  for (const id in M) M[id].visible = (s.mus || []).includes(id);
+  const HIDE = ['kRetL', 'kRetM', 'kArc', 'kObl', 'kMP'];
+  for (const id in Z) Z[id].visible = Z[id].userData.base === BUR ? (s.show || []).includes(id) : s.onlyZ ? s.onlyZ.includes(id) : (k === 'lig' || !HIDE.includes(id));
+  if (S.acl && S.acl.stage) Z.acl.visible = false; if (S.mcl && S.mcl.stage) Z.mcl.visible = false;
+  B.femur.material.opacity = s.thin ? .3 : 1; B.femur.material.depthWrite = !s.thin; B.femur.visible = !s.hideFem; B.patella.visible = !s.thin && !s.hideFem;
+  const pos = s.at.clone().add(s.cam);
+  if (doFly) fly = {p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: s.at.clone(), t: 0}; else { camera.position.copy(pos); controls.target.copy(s.at); }
 }
 for (const k in S) S[k].stage = 0;
-clicker(renderer, camera, clickables, o => { const k = o.userData.k; if (k !== cur) focus(k); setStage(k, (S[k].stage + 1) % 3); });
+clicker(renderer, camera, clickables, o => {
+  const k = o.userData.k;
+  if (k === 'name' || !S[k]) { info([o.userData.name, o.userData.txt]); return; }
+  if (k !== cur) focus(k); setStage(k, (S[k].stage + 1) % 3);
+});
 document.querySelectorAll('#bar [data-k]').forEach(b => b.onclick = () => focus(b.dataset.k));
-$('#reset').onclick = () => Object.keys(S).forEach(k => setStage(k, 0));
+$('#reset').onclick = () => Object.keys(S).forEach(k => S[k].stage !== undefined && TXT[k][1] && setStage(k, 0));
 window.__model = {setStage, focus};
 const q = new URLSearchParams(location.search).get('s'); focus(S[q] ? q : 'cart', false);
 const clock = new THREE.Clock();
 (function tick() {
   const dt = Math.min(clock.getDelta(), .05); pulseT += dt; stepTweens(dt);
   if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const e = 1 - Math.pow(1 - fly.t, 3); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
-  const pulse = .55 + .45 * Math.sin(pulseT * 5), I = .25 + .5 * pulse;
-  if (S.cart.stage === 1) S.cart.cm.material.emissiveIntensity = I;
-  if (S.eff.stage === 1) S.eff.eff.material.emissiveIntensity = I;
-  if (S.pes.stage === 1) S.pes.pes.material.emissiveIntensity = I;
-  if (S.gn.stage === 1) S.gn.gn.forEach(g => g.material.emissiveIntensity = I);
+  const I = .25 + .5 * (.55 + .45 * Math.sin(pulseT * 5));
+  const glowIf = (k, list) => { if (S[k].stage === 1) list.forEach(m => m.material.emissiveIntensity = I); };
+  glowIf('cart', [S.cart.cm]); glowIf('men', [S.men.flap]); glowIf('acl', S.acl.parts); glowIf('mcl', S.mcl.parts); glowIf('pt', [S.pt.ptd]);
+  glowIf('eff', [S.eff.b]); glowIf('pes', [S.pes.b]); glowIf('baker', [S.baker.b]); glowIf('gn', S.gn.gn);
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 })();
 })();
