@@ -52,29 +52,29 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
   <div class="tab-pane on"><dl>
     <dt>作用</dt><dd>強效抗發炎</dd>
     <dt>適合</dt><dd>急性發炎、明顯腫脹積水的時期</dd>
-    <dt>效果</dt><dd>數天內出現，多半維持數週到數月</dd>
+    <dt>研究觀察</dt><dd>多在數天內出現，研究中多半維持數週到數月，個人差異大</dd>
     <dt>實證</dt><dd>美國風濕病學會（ACR）指引對膝關節內類固醇注射給予強烈建議<sup>1</sup></dd>
     <dt>注意</dt><dd>不建議短時間內反覆多次注射；糖尿病患者注射後幾天血糖可能上升</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>作用</dt><dd>補充關節液成分，改善潤滑與緩衝</dd>
     <dt>適合</dt><dd>輕到中度退化、以活動時疼痛為主</dd>
-    <dt>效果</dt><dd>比類固醇慢出現，但可能維持較久</dd>
+    <dt>研究觀察</dt><dd>比類固醇慢出現，部分研究中維持較久，個人差異大</dd>
     <dt>實證</dt><dd>研究結果不一，國際指引建議也不一致；部分患者改善明顯，部分有限</dd>
     <dt>注意</dt><dd>健保有給付條件；自費產品有單劑型、多劑型等選擇</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>作用</dt><dd>抽取自己的血液離心濃縮血小板，調節發炎、改善關節環境</dd>
     <dt>適合</dt><dd>輕到中度退化，希望延後更積極處置</dd>
-    <dt>效果</dt><dd>數週後出現，可能維持半年到一年</dd>
+    <dt>研究觀察</dt><dd>多在數週後出現，研究中追蹤到 6～12 個月，個人差異大</dd>
     <dt>實證</dt><dd>近年統合分析顯示 6～12 個月的疼痛與功能改善可能優於玻尿酸或類固醇<sup>3</sup>，但製備方式差異大、證據確定性有限，部分指引仍持保留態度</dd>
     <dt>注意</dt><dd>自費項目；注射後可能有數天關節脹痛</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>作用</dt><dd>先以局部麻醉藥阻斷膝神經測試，有效後以射頻作用於神經，延長止痛時間</dd>
     <dt>適合</dt><dd>中重度退化，或因年紀、慢性病暫時不適合或想延後手術</dd>
-    <dt>效果</dt><dd>可能維持數月到一年以上，神經再生後必要時可重複</dd>
-    <dt>實證</dt><dd>一項多中心隨機試驗（151 位患者）中，6 個月時冷卻式射頻組有 74.1% 疼痛降低一半以上，類固醇組為 16.2%<sup>2</sup></dd>
+    <dt>研究觀察</dt><dd>研究中可維持數月，個人差異大；神經會長回來，必要時可評估重複</dd>
+    <dt>實證</dt><dd>一項由廠商贊助、151 位患者的多中心隨機試驗中，6 個月時冷卻式射頻組疼痛降低一半以上的比例高於類固醇組<sup>2</sup>；未設盲且追蹤時間有限，證據確定性仍有限</dd>
     <dt>注意</dt><dd>目標是止痛與恢復活動，不會讓軟骨再生，仍需搭配運動</dd>
   </dl></div>
 </div>
@@ -90,10 +90,10 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
     <button data-filter="severe">重度退化、暫不想開刀</button>
   </div>
   <div class="filter-grid">
-    <div class="filter-card" data-tags="swelling"><h4>類固醇</h4><p>效果快，數週至數月</p></div>
-    <div class="filter-card" data-tags="mild"><h4>玻尿酸</h4><p>數週出現，維持數月</p></div>
-    <div class="filter-card" data-tags="mild"><h4>PRP</h4><p>可能維持半年至一年</p></div>
-    <div class="filter-card" data-tags="severe"><h4>膝神經阻斷＋射頻</h4><p>數月至一年以上</p></div>
+    <div class="filter-card" data-tags="swelling"><h4>類固醇</h4><p>適合急性發炎腫脹期討論</p></div>
+    <div class="filter-card" data-tags="mild"><h4>玻尿酸</h4><p>輕中度退化、活動時痛可討論</p></div>
+    <div class="filter-card" data-tags="mild"><h4>PRP</h4><p>輕中度退化可討論，證據仍有不確定性</p></div>
+    <div class="filter-card" data-tags="severe"><h4>膝神經阻斷＋射頻</h4><p>中重度退化、暫不考慮手術時可討論</p></div>
   </div>
 </div>
 
@@ -132,7 +132,7 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 </div>
 
 <h2>結語</h2>
-<p>膝關節退化是一個長期的過程，治療也是一段旅程。先從運動與體重控制打底，在疼痛影響生活時，依照疼痛來源選擇適合的注射方式，並和醫師一起定期評估。如果您正被膝蓋疼痛困擾，歡迎到門診與我們討論。</p>
+<p>膝關節退化是一個長期的過程，治療也是一段旅程。先從運動與體重控制打底，在疼痛影響生活時，依照疼痛來源選擇適合的注射方式，並和醫師一起定期評估。是否適合接受哪一種注射，請與您的醫師討論。</p>
 
 <details><summary>📄 下載本週衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-knee.png' | relative_url }}" alt="膝關節退化治療選擇衛教海報" style="width:100%;border-radius:12px"></details>
 

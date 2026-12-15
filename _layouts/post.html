@@ -8,6 +8,7 @@ layout: default
 </div></div>
 <article class="wrap post">
   <div class="post-body">{{ content }}</div>
+  {% if page.categories contains 'papers' %}<aside class="note">本文依原始論文內容照實摘要呈現，不代表醫師個人立場，也不構成治療推薦。</aside>{% endif %}
   <aside class="note">本文為一般衛教資訊，不構成個人醫療建議。是否適合接受注射或其他治療，需經醫師評估。</aside>
   <p><a href="{% if page.categories contains 'papers' %}{{ '/papers/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}">← 回到列表</a></p>
 </article>
