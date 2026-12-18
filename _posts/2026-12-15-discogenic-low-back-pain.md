@@ -106,6 +106,8 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 <h2>結語</h2>
 <p>腰痠不一定是「老了」或「骨刺」，椎間盤本身也可能是疼痛來源。找出真正的痛點，從運動打底、必要時配合影像導引注射，多數人可以減輕症狀，但效果因人而異，是否適合需由醫師評估。</p>
 
+<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-back.png' | relative_url }}" alt="盤源性下背痛衛教海報" style="width:100%;border-radius:12px"></details>
+
 <h3>參考資料</h3>
 <ol>
 <li>DePalma MJ, Ketchum JM, Saullo T. What is the source of chronic low back pain and does age play a role? <em>Pain Med.</em> 2011;12(2):224-233. <a href="https://doi.org/10.1111/j.1526-4637.2010.01045.x">doi:10.1111/j.1526-4637.2010.01045.x</a></li>

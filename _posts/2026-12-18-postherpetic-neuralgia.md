@@ -116,6 +116,8 @@ tags: [帶狀皰疹, 皮蛇, 皰疹後神經痛, 神經阻斷, 脈衝射頻]
 <h2>結語</h2>
 <p>皮蛇的疼痛不一定會隨著疹子一起消失。急性期儘早就醫、把疼痛控制好，是目前研究上比較一致的方向；若疼痛已經拖了幾個月，也還有藥物、注射與神經調節等方式可以搭配。哪一種適合自己，請與您的醫師討論；效果因人而異，需經醫師評估。</p>
 
+<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-18-zoster.png' | relative_url }}" alt="皰疹後神經痛衛教海報" style="width:100%;border-radius:12px"></details>
+
 <h3>參考資料</h3>
 <ol>
 <li>Chuang CM, Lin CR, Hsieh YL. Nerve block efficacy and safety for acute thoracic herpes zoster: a systematic review and meta-analysis. <em>Pain Physician.</em> 2025;28(2):83-96. <a href="https://pubmed.ncbi.nlm.nih.gov/40168557/">PubMed 40168557</a></li>

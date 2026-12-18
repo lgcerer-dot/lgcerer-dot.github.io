@@ -97,6 +97,8 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 <h2>結語</h2>
 <p>脖子轉不動、抬頭痛、後腦勺痛，不一定只是「落枕」或「肌肉緊」。如果症狀反覆或超過三個月，找出是否為小面關節造成，可以和醫師討論阻斷或射頻治療是否適合，效果因人而異。</p>
 
+<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-neck.png' | relative_url }}" alt="頸椎小面關節衛教海報" style="width:100%;border-radius:12px"></details>
+
 <h3>參考資料</h3>
 <ol>
 <li>Lord SM, Barnsley L, Wallis BJ, McDonald GJ, Bogduk N. Percutaneous radio-frequency neurotomy for chronic cervical zygapophyseal-joint pain. <em>N Engl J Med.</em> 1996;335(23):1721-1726. <a href="https://doi.org/10.1056/NEJM199612053352302">doi:10.1056/NEJM199612053352302</a></li>
