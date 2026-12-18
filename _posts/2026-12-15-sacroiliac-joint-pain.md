@@ -29,6 +29,11 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 </div>
 
 <h2>二、典型症狀</h2>
+<div class="ix painmap" data-painmap="sij">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix checklist">
   <p class="ix-title">✅ 自我檢視：像不像薦髂關節痛？</p>
   <p class="ix-hint">這不是診斷工具，僅供看診時與醫師討論。</p>

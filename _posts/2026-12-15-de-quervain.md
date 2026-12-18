@@ -23,6 +23,11 @@ tags: [媽媽手, 腱鞘炎, De Quervain, 類固醇, 超音波導引注射]
 <p>反覆用拇指出力、手腕往小指側彎，會讓肌腱在狹窄的腔內來回摩擦，腱鞘與支持帶因此增厚，肌腱滑動受阻，就出現疼痛與腫脹。產後的荷爾蒙變化與抱嬰兒的姿勢，也是常見的誘因。</p>
 
 <h2>二、怎麼知道是不是媽媽手？</h2>
+<div class="ix painmap" data-painmap="wrist">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix checklist">
   <p class="ix-title">✅ 自我檢視：您有幾項？</p>
   <p class="ix-hint">這不是診斷工具，只是幫助您整理症狀，看診時可以告訴醫師。</p>

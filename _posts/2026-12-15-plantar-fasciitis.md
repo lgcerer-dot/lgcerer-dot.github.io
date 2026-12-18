@@ -23,6 +23,11 @@ tags: [足底筋膜炎, 足跟痛, PRP, 類固醇, 超音波導引注射]
 <p>足底筋膜炎多半不是單純「發炎」，而是附著處反覆受力造成的微小撕裂與退化，所以也有人稱為「足底筋膜病變」。超音波常看到筋膜在跟骨附著處增厚（常以超過約 4 mm 作參考）。X 光上的骨刺很常見，但不少沒有症狀的人也有骨刺，骨刺不一定是疼痛來源。</p>
 
 <h2>二、是足底筋膜炎，還是別的問題？</h2>
+<div class="ix painmap" data-painmap="plantar">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">足底筋膜炎</button><button>Baxter 神經卡壓</button><button>跟腱／滑囊</button><button>其他</button></div>
   <div class="tab-pane on"><dl><dt>痛點</dt><dd>腳跟底部偏內側</dd><dt>特徵</dt><dd>早上第一步、久坐站起特別痛，走一下稍緩解，走久又痛</dd></dl></div>

@@ -21,6 +21,11 @@ tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻
 </div>
 
 <h2>二、哪些症狀要想到髖關節？</h2>
+<div class="ix painmap" data-painmap="hip">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix checklist">
   <p class="ix-title">✅ 自我檢視：您有幾項？</p>
   <p class="ix-hint">這不是診斷工具，只是幫助您整理症狀，看診時可以告訴醫師。</p>
