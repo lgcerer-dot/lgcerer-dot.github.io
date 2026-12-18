@@ -20,6 +20,11 @@ tags: [下背痛, 椎間盤, 盤源性疼痛, PRP, 椎間盤內注射]
 </div>
 
 <h2>二、盤源性腰痛 vs. 椎間盤突出壓迫神經</h2>
+<div class="ix painmap" data-painmap="disc">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">盤源性腰痛</button><button>椎間盤突出（坐骨神經痛）</button></div>
   <div class="tab-pane on"><dl>

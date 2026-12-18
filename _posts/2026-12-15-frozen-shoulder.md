@@ -31,6 +31,11 @@ tags: [五十肩, 沾黏性關節囊炎, 擴張術, 肩胛上神經阻斷, 超�
 </div>
 
 <h2>三、是五十肩，還是其他肩膀問題？</h2>
+<div class="ix painmap" data-painmap="shoulder">
+  <p class="ix-title">🗺️ 示意圖：疼痛位置、轉移痛與症狀</p>
+  <p class="ix-hint">此示意圖需要瀏覽器啟用 JavaScript。</p>
+</div>
+<script src="{{ '/assets/js/painmap.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">五十肩</button><button>肩峰下滑囊炎／旋轉肌腱病變</button><button>其他</button></div>
   <div class="tab-pane on"><dl><dt>關鍵</dt><dd>主動、被動活動度都受限，別人幫忙轉也轉不過去，外轉受限特別明顯</dd></dl></div>
