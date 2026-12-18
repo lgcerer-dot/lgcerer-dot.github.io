@@ -88,3 +88,23 @@ nav a{color:#fff}nav a:hover{color:#ffe2cf}
 .author-card img{width:88px;height:110px;object-fit:cover;border-radius:10px;flex:none}
 .author-card p{margin:0 0 8px;font-size:.95rem}.author-card .author-name{font-weight:700;font-size:1.05rem}.author-card .author-name span{font-weight:400;color:var(--muted);font-size:.9rem}
 @media(max-width:560px){.author-card{flex-direction:column}}
+/* 皮節皰疹互動圖 */
+.derm-side{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.95rem;color:var(--muted)}
+.derm-side button,.derm-row button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.derm-side button.on,.derm-row button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.derm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.derm-gname{font-size:.85rem;color:var(--muted);min-width:7.5em}
+@media(max-width:600px){.derm-gname{flex-basis:100%}.derm-fig{padding:4px}}
+.derm-fig{margin:10px 0;background:#fffaf4;border:1px solid var(--line);border-radius:12px;padding:8px}
+.derm-fig svg{display:block;width:100%;height:auto;max-height:620px}
+.derm-body polygon,.derm-body ellipse{fill:#f6dcc6;stroke:#c9a487;stroke-width:1.2}
+.derm-mark{fill:#8a5f45;stroke:#8a5f45;stroke-width:1.2;pointer-events:none}
+.dz polygon{fill:#efc9a8;stroke:#fffaf4;stroke-width:1;cursor:pointer;transition:fill .15s}
+.dz.alt polygon{fill:#e8bc97}
+.dz:hover polygon{fill:#e7a989}
+.dz.on polygon{stroke:#c8382b;stroke-width:1.4}
+.derm-mid{stroke:#a64f33;stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.derm-vlabel{font-size:14px;fill:var(--muted)}
+.derm-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.derm-panel .derm-h{margin:0 0 6px;color:var(--brand-d)}
+.derm-panel dl{margin:0}.derm-panel dt{font-weight:700;font-size:.92rem;margin-top:6px}.derm-panel dd{margin:0 0 4px;font-size:.95rem}
