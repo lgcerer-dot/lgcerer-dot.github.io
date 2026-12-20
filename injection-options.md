@@ -23,7 +23,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | **類固醇** | 抑制局部發炎反應 | 多數部位的短期止痛有較多研究支持；長期效果較有限 | 同一部位通常會限制一年內的次數與間隔 | 注射後短暫疼痛；皮膚變白或皮下脂肪萎縮；糖尿病者血糖可能暫時升高；肌腱附近反覆施打有變弱風險 | 多為健保 |
 | **玻尿酸** | 補充關節液的潤滑與緩衝 | 膝關節退化研究結果不一，國際指引建議也不一致 | 依產品為單次或數次療程 | 關節暫時腫脹或疼痛 | 膝關節退化符合條件時健保給付；其餘多為自費 |
 | **葡萄糖增生療法** | 以高濃度葡萄糖引發局部反應，調節組織環境 | 肌腱、韌帶與部分關節有臨床試驗，但多數規模不大 | 研究中常見分數次進行，間隔數週 | 注射後數天痠脹疼痛 | 多為自費 |
-| **PRP（自體血液製劑）** | 抽自己的血離心，取血小板濃縮液注射 | 膝關節退化、網球肘的研究相對較多；足底筋膜等部位有隨機試驗；椎間盤、頸椎仍屬初步 | 研究中常見一到三次 | 注射後數天脹痛；少見感染；需抽血 | 自費 |
+| **PRP（自體血液製劑）** | 抽自己的血離心，取血小板濃縮液注射 | 膝關節退化、網球肘的研究相對較多；足底筋膜等部位有隨機試驗；旋轉肌腱病變的統合分析中，短期功能類固醇較佳、6 個月後部分功能分數 PRP 較佳，疼痛差異不明顯<sup>16</sup>；椎間盤、頸椎仍屬初步 | 研究中常見一到三次 | 注射後數天脹痛；少見感染；需抽血 | 自費 |
 | **骨髓製劑（BMA／BMAC，自體骨髓製劑）** | 從自己的骨盆抽取骨髓並濃縮後注射 | 隨機試驗數量少，各試驗結果不一；與 PRP 直接比較的膝關節隨機試驗，1 年與 2 年效果相近<sup>8,9</sup>，證據仍有限 | 研究多為單次 | 抽髓部位疼痛、瘀青；少見感染；侵入性與程序較 PRP 高 | 自費 |
 | **羊膜製劑** | 含生長因子與細胞外基質的捐贈者來源製劑 | 膝關節退化有一項 200 人、廠商贊助的單盲隨機試驗，12 個月改善大於玻尿酸與生理食鹽水<sup>12,13</sup>；其他部位多為小型研究；尚無與 PRP 或骨髓製劑直接比較的試驗 | 研究多為單次 | 注射後局部脹痛；少見過敏或感染 | 自費 |
 | **神經阻斷** | 在神經旁注射局部麻醉藥（有時合併類固醇），可協助找出疼痛來源 | 作為診斷工具的角色較確立；止痛持續時間個人差異大。急性胸背部帶狀皰疹有統合分析觀察到阻斷後 4 週內疼痛較低，12 週時差異不明顯<sup>14</sup> | 診斷用多為一到兩次；帶狀皰疹急性期依疼痛反應決定是否重複 | 暫時麻木或無力；少見出血、感染 | 多為健保，依項目而定 |
@@ -86,6 +86,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | 膝關節退化 | 類固醇、玻尿酸、PRP、膝神經阻斷與射頻 | [膝蓋退化與注射選擇]({% post_url 2026-12-15-knee-osteoarthritis-injections %}) |
 | 髖關節退化 | 關節內類固醇、玻尿酸／PRP、神經阻斷與射頻 | [髖關節退化與注射選擇]({% post_url 2026-12-15-hip-osteoarthritis %}) |
 | 五十肩 | 關節內類固醇、擴張術、肩胛上神經阻斷 | [五十肩與注射選擇]({% post_url 2026-12-15-frozen-shoulder %}) |
+| 旋轉肌腱病變（類固醇後復發） | 再次類固醇、PRP、葡萄糖增生、肩胛上神經阻斷 | [旋轉肌腱病變與注射選擇]({% post_url 2026-12-20-rotator-cuff-tendinopathy %}) |
 | 網球肘 | 類固醇、PRP、葡萄糖增生、肌腱針刺 | [網球肘與注射選擇]({% post_url 2026-12-15-tennis-elbow %}) |
 | 媽媽手 | 腱鞘內類固醇及其他注射 | [媽媽手與注射選擇]({% post_url 2026-12-15-de-quervain %}) |
 | 足底筋膜炎 | 類固醇、PRP、葡萄糖增生 | [足底筋膜炎與注射選擇]({% post_url 2026-12-15-plantar-fasciitis %}) |
@@ -123,6 +124,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 <li>Gomoll AH, et al. Safety and efficacy of an amniotic suspension allograft injection over 12 months in a single-blinded, randomized controlled trial for symptomatic osteoarthritis of the knee. <em>Arthroscopy.</em> 2021;37(7):2246-2257. <a href="https://doi.org/10.1016/j.arthro.2021.02.044">doi:10.1016/j.arthro.2021.02.044</a>（廠商贊助）</li>
 <li>Chuang CM, Lin CR, Hsieh YL. Nerve block efficacy and safety for acute thoracic herpes zoster: a systematic review and meta-analysis. <em>Pain Physician.</em> 2025;28(2):83-96. <a href="https://pubmed.ncbi.nlm.nih.gov/40168557/">PubMed 40168557</a></li>
 <li>Ding Y, et al. Efficacy and safety of computed tomography-guided pulsed radiofrequency modulation of thoracic dorsal root ganglion on herpes zoster neuralgia. <em>Neuromodulation.</em> 2019;22(1):108-114. <a href="https://doi.org/10.1111/ner.12858">doi:10.1111/ner.12858</a>（依病程分組，無未治療對照組）</li>
+<li>Pang L, Xu Y, Li T, et al. Platelet-rich plasma injection can be a viable alternative to corticosteroid injection for conservative treatment of rotator cuff disease: a meta-analysis of randomized controlled trials. <em>Arthroscopy.</em> 2023;39(2):402-421.e1. <a href="https://pubmed.ncbi.nlm.nih.gov/35810976/">PubMed 35810976</a>（13 個隨機試驗、725 人；多數差距未達臨床最小重要差異）</li>
 </ol>
 
 <aside class="note">本頁為一般衛教資訊，整理各類注射的原理與研究概況，不構成治療推薦或療效排名。治療效果因人而異，所有注射都有其適應症與風險，是否適合需經醫師評估。</aside>

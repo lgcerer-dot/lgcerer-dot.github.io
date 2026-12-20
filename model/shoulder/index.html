@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>肩膀互動模型｜戴震宇醫師</title>
+<title>互動 3D 模型：肩膀｜戴震宇醫師</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
@@ -29,19 +29,43 @@ canvas{display:block;touch-action:none}
 <div id="status">載入真人肩關節網格中…</div>
 <div id="bar"></div>
 <div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
-<div id="hint">右肩。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。關節囊增厚、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
+<div id="hint">右肩。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；韌帶、腱鞘、滑囊、神經、血管：Z-Anatomy（CC BY-SA 4.0）。關節囊增厚、肌腱病變、針與藥水為示意。衛教示意用，不能取代醫師診斷。</div>
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/OrbitControls.js"></script>
 <script src="../common.js?v=3"></script>
 <script src="../joint.js?v=2"></script>
 <script>
 JOINT({
-  order: ['cap', 'ssn', 'sab'],
+  order: ['rc', 'cap', 'ssn', 'sab'],
   defaultZone: [30, 70, 0],
   overAt: [0, 0, 0], overCam: [-260, 120, 300],
   names: {deltoidA: '三角肌前束', deltoidM: '三角肌中束', deltoidP: '三角肌後束', supraspinatus: '棘上肌', infraspinatus: '棘下肌', teresMin: '小圓肌', teresMaj: '大圓肌', subscap: '肩胛下肌', coracobr: '喙肱肌', bicepsL: '肱二頭肌長頭', bicepsS: '肱二頭肌短頭', tricepsLong: '肱三頭肌長頭', tricepsLat: '肱三頭肌外側頭', pecMin: '胸小肌', pecMajC: '胸大肌鎖骨部', trapezius: '斜方肌', levScap: '提肩胛肌'},
   hideZ: [],
   topics: {
+    rc: {
+      label: '旋轉肌腱（棘上肌腱）', at: [-22, 4, 4], cam: [175, 115, 115], onlyZ: ['caL'], show: {mus: ['supraspinatus'], zs: ['sabBursa', 'sabBursa_']}, ghost: ['deltoidA', 'deltoidM', 'deltoidP'],
+      build(c, k) {
+        const mu = c.tag(c.M.supraspinatus, k);
+        const g = c.P('gTub'), sb = c.P('sab');
+        const tdn = c.lesion(g.clone().lerp(sb, .3), [3.6, 2.4, 4.6], '#efe3cf', k);
+        const b = [c.Z.sabBursa, c.Z.sabBursa_];
+        const nd = c.needle(sb.clone(), c.v3(-1, .35, .15), 90);
+        const dr = c.drop(sb.clone(), 9);
+        return {mu, tdn, b, nd, dr, glow: [mu, tdn], extra: [tdn]};
+      },
+      apply(s, st, c) {
+        c.paint(s.mu, st === 1 ? c.C.red : c.LIG, st === 1 ? .35 : .1);
+        s.tdn.material.color.set(st === 1 ? c.C.red : '#efe3cf');
+        c.sc(s.tdn, st === 1 ? 1.3 : 1);
+        s.b.forEach(b => { c.paint(b, st === 1 ? c.C.red : c.BUR, st === 1 ? .5 : .3); c.sc(b, st === 1 ? 1.25 : 1); });
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+      },
+      stages: [
+        ['棘上肌腱與肩峰下滑囊（正常）', '棘上肌從肩胛骨上方穿過肩峰底下，以肌腱接在肱骨大結節。肌腱上方的淺黃色是肩峰下滑囊，讓肌腱滑動順暢。點一下看肌腱病變。'],
+        ['旋轉肌腱病變（示意）', '肌腱反覆受力後，接點附近可能增厚、退化，嚴重時出現部分撕裂；上方滑囊也常跟著發炎腫脹。典型是手舉到中段（約 60–120 度）痛、側睡壓到痛，被動活動度大致正常。紅色為發炎與病變的示意。再點一下看注射。'],
+        ['超音波導引肩峰下注射（示意）', '運動治療是基本。需要時，醫師可能在超音波下把藥物注射到肩峰下滑囊：類固醇用於短期減痛；自體血液製劑（PRP）屬自費選項，研究結果不一，個人差異大。注射位置與藥物選擇需經醫師評估。']
+      ]
+    },
     cap: {
       label: '關節囊（五十肩）', at: [-15, 0, 5], cam: [-200, 60, 260], onlyZ: ['chL', 'ghL', 'ghL_', 'ghL__'], show: {zs: ['capsule']},
       build(c, k) {
