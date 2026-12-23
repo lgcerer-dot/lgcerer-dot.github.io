@@ -58,4 +58,6 @@ read_time: 5
 
 PRP 需要抽血，屬於自費項目，注射後可能脹痛數天，少數人會有感染等併發症；葡萄糖注射後也常見幾天的痠脹。運動與骨盆穩定訓練仍是基礎。實際選擇請與您的醫師討論；效果因人而異。
 
+<details><summary>📄 下載論文重點海報</summary><img src="{{ '/assets/img/posters/2026-12-23-sij-prp-paper.png' | relative_url }}" alt="薦髂關節痛注射 PRP 與葡萄糖隨機試驗重點海報" style="width:100%;border-radius:12px"></details>
+
 延伸閱讀：[屁股痛、坐起站起特別痛？可能是「薦髂關節」在作怪]({% post_url 2026-12-15-sacroiliac-joint-pain %})｜[薦髂關節介入治療的網絡統合分析]({% post_url 2026-12-15-paper-sij-network-meta %})
