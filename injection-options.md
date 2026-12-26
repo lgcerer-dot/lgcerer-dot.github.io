@@ -26,7 +26,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | **PRP（自體血液製劑）** | 抽自己的血離心，取血小板濃縮液注射 | 膝關節退化、網球肘的研究相對較多；足底筋膜等部位有隨機試驗；旋轉肌腱病變的統合分析中，短期功能類固醇較佳、6 個月後部分功能分數 PRP 較佳，疼痛差異不明顯<sup>16</sup>；薦髂關節只有小型隨機試驗，跨國共識指引認為證據仍弱<sup>17,18</sup>；椎間盤、頸椎仍屬初步 | 研究中常見一到三次 | 注射後數天脹痛；少見感染；需抽血 | 自費 |
 | **骨髓製劑（BMA／BMAC，自體骨髓製劑）** | 從自己的骨盆抽取骨髓並濃縮後注射 | 隨機試驗數量少，各試驗結果不一；與 PRP 直接比較的膝關節隨機試驗，1 年與 2 年效果相近<sup>8,9</sup>，證據仍有限 | 研究多為單次 | 抽髓部位疼痛、瘀青；少見感染；侵入性與程序較 PRP 高 | 自費 |
 | **羊膜製劑** | 含生長因子與細胞外基質的捐贈者來源製劑 | 膝關節退化有一項 200 人、廠商贊助的單盲隨機試驗，12 個月改善大於玻尿酸與生理食鹽水<sup>12,13</sup>；其他部位多為小型研究；尚無與 PRP 或骨髓製劑直接比較的試驗 | 研究多為單次 | 注射後局部脹痛；少見過敏或感染 | 自費 |
-| **神經阻斷** | 在神經旁注射局部麻醉藥（有時合併類固醇），可協助找出疼痛來源 | 作為診斷工具的角色較確立；止痛持續時間個人差異大。急性胸背部帶狀皰疹有統合分析觀察到阻斷後 4 週內疼痛較低，12 週時差異不明顯<sup>14</sup> | 診斷用多為一到兩次；帶狀皰疹急性期依疼痛反應決定是否重複 | 暫時麻木或無力；少見出血、感染 | 多為健保，依項目而定 |
+| **神經阻斷** | 在神經旁注射局部麻醉藥（有時合併類固醇），可協助找出疼痛來源 | 作為診斷工具的角色較確立；止痛持續時間個人差異大。急性胸背部帶狀皰疹有統合分析觀察到阻斷後 4 週內疼痛較低，12 週時差異不明顯<sup>14</sup>。疑似梨狀肌症候群的回溯性研究中，單靠症狀與理學檢查難以預測注射後的反應<sup>19</sup> | 診斷用多為一到兩次；帶狀皰疹急性期依疼痛反應決定是否重複 | 暫時麻木或無力；少見出血、感染 | 多為健保，依項目而定 |
 | **射頻治療** | 以射頻能量作用於傳遞疼痛的神經 | 頸椎小面關節、薦髂關節與膝關節有隨機試驗；需先以神經阻斷確認。帶狀皰疹神經痛多使用不燒灼神經的脈衝射頻，研究多為單一中心、人數有限<sup>15</sup> | 單次，神經可能長回，必要時再評估 | 短期皮膚感覺異常或處置部位痠痛 | 依項目與院所而定 |
 
 骨髓製劑與羊膜製劑是否受再生醫療相關法規規範，以及可施作的院所與條件，可能隨主管機關公告調整。
@@ -92,6 +92,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 | 足底筋膜炎 | 類固醇、PRP、葡萄糖增生 | [足底筋膜炎與注射選擇]({% post_url 2026-12-15-plantar-fasciitis %}) |
 | 頸椎小面關節 | 內側支阻斷、射頻、關節內注射、PRP | [頸椎小面關節症候群]({% post_url 2026-12-15-cervical-facet-joint-pain %}) |
 | 薦髂關節 | 關節內類固醇、PRP／葡萄糖增生、外側支射頻 | [薦髂關節痛]({% post_url 2026-12-15-sacroiliac-joint-pain %})；論文整理：[PRP 與葡萄糖的隨機試驗]({% post_url 2026-12-23-paper-sij-prp-dextrose-rct %}) |
+| 梨狀肌症候群（屁股深處痛） | 超音波導引局部麻醉藥診斷性注射，有時合併類固醇 | 論文整理：[四項臨床特徵與診斷性注射的對照]({% post_url 2026-12-26-paper-piriformis-clinical-features-block %}) |
 | 盤源性下背痛 | 硬膜外注射、椎間盤內 PRP／骨髓製劑／羊膜製劑、射頻 | [盤源性下背痛]({% post_url 2026-12-15-discogenic-low-back-pain %}) |
 | 帶狀皰疹與皰疹後神經痛 | 急性期神經阻斷（局部麻醉藥合併類固醇）、背根神經節脈衝射頻；慢性期皮下注射、神經阻斷、脈衝射頻 | [皰疹後神經痛]({% post_url 2026-12-18-postherpetic-neuralgia %}) |
 
@@ -127,6 +128,7 @@ description: 類固醇、玻尿酸、葡萄糖增生、PRP、骨髓製劑、羊�
 <li>Pang L, Xu Y, Li T, et al. Platelet-rich plasma injection can be a viable alternative to corticosteroid injection for conservative treatment of rotator cuff disease: a meta-analysis of randomized controlled trials. <em>Arthroscopy.</em> 2023;39(2):402-421.e1. <a href="https://pubmed.ncbi.nlm.nih.gov/35810976/">PubMed 35810976</a>（13 個隨機試驗、725 人；多數差距未達臨床最小重要差異）</li>
 <li>Sadik SAM, et al. Prolotherapy injection using platelet-rich plasma for patients suffering from chronic sacroiliac pain. <em>Pain Physician.</em> 2026;29(8):E1281-E1292. <a href="https://pubmed.ncbi.nlm.nih.gov/43226388/">PubMed 43226388</a>（單一中心、分析 50 人、追蹤 6 個月，無安慰劑組；12 人失去追蹤未納入分析；作者聲明無外部經費）</li>
 <li>McCormick ZL, et al. Consensus practice guidelines on sacroiliac joint complex pain from a multispecialty, international working group. <em>Reg Anesth Pain Med.</em> 2025. <a href="https://doi.org/10.1136/rapm-2025-107387">doi:10.1136/rapm-2025-107387</a></li>
+<li>Wangnamthip S, et al. Diagnostic accuracy of clinical features compared with ultrasound-guided diagnostic block for piriformis syndrome: a retrospective study. <em>Pain Physician.</em> 2026;29(8):E1437-E1448. <a href="https://pubmed.ncbi.nlm.nih.gov/43226405/">PubMed 43226405</a>（單一中心、回溯性、分析 131 人；注射者未遮盲；大學醫院經費）</li>
 </ol>
 
 <aside class="note">本頁為一般衛教資訊，整理各類注射的原理與研究概況，不構成治療推薦或療效排名。治療效果因人而異，所有注射都有其適應症與風險，是否適合需經醫師評估。</aside>
