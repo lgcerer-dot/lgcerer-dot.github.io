@@ -31,6 +31,7 @@ canvas{display:block;touch-action:none}
   <button data-scene="facet">小面關節</button>
   <button data-scene="sij">薦髂關節</button>
   <button data-scene="slip">腰椎滑脫</button>
+  <button data-scene="root">神經根（坐骨神經痛）</button>
   <button id="reset">全部恢復正常</button>
 </div>
 <div id="legend">
@@ -41,7 +42,7 @@ canvas{display:block;touch-action:none}
   <div><i style="background:#ff2a2a"></i>發炎／受壓</div>
 </div>
 <div id="info"><h4>點擊發亮的構造</h4><p>點一下會出現病理變化，再點一下進入下一階段。可拖曳旋轉、滾輪或雙指縮放。</p></div>
-<div id="hint">網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。神經根、硬膜囊、小面關節囊、內側支為示意構造。<br>衛教示意用，不能取代醫師診斷。</div>
+<div id="hint">網格來源：BodyParts3D © The Database Center for Life Science（CC BY-SA 2.1 JP）。神經根、背根神經節、硬膜囊、小面關節囊、內側支為示意構造；突出、針、藥物與射頻範圍為示意。<br>衛教示意用，不能取代醫師診斷。</div>
 
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
@@ -162,6 +163,21 @@ function build(man, bin) {
   const junction = pts[4].clone().lerp(pts[5], .55);
   S.slip = {stage: 0, upper, l4, sh: {z: 0}, last: null, fwd, base: upper.map(m => m.position.clone()), upRoots, rp, dura, duraPts: pts.map(p => p.clone()), junction, roots,
     cam: () => ({pos: L('L4', 260, -25, -20), target: L('L4', -5, -25, 0)})};
+  /* === 5. 神經根：椎間盤突出壓迫 → 經椎間孔硬膜外注射 → 背根神經節脈衝射頻（示意） === */
+  {
+    const P = rootPath('L4', 1), rt = roots.L4L;
+    const foramen = P[1].clone().lerp(P[2], .2), drg = P[1].clone().lerp(P[2], .55);
+    const h2 = new THREE.Mesh(sph, glow(C.disc)); h2.position.copy(L('L4', 20, -20, 1)); h2.scale.setScalar(.01); h2.visible = false; scene.add(h2);
+    const needleMat = mat('#d7dee6', {metalness: .6, roughness: .3});
+    const mkNeedle = (tip, d) => { const m = new THREE.Mesh(tubeGeo([tip.clone().add(d.clone().multiplyScalar(120)), tip], .9), needleMat); m.visible = false; scene.add(m); return m; };
+    const n1 = mkNeedle(foramen, v3(.55, .25, -.8).normalize());
+    const n2 = mkNeedle(drg, v3(.7, .1, -.7).normalize());
+    const med = new THREE.Mesh(sph, Object.assign(glow('#39ff14'), {transparent: true, opacity: .45, depthWrite: false})); med.position.copy(foramen); med.scale.setScalar(.01); med.visible = false; scene.add(med);
+    const rf = new THREE.Mesh(sph, Object.assign(glow('#3de8ff'), {transparent: true, opacity: .55, depthWrite: false})); rf.position.copy(drg); rf.scale.setScalar(.01); rf.visible = false; scene.add(rf);
+    rt.userData.kind = 'root'; clickables.push(rt); h2.userData.kind = 'root'; clickables.push(h2);
+    S.root = {stage: 0, rt, h2, n1, n2, med, rf, extra: [h2, n1, n2, med, rf],
+      cam: () => ({pos: L('L4', 280, 10, -160), target: foramen.clone().add(v3(0, -18, 0))})};
+  }
   S.sij = {stage: 0, sij, cam: () => ({pos: sijC.clone().add(v3(140, 160, -420)), target: sijC.clone().add(v3(-25, 15, 0))})};
 }
 
@@ -181,6 +197,12 @@ const TXT = {
     ['① 前滑脫：L4 往前滑，壓迫 L5 神經根', 'L4-5 小面關節與椎間盤退化、鬆動，L4 帶著上方的脊椎往前滑。後方的椎弓跟著往前，把 L4-5 高度的硬膜囊與往下走的 L5 神經根擠扁（紅色）。常見症狀是腰痛，以及走一段路就腿痠麻、要坐下休息（間歇性跛行）。年輕時椎弓「峽部」斷裂也會造成前滑脫。再點一下看「後滑脫」。'],
     ['② 後滑脫：L4 往後滑，壓迫 L4 神經根', 'L4 相對 L5 往後移，椎體後緣與椎間盤往椎管、椎間孔擠，硬膜囊後方受壓，從 L4-5 椎間孔出來的 L4 神經根被夾扁（紅色），可能出現大腿前側或小腿內側麻痛。多與椎間盤退化變扁有關。再點一下看治療方向。'],
     ['③ 治療方向', '多數先以運動訓練、藥物與活動調整為主。腿麻痛明顯時，可評估影像導引的硬膜外注射或神經根阻斷；以腰痛為主時，可評估小面關節或內側支阻斷、射頻。滑脫持續進展、神經症狀加重或大小便異常，需要評估手術。效果因人而異，需經醫師評估。再點一下恢復正常。']
+  ],
+  root: [
+    ['L4 神經根（正常）', '黃色是從椎間孔出來、往下走到腿的神經根。神經根上膨大的一段叫背根神經節，是感覺訊號的中繼站。點一下看椎間盤突出。'],
+    ['① 椎間盤突出：神經根受壓、發炎', '突出的髓核（藍色）擠到神經根旁，加上髓核物質引起的化學性發炎，神經根變得敏感（紅色閃爍），出現從屁股沿著腿往下的麻痛（坐骨神經痛）。多數人會在數週到數月內逐漸改善。再點一下看注射。'],
+    ['② 經椎間孔硬膜外類固醇注射（示意）', '在 X 光透視或超音波導引下，把針放到椎間孔附近，注入局部麻醉藥與類固醇（綠色），讓藥物包住發炎的神經根。研究觀察以數週到數月的短期減痛為主，個人差異大。影像導引可提高準確度、降低部分風險。再點一下看脈衝射頻。'],
+    ['③ 背根神經節脈衝射頻（示意）', '把射頻針放到背根神經節旁，用不燒灼神經的脈衝電流（青色）調節疼痛訊號，常和硬膜外注射合併使用。研究結果不一，需經醫師評估是否適合。大小便異常、腿越來越無力時需要儘快評估手術。再點一下恢復正常。']
   ],
   sij: [
     ['左側薦髂關節（正常）', '連接薦骨與髂骨的關節，把上半身重量傳到下肢。點一下看發炎變化。'],
@@ -226,6 +248,14 @@ function setStage(k, st) {
     tween(s.sh, {z: st === 1 ? 11 : st === 2 ? -6 : 0}, 1.1);
     s.l4.material.emissive.set(st === 1 || st === 2 ? C.red : C.joint); s.l4.material.emissiveIntensity = st === 1 || st === 2 ? .3 : .12;
   }
+  if (k === 'root') {
+    tween(s.h2.scale, st >= 1 ? {x: 7, y: 6, z: 6.5} : {x: .01, y: .01, z: .01}, 1);
+    s.h2.material.emissive.set(st === 1 ? C.red : C.disc);
+    s.n1.visible = st === 2; s.n2.visible = st === 3;
+    tween(s.med.scale, st === 2 ? {x: 9, y: 12, z: 9} : {x: .01, y: .01, z: .01}, 1.4);
+    tween(s.rf.scale, st === 3 ? {x: 9, y: 9, z: 9} : {x: .01, y: .01, z: .01}, .8);
+    s.rt.material.color.set(st === 1 ? C.red : C.nerve); s.rt.material.emissive.set(st === 1 ? C.red : C.nerve);
+  }
   if (k === 'sij') {
     s.sij.material.color.set(st ? C.red : C.joint); s.sij.material.emissive.set(st ? C.red : C.joint);
     tween(s.sij.scale, st ? {x: 1.25, y: 1.25, z: 1.25} : {x: 1, y: 1, z: 1}, .9);
@@ -237,6 +267,9 @@ function focus(k, fly = true) {
   cur = k;
   document.querySelectorAll('#bar [data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === k));
   hips.forEach(h => h.visible = k === 'sij');
+  if (S.root) S.root.extra.forEach(m => m.visible = k === 'root' && (m === S.root.h2 || m === S.root.med || m === S.root.rf || (m === S.root.n1 && S.root.stage === 2) || (m === S.root.n2 && S.root.stage === 3)));
+  if (S.root && k !== 'root' && S.root.stage) setStage('root', 0);
+  if (S.disc && k === 'root' && S.disc.stage) setStage('disc', 0);
   if (S.slip) { const xr = k === 'slip', ms = [S.slip.dura, ...Object.values(S.slip.roots)]; ms.forEach(m => { m.material.depthTest = !xr; m.material.transparent = xr; m.material.opacity = xr ? .95 : 1; m.renderOrder = xr ? 5 : 0; m.material.needsUpdate = true; }); }
   info(...TXT[k][S[k].stage]);
   if (fly) { const c = S[k].cam(); flyTo(c.pos, c.target); }
@@ -257,7 +290,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   setStage(k, (S[k].stage + 1) % TXT[k].length);
 });
 document.querySelectorAll('#bar [data-scene]').forEach(b => b.onclick = () => focus(b.dataset.scene));
-window.__model = {setStage, focus};
+window.__model = {setStage, focus, S};
 $('#reset').onclick = () => Object.keys(S).forEach(k => setStage(k, 0));
 
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
@@ -268,7 +301,13 @@ function tick() {
   if (fly) { fly.t = Math.min(1, fly.t + dt / fly.dur); const e = 1 - Math.pow(1 - fly.t, 3);
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.t >= 1) fly = null; }
   const pulse = .55 + .45 * Math.sin(pulseT * 5);
-  if (S.disc) {
+  if (S.root && cur === 'root') {
+    const s = S.root;
+    if (s.stage === 1) { s.rt.material.emissiveIntensity = .3 + .6 * pulse; s.h2.material.emissiveIntensity = .25 + .5 * pulse; }
+    else s.rt.material.emissiveIntensity = .35;
+    if (s.stage === 3) s.rf.material.opacity = .45 + .45 * pulse;
+  }
+  if (S.disc && cur !== 'root') {
     const s = S.disc, st = s.stage;
     if (st >= 1) { s.disc.material.emissiveIntensity = .25 + .55 * pulse; s.herni.material.emissiveIntensity = .25 + .55 * pulse; }
     if (st === 2 && s.hs.k > .6) { s.rootHit.material.color.set(C.red); s.rootHit.material.emissive.set(C.red); s.rootHit.material.emissiveIntensity = .3 + .6 * pulse; }

@@ -8,6 +8,8 @@ read_time: 10
 tags: [旋轉肌腱病變, 肩峰下滑囊炎, 類固醇注射, PRP, 超音波導引注射]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-20-rotator-cuff.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-20-rotator-cuff.png' | relative_url }}" alt="旋轉肌腱病變衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「上次打完一針，舒服了兩三個月，這陣子手一抬高又開始痛。還能再打嗎？還是要換別種？」這是肩膀痛患者很常問醫師的問題。手舉到一半痛、側睡壓到痛，常見的來源之一是旋轉肌腱病變（rotator cuff tendinopathy），常合併肩峰下滑囊發炎。這篇不急著回答「該打哪一針」，而是先把做決定前需要知道的事情整理清楚。</p>
 
 <h2>一、旋轉肌腱在哪裡？出問題時發生了什麼？</h2>
@@ -136,8 +138,6 @@ tags: [旋轉肌腱病變, 肩峰下滑囊炎, 類固醇注射, PRP, 超音波�
 
 <h2>結語</h2>
 <p>類固醇打完又復發，不一定代表類固醇「沒用」，常常是在提醒：該回頭看看診斷、復健與生活中的負擔。再次類固醇、PRP、葡萄糖增生與神經阻斷，各有適合的情境與限制，研究結果也都還在累積。要不要打、打哪一種，請與您的醫師討論；效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-20-rotator-cuff.png' | relative_url }}" alt="旋轉肌腱病變衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

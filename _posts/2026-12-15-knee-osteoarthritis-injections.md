@@ -8,6 +8,8 @@ read_time: 10
 tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-knee.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-knee.png' | relative_url }}" alt="膝關節退化治療選擇衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「醫師，我膝蓋上下樓梯就痛，是不是軟骨磨光了？」這是疼痛科門診常聽到的一句話。膝關節退化性關節炎（knee osteoarthritis）隨著年齡、體重與過去的運動傷害逐漸發生，但「退化」不等於「沒救」。了解疼痛從哪裡來，才能選對治療。</p>
 
 <h2>一、膝關節退化，到底是哪裡在痛？</h2>
@@ -139,8 +141,6 @@ tags: [膝關節, 退化性關節炎, 玻尿酸, PRP, 射頻]
 
 <h2>結語</h2>
 <p>膝關節退化是一個長期的過程，治療也是一段旅程。先從運動與體重控制打底，在疼痛影響生活時，依照疼痛來源選擇適合的注射方式，並和醫師一起定期評估。是否適合接受哪一種注射，請與您的醫師討論。</p>
-
-<details><summary>📄 下載本週衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-knee.png' | relative_url }}" alt="膝關節退化治療選擇衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

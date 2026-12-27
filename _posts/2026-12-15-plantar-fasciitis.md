@@ -8,6 +8,8 @@ read_time: 9
 tags: [足底筋膜炎, 足跟痛, PRP, 類固醇, 超音波導引注射]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-plantar.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-plantar.png' | relative_url }}" alt="足底筋膜炎衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「早上一下床，腳跟像踩到釘子，走幾步又好一點。」這是足底筋膜炎（plantar fasciitis）很典型的描述。它常見於久站工作者、跑步族、體重較重或足弓偏高偏低的人。多數人經過保守治療可以改善，但也有人拖了好幾個月。</p>
 
 <h2>一、足底筋膜在哪裡？為什麼會痛？</h2>
@@ -109,8 +111,6 @@ tags: [足底筋膜炎, 足跟痛, PRP, 類固醇, 超音波導引注射]
 
 <h2>結語</h2>
 <p>足底筋膜炎大多可以靠伸展、鞋墊與活動調整改善。當疼痛拖久、影響生活時，可以在超音波評估下，與醫師討論是否注射與注射的種類。效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-plantar.png' | relative_url }}" alt="足底筋膜炎衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

@@ -7,6 +7,8 @@ read_time: 9
 tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-neck.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-neck.png' | relative_url }}" alt="頸椎小面關節衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「醫師，我脖子往右轉轉不過去，抬頭看手機以外的東西就痛，痛還會跑到後腦勺跟肩胛骨。」這是頸椎<strong>小面關節症候群</strong>常見的描述。小面關節是脊椎後方左右成對的小關節，負責脖子的轉動與後仰，長期姿勢不良、退化，或車禍造成的揮鞭傷，都可能讓它成為慢性疼痛的來源。</p>
 
 <h2>一、不同節段，痛在不同地方</h2>
@@ -101,8 +103,6 @@ tags: [頸痛, 小面關節, 內側支阻斷, 射頻, 頸因性頭痛]
 
 <h2>結語</h2>
 <p>脖子轉不動、抬頭痛、後腦勺痛，不一定只是「落枕」或「肌肉緊」。如果症狀反覆或超過三個月，找出是否為小面關節造成，可以和醫師討論阻斷或射頻治療是否適合，效果因人而異。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-neck.png' | relative_url }}" alt="頸椎小面關節衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

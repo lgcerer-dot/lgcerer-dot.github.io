@@ -8,6 +8,8 @@ read_time: 8
 tags: [媽媽手, 腱鞘炎, De Quervain, 類固醇, 超音波導引注射]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-wrist.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-wrist.png' | relative_url }}" alt="媽媽手衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「抱寶寶、擰毛巾、滑手機，手腕靠大拇指那側就刺痛，有時還腫起來。」這就是俗稱的媽媽手，正式名稱是狹窄性肌腱滑膜炎（De Quervain tenosynovitis）。它常見於產後與照顧嬰兒的人，但長時間用拇指出力的工作者、手機族也不少見。</p>
 
 <h2>一、媽媽手是哪裡卡住了？</h2>
@@ -98,8 +100,6 @@ tags: [媽媽手, 腱鞘炎, De Quervain, 類固醇, 超音波導引注射]
 
 <h2>結語</h2>
 <p>媽媽手多數可以靠護木與調整用手方式改善；疼痛影響照顧小孩或工作時，可以與醫師討論超音波導引腱鞘注射。效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-wrist.png' | relative_url }}" alt="媽媽手衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

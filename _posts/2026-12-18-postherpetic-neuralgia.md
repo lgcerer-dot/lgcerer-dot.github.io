@@ -7,6 +7,8 @@ read_time: 9
 tags: [帶狀皰疹, 皮蛇, 皰疹後神經痛, 神經阻斷, 脈衝射頻]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-18-zoster.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-18-zoster.png' | relative_url }}" alt="皰疹後神經痛衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「疹子早就退了，可是衣服一摩擦到那一圈皮膚，就像被電到、被火燒。」這是不少人在<strong>帶狀皰疹</strong>（俗稱皮蛇）之後的困擾。皮膚上的水泡會結痂、脫落，但病毒造成的神經發炎與損傷不一定跟著消失；當疼痛在發疹後持續超過大約三個月，醫學上就稱為<strong>皰疹後神經痛</strong>。</p>
 
 <h2>一、為什麼皮蛇會留下神經痛？</h2>
@@ -115,8 +117,6 @@ tags: [帶狀皰疹, 皮蛇, 皰疹後神經痛, 神經阻斷, 脈衝射頻]
 
 <h2>結語</h2>
 <p>皮蛇的疼痛不一定會隨著疹子一起消失。急性期儘早就醫、把疼痛控制好，是目前研究上比較一致的方向；若疼痛已經拖了幾個月，也還有藥物、注射與神經調節等方式可以搭配。哪一種適合自己，請與您的醫師討論；效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-18-zoster.png' | relative_url }}" alt="皰疹後神經痛衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

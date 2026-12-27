@@ -8,6 +8,8 @@ read_time: 9
 tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-hip.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-hip.png' | relative_url }}" alt="髖關節退化衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「走久了鼠蹊部痠痛、穿襪子剪腳趾甲越來越困難，有時候反而是膝蓋在痛。」這些都可能是髖關節退化性關節炎（hip osteoarthritis）的表現。髖關節位置深，疼痛又常傳到別的地方，所以很容易被誤以為是腰或膝蓋的問題。</p>
 
 <h2>一、髖關節退化，痛從哪裡來？</h2>
@@ -105,8 +107,6 @@ tags: [髖關節退化, 退化性關節炎, 關節內注射, PENG 阻斷, 射頻
 
 <h2>結語</h2>
 <p>髖關節退化是長期的過程。運動與體重控制打底，疼痛影響生活時，可以依疼痛來源討論影像導引注射或神經介入。是否適合哪一種，請與您的醫師討論；效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-hip.png' | relative_url }}" alt="髖關節退化衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

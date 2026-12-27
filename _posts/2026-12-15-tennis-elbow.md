@@ -8,6 +8,8 @@ read_time: 9
 tags: [網球肘, 外上髁炎, 肌腱病變, PRP, 超音波導引注射]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-elbow.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-elbow.png' | relative_url }}" alt="網球肘衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「拿水壺、擰毛巾、滑鼠用久了，手肘外側就一陣刺痛。」網球肘（lateral epicondylalgia）是手肘外側疼痛的常見原因，雖然叫網球肘，其實大多數患者並不打網球，而是家務、電腦工作、搬重物或反覆抓握的人。</p>
 
 <h2>一、網球肘是哪裡出了問題？</h2>
@@ -112,8 +114,6 @@ tags: [網球肘, 外上髁炎, 肌腱病變, PRP, 超音波導引注射]
 
 <h2>結語</h2>
 <p>網球肘多數會隨時間與正確訓練改善。注射可以作為輔助，但選哪一種、什麼時候打，要看疼痛程度、病程與超音波發現。效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-elbow.png' | relative_url }}" alt="網球肘衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

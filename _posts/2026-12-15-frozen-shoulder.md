@@ -8,6 +8,8 @@ read_time: 9
 tags: [五十肩, 沾黏性關節囊炎, 擴張術, 肩胛上神經阻斷, 超音波導引注射]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-shoulder.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-shoulder.png' | relative_url }}" alt="五十肩衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「手舉不高、扣內衣、拿後口袋的錢包都做不到，晚上還會痛醒。」五十肩的正式名稱是沾黏性關節囊炎（adhesive capsulitis／frozen shoulder），好發於 40～60 歲，糖尿病與甲狀腺疾病患者風險較高。它不是「年紀到了就會有」，也不是所有肩膀痛都是五十肩。</p>
 
 <h2>一、五十肩到底是哪裡「黏住」了？</h2>
@@ -108,8 +110,6 @@ tags: [五十肩, 沾黏性關節囊炎, 擴張術, 肩胛上神經阻斷, 超�
 
 <h2>結語</h2>
 <p>五十肩病程長，但多數會慢慢改善。復健是基礎，注射與神經阻斷可以在疼痛期幫忙把痛降下來。選擇哪一種，請與您的醫師討論；效果因人而異，需經醫師評估。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-shoulder.png' | relative_url }}" alt="五十肩衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>

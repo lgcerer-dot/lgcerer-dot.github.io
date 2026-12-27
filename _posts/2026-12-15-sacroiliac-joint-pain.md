@@ -7,6 +7,8 @@ read_time: 9
 tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 ---
 
+<details class="poster-top" open><summary>📄 衛教海報：重點一次看</summary><a href="{{ '/assets/img/posters/2026-12-15-sij.png' | relative_url }}" target="_blank" rel="noopener" download><img src="{{ '/assets/img/posters/2026-12-15-sij.png' | relative_url }}" alt="薦髂關節痛衛教海報" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:12px"></a><p class="ix-hint" style="margin:6px 0 0;text-align:center">點圖片可開啟原圖或下載。</p></details>
+
 <p>「醫師，我痛在屁股上面這一點，從椅子站起來、上下樓梯、翻身的時候特別痛。」很多人以為這是坐骨神經痛或腰椎問題，但其實可能是<strong>薦髂關節</strong>出了狀況。在慢性下背痛的患者中，薦髂關節約佔近兩成，在年長者比例更高。<sup>1</sup></p>
 
 <h2>一、薦髂關節在哪裡？</h2>
@@ -101,8 +103,6 @@ tags: [薦髂關節, 屁股痛, 下背痛, 射頻, PRP]
 
 <h2>結語</h2>
 <p>屁股痛不一定是坐骨神經痛。找出真正的疼痛來源，才能選擇適合的治療。如果您的屁股痛已經影響坐、站、走路與睡眠，建議與您的醫師討論可能的原因與治療選擇。</p>
-
-<details><summary>📄 下載衛教海報</summary><img src="{{ '/assets/img/posters/2026-12-15-sij.png' | relative_url }}" alt="薦髂關節痛衛教海報" style="width:100%;border-radius:12px"></details>
 
 <h3>參考資料</h3>
 <ol>
