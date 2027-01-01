@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>會陰神經互動模型｜戴震宇醫師</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#241a14;color:#fbeee2;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+canvas{display:block;touch-action:none}
+#bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#bar button{pointer-events:auto;font:inherit;font-size:13px;border:1px solid #e89a72;background:rgba(36,26,20,.82);color:#fbeee2;padding:5px 12px;border-radius:999px;cursor:pointer}
+#bar button.on{background:#c96442;border-color:#c96442;color:#fff}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(430px,calc(100% - 20px));background:rgba(36,26,20,.9);border:1px solid #6b4a36;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+#info h4{margin:0 0 2px;color:#ffb48a;font-size:15px}
+#info p{margin:0}
+#hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:#c9b2a2;text-align:right;max-width:46%}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#f3d9c7;pointer-events:none}
+#legend{position:absolute;right:10px;top:48px;font-size:12px;background:rgba(36,26,20,.75);border-radius:10px;padding:6px 10px;line-height:1.8}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:600px){#legend{display:none}#info{font-size:13px}}
+</style>
+<style>#bar button{font-size:12.5px;padding:5px 9px}</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">載入真人骨盆網格中…</div>
+<div id="bar"></div>
+<div id="info"><h4>點擊發亮的構造</h4><p>點一下出現病理變化，再點一下看治療。可拖曳旋轉、縮放。</p></div>
+<div id="hint">右側骨盆。骨骼與肌肉：BodyParts3D © DBCLS（CC BY-SA 2.1 JP）；會陰神經、薦棘韌帶、薦結節韌帶：Z-Anatomy（CC BY-SA 4.0）。受壓位置、針、藥水與射頻範圍為示意。衛教示意用，不能取代醫師診斷。</div>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script src="../common.js?v=3"></script>
+<script src="../joint.js?v=2"></script>
+<script>
+JOINT({
+  pack: '../hip/',
+  order: ['pn'],
+  defaultZone: [40, 90, -20],
+  overAt: [45, 15, -30], overCam: [120, 90, -420],
+  names: {gluteusMax: '臀大肌', gluteusMed: '臀中肌', gluteusMin: '臀小肌', piriformis: '梨狀肌', gemSup: '上孖肌', gemInf: '下孖肌', obtInt: '閉孔內肌', obtExt: '閉孔外肌', quadFem: '股方肌', iliacus: '髂肌', psoas: '腰大肌', tfl: '闊筋膜張肌', sartorius: '縫匠肌', rectusF: '股直肌', pectineus: '恥骨肌', addLong: '內收長肌', addBrev: '內收短肌', addMag: '內收大肌', gracilis: '股薄肌', vastusL: '股外側肌', itb: '髂脛束'},
+  topics: {
+    pn: {
+      label: '會陰神經', at: [78, -12, -35], cam: [50, 20, -330], onlyZ: ['ssL', 'stL'], hide: ['femur'], show: {nv: ['pudN'], mus: ['obtInt']}, ghost: ['piriformis'],
+      build(c, k) {
+        const N = c.tag(c.NV.pudN, k); N.material = c.glow(c.C.nerve);
+        // 沿神經真實網格取點：某高度附近的頂點平均
+        const p = N.geometry.attributes.position, o = N.position;
+        const at = y => { const s = c.v3(0, 0, 0); let n = 0, zmin = 1e9; const near = [];
+          for (let i = 0; i < p.count; i++) { const v = c.v3(p.getX(i), p.getY(i), p.getZ(i)).add(o); if (Math.abs(v.y - y) < 3) { near.push(v); zmin = Math.min(zmin, v.z); } }
+          near.filter(v => v.z < zmin + 8).forEach(v => { s.add(v); n++; }); return s.multiplyScalar(1 / n); };
+        const a = at(12), b = at(-18);
+        const l1 = c.lesion(a, [5, 6, 5], c.C.red, k), l2 = c.lesion(b, [5, 7, 5], c.C.red, k);
+        [l1, l2].forEach(m => { m.scale.setScalar(.01); m.material.opacity = .55; });
+        const nd = c.needle(a, c.v3(-.1, .12, -1), 110), dr = c.drop(a, 11);
+        const nr = c.needle(a, c.v3(-.3, .25, -1), 110), rf = c.drop(a, 9, '#3de8ff');
+        return {N, l1, l2, nd, dr, nr, rf, a, b, glow: [N, l1, l2]};
+      },
+      apply(s, st, c) {
+        c.paint(s.N, st === 1 ? c.C.red : c.C.nerve, .35);
+        c.sc(s.l1, st === 1 ? 6 : .01); c.sc(s.l2, st === 1 ? 6 : .01);
+        s.nd.visible = st === 2; c.grow(s.dr, st === 2);
+        s.nr.visible = st === 3; c.grow(s.rf, st === 3);
+      },
+      stages: [
+        ['會陰神經（正常）', '黃色的會陰神經（也稱陰部神經，pudendal nerve）由第 2 到第 4 薦神經組成，從骨盆後方穿出，走過薦棘韌帶與薦結節韌帶（綠色）之間，再沿著閉孔內肌旁的通道往前，負責會陰、肛門與外生殖器的感覺。點一下神經，看常見的受壓位置。'],
+        ['① 常見的受壓位置', '紅色標出兩個常被討論的位置：上方是兩條韌帶之間，下方是閉孔內肌筋膜形成的阿爾科克管（Alcock\'s canal）。久坐時周圍組織受壓，神經可能變得敏感，出現灼熱、刺痛或電到的感覺。再點一下看神經阻斷。'],
+        ['② 影像導引神經阻斷（示意）', '在影像導引下，把局部麻醉藥（青色）送到坐骨棘附近的神經旁，觀察疼痛是否暫時減輕，用來協助判斷疼痛來源。影像導引可提高準確度、降低部分風險，但無法讓風險變成零。再點一下看脈衝射頻。'],
+        ['③ 脈衝射頻（示意）', '把射頻針放到神經旁，用溫度較低、不燒灼神經的脈衝電流調節疼痛訊號。目前研究人數與追蹤時間有限，個人差異大，是否適合需經醫師評估。再點一下恢復正常。']
+      ]
+    }
+  }
+}
+).catch(e => { document.getElementById('status').textContent = '模型載入失敗：' + e.message; });
+</script>
+</body>
+</html>
