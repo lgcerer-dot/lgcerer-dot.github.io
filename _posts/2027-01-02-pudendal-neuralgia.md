@@ -62,25 +62,25 @@ tags: [會陰神經痛, 陰部神經痛, 骨盆疼痛, 神經阻斷, 脈衝射�
 <div class="ix tabs">
   <div class="tab-btns"><button class="on">日常調整、藥物與物理治療</button><button>神經阻斷</button><button>脈衝射頻</button><button>手術與其他</button></div>
   <div class="tab-pane on"><dl>
-    <dt>日常調整</dt><dd>減少連續久坐、使用中間挖空的坐墊、暫停騎車或更換坐墊、避免便祕與用力解便<sup>10</sup></dd>
+    <dt>日常調整</dt><dd>減少連續久坐、使用中間挖空的坐墊、暫停騎車或更換坐墊、避免便祕與用力解便<sup>9</sup></dd>
     <dt>藥物</dt><dd>2022 年一份專家共識建議先從單一種神經痛藥物開始，例如三環類抗憂鬱劑（tricyclics）或加巴噴丁類藥物（gabapentinoids），並指出鴉片類止痛藥沒有幫助<sup>3</sup>。這些藥可能造成嗜睡、頭暈、口乾，需由醫師調整</dd>
     <dt>物理治療與心理支持</dt><dd>骨盆底肌肉常跟著緊繃，物理治療以放鬆與協調為主，不是每個人都適合一直做縮肛運動。經皮電刺激（TENS）與認知行為治療也被專家認為可能有幫助，但仍需要更多對照研究<sup>3</sup></dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>是什麼</dt><dd>在超音波、X 光透視或電腦斷層導引下，把局部麻醉藥送到會陰神經旁。它的主要角色是<strong>協助確認疼痛來源</strong>，部分人也會有一段時間的減痛</dd>
-    <dt>研究觀察</dt><dd>一項法國 201 人多中心雙盲隨機試驗（政府研究經費）比較「只打局部麻醉藥」和「局部麻醉藥加類固醇」，3 個月時達到明顯減痛的比例都不高，兩邊也沒有統計差異<sup>4</sup>。美國多個疼痛醫學會的共同指引也寫明，會陰神經阻斷加類固醇目前沒有證據支持額外好處<sup>5</sup>。個人差異大</dd>
+    <dt>研究觀察</dt><dd>一項法國 201 人多中心雙盲隨機試驗（政府研究經費）比較「只打局部麻醉藥」和「局部麻醉藥加類固醇」，3 個月時達到明顯減痛的比例都不高，兩邊也沒有統計差異<sup>4</sup>（見<a href="{% post_url 2027-01-02-paper-pudendal-block-steroid-rct %}">本週精選論文</a>）。美國多個疼痛醫學會的共同指引也寫明，會陰神經阻斷加類固醇目前沒有證據支持額外好處<sup>5</sup>。個人差異大</dd>
     <dt>需要考慮</dt><dd>會陰或腿部可能暫時麻木、暫時影響排尿；注射後疼痛可能短暫加重；少見出血、感染、藥物進入血管或神經受傷</dd>
     <dt>不適合或需特別評估</dt><dd>注射處或全身感染、凝血異常或使用抗凝血劑、對局部麻醉藥過敏、懷孕</dd>
     <dt>費用屬性</dt><dd>依項目與院所而定</dd>
   </dl></div>
   <div class="tab-pane"><dl>
     <dt>是什麼</dt><dd>把射頻針放到會陰神經旁，用溫度較低、不燒灼神經的脈衝電流調節疼痛訊號。通常在診斷性阻斷有反應之後才討論</dd>
-    <dt>研究觀察</dt><dd>一項單一中心隨機試驗收了 80 人（77 人完成追蹤），比較神經阻斷加做脈衝射頻和單純神經阻斷：第 1 天兩組差不多，3 個月時加做射頻的一組平均疼痛分數較低（3.9 對 5.2，滿分 10 分）<sup>6</sup>（見<a href="{% post_url 2027-01-02-paper-pudendal-prf-rct %}">本週精選論文</a>）。但它沒有說明患者是否遮盲，也只追蹤 3 個月。另一項分析 77 人的試驗比較兩種脈衝輸出方式，6 個月內兩組沒有差異，同樣沒有非射頻的對照組<sup>7</sup>。專家共識也認為需要更長的追蹤<sup>3</sup>。個人差異大</dd>
+    <dt>研究觀察</dt><dd>一項隨機試驗分析 77 人，比較兩種不同的脈衝輸出方式，兩組在 6 個月內的疼痛分數都比治療前低，彼此沒有差異<sup>6</sup>。但這個試驗沒有安慰劑或未治療對照，無法得知有多少來自處置本身。專家共識也認為需要更長的追蹤<sup>3</sup>。個人差異大</dd>
     <dt>需要考慮</dt><dd>處置部位暫時痠痛、少見短暫感覺異常；裝有心律調節器等電子裝置者需先告知醫師；費用依項目與院所而定</dd>
   </dl></div>
   <div class="tab-pane"><dl>
-    <dt>神經減壓手術</dt><dd>把夾住神經的韌帶或筋膜鬆開，通常在其他方式反應不佳、且診斷性阻斷有反應時才討論。一項早年的小型隨機試驗只有 32 人，3 個月時手術組有一半的人改善，未手術組 16 人中約 1 人<sup>8</sup>；手術無法做到雙盲，結果需保守解讀。恢復可能要好幾個月，也有感染、出血、疼痛未改善或加重的可能</dd>
-    <dt>薦神經導管阻斷</dt><dd>2026 年一項 90 人的中國隨機試驗，比較放置導管 7 天、每天給藥的兩種做法，6 個月時從薦神經給藥的一組疼痛分數較低<sup>9</sup>。但需要留置導管並住院，也沒有未治療對照，仍待其他研究驗證</dd>
+    <dt>神經減壓手術</dt><dd>把夾住神經的韌帶或筋膜鬆開，通常在其他方式反應不佳、且診斷性阻斷有反應時才討論。一項早年的小型隨機試驗只有 32 人，3 個月時手術組有一半的人改善，未手術組 16 人中約 1 人<sup>7</sup>；手術無法做到雙盲，結果需保守解讀。恢復可能要好幾個月，也有感染、出血、疼痛未改善或加重的可能</dd>
+    <dt>薦神經導管阻斷</dt><dd>2026 年一項 90 人的中國隨機試驗，比較放置導管 7 天、每天給藥的兩種做法，6 個月時從薦神經給藥的一組疼痛分數較低<sup>8</sup>。但需要留置導管並住院，也沒有未治療對照，仍待其他研究驗證</dd>
     <dt>PRP（自體血液製劑）、葡萄糖注射</dt><dd>用在會陰神經痛，目前在 PubMed 查到的多是個案或短篇報告，還沒有查到隨機試驗，不宜當成已確立的做法</dd>
   </dl></div>
 </div>
@@ -138,10 +138,9 @@ tags: [會陰神經痛, 陰部神經痛, 骨盆疼痛, 神經阻斷, 脈衝射�
 <li>Levesque A, Bautrant E, Quistrebert V, et al. Recommendations on the management of pudendal nerve entrapment syndrome: a formalised expert consensus. <em>Eur J Pain.</em> 2022;26(1):7-17. <a href="https://doi.org/10.1002/ejp.1861">doi:10.1002/ejp.1861</a></li>
 <li>Labat JJ, Riant T, Lassaux A, et al. Adding corticosteroids to the pudendal nerve block for pudendal neuralgia: a randomised, double-blind, controlled trial. <em>BJOG.</em> 2017;124(2):251-260. <a href="https://doi.org/10.1111/1471-0528.14222">doi:10.1111/1471-0528.14222</a></li>
 <li>Benzon HT, Elmofty D, Shankar H, et al. Use of corticosteroids for adult chronic pain interventions: sympathetic and peripheral nerve blocks, trigger point injections. <em>Reg Anesth Pain Med.</em> 2026;51(6):642-659. <a href="https://doi.org/10.1136/rapm-2024-105593">doi:10.1136/rapm-2024-105593</a></li>
-<li>Fang H, Zhang J, Yang Y, et al. Clinical effect and safety of pulsed radiofrequency treatment for pudendal neuralgia: a prospective, randomized controlled clinical trial. <em>J Pain Res.</em> 2018;11:2367-2374. <a href="https://doi.org/10.2147/JPR.S167866">doi:10.2147/JPR.S167866</a></li>
 <li>Elsawy S, Fergani A, Herdan R, et al. Safety and efficacy of pulsed radiofrequency versus pulse dose mode radiofrequency targeting the pudendal nerve in patients with pudendal neuralgia: a prospective randomized controlled clinical trial. <em>Minerva Anestesiol.</em> 2025;91(5):413-421. <a href="https://doi.org/10.23736/S0375-9393.25.18678-1">doi:10.23736/S0375-9393.25.18678-1</a></li>
 <li>Robert R, Labat JJ, Bensignor M, et al. Decompression and transposition of the pudendal nerve in pudendal neuralgia: a randomized controlled trial and long-term evaluation. <em>Eur Urol.</em> 2005;47(3):403-408. <a href="https://doi.org/10.1016/j.eururo.2004.09.003">doi:10.1016/j.eururo.2004.09.003</a></li>
 <li>Guo KK, Li J, Meng Y, et al. Catheter-based sacral nerve block versus pudendal nerve block in the treatment of pudendal neuralgia: a randomized double-blinded controlled trial. <em>Eur J Pain.</em> 2026;30(7):e70355. <a href="https://doi.org/10.1002/ejp.70355">doi:10.1002/ejp.70355</a></li>
 <li>NHS. Pudendal neuralgia（日常調整建議）. <a href="https://www.nhs.uk/conditions/pudendal-neuralgia/">nhs.uk</a></li>
 </ol>
-<p class="ix-hint">文獻資料查自 PubMed；第 1、2、3、5、7、8、9 篇依摘要整理，第 4、6 篇讀過全文。</p>
+<p class="ix-hint">文獻資料查自 PubMed；第 1、2、3、5、6、7、8 篇依摘要整理，第 4 篇讀過全文。</p>
