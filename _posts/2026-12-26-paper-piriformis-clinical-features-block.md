@@ -76,4 +76,6 @@ read_time: 5
 
 注射後可能有短暫痠痛或腿部麻木無力，少見血腫、感染或坐骨神經受傷；超音波導引可以提高準確度、降低部分風險，無法讓風險變成零。如果出現腿部越來越無力、會陰部麻木或大小便控制異常，應盡快就醫。是否需要進一步檢查或注射，請與您的醫師討論；效果因人而異。
 
+<details><summary>📄 下載論文重點海報</summary><img src="{{ '/assets/img/posters/2026-12-26-piriformis-paper.png' | relative_url }}" alt="梨狀肌症候群四項臨床特徵與診斷性注射對照研究重點海報" style="width:100%;border-radius:12px"></details>
+
 延伸閱讀：[屁股痛、坐起站起特別痛？可能是「薦髂關節」在作怪]({% post_url 2026-12-15-sacroiliac-joint-pain %})｜[疼痛注射選項比較]({{ '/injection-options/' | relative_url }})
